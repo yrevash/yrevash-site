@@ -20,7 +20,7 @@ export const skills: { name: string; proof: string; tools: string[]; links: { hr
   },
   {
     name: 'Computer vision',
-    proof: 'I took Aadhaar checks from 48% to 95% accuracy with a vision model and face matching, and made object detection run at more than 30 frames a second on a Raspberry Pi.',
+    proof: 'I took Aadhaar checks from 28% to 95% accuracy with a vision model and face matching, and made object detection run at more than 30 frames a second on a Raspberry Pi.',
     tools: ['OpenCV', 'YOLO', 'DeepFace', 'Faster R-CNN', 'PaddleOCR'],
     links: [
       { href: '/projects#identity-checks', label: 'Identity checks' },

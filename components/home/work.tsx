@@ -46,7 +46,7 @@ const projects = [
     number: '20,000+',
     label: 'identity checks a day',
     name: 'Qoneqt',
-    text: 'AI agents that verify users. I rebuilt the Aadhaar pipeline and took its accuracy from 48% to 95%, then built personal agents for 250,000 users.',
+    text: 'AI agents that verify users. I rebuilt the Aadhaar pipeline and took its accuracy from 28% to 95%, then built personal agents for 250,000 users.',
     href: 'https://qoneqt.com',
     link: 'Visit Qoneqt',
     drawing: <Dots />,

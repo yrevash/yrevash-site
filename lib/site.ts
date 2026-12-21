@@ -9,6 +9,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/yrevash',
   github: 'https://github.com/yrevash',
   huggingface: 'https://huggingface.co/yrevash',
+  medium: 'https://medium.com/@yrevash',
   granthvani: 'https://granthvani.com',
   granthvaniApps: [
     'https://play.google.com/store/apps/details?id=com.granthvani.granthvani',
@@ -23,6 +24,7 @@ export const profiles = [
   { name: 'LinkedIn', href: site.linkedin, text: 'Work history and work messages' },
   { name: 'X', href: site.x, text: 'New posts and short notes on AI' },
   { name: 'Instagram', href: site.instagram, text: 'Pictures and videos' },
+  { name: 'Medium', href: site.medium, text: 'My articles, for Medium readers' },
   { name: 'GitHub', href: site.github, text: 'All of my open code' },
   { name: 'Hugging Face', href: site.huggingface, text: 'My open models and data' },
 ]

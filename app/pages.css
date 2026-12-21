@@ -121,6 +121,8 @@
 .p-profiles li:nth-child(4) a { background: var(--mint); }
 .p-profiles li:nth-child(5) a { background: var(--orange); }
 .p-profiles li:nth-child(6) a { background: var(--ink); color: #fff; }
+.p-profiles li:last-child { grid-column: 1 / -1; }
+.p-profiles li:last-child a { background: #fff; }
 .p-profiles li a:hover { transform: rotate(-1.4deg) scale(1.02); }
 .p-profiles b { font-size: clamp(28px, 2.7vw, 42px); line-height: 1; letter-spacing: -0.035em; font-weight: 680; }
 .p-profiles span { font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }

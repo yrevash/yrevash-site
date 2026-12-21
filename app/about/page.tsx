@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata(page)
 const history = [
   { when: 'Now', place: 'GranthVani', role: 'Founder', text: 'An app for the Gita, the Ramcharitmanas, the day’s panchang and your kundli, in Hindi and English. It has 200,000+ followers across social media.' },
   { when: 'Dec 2025 to Feb 2026', place: 'Qoneqt', role: 'Software engineer', text: 'I built agents that handle more than 20,000 user checks a day, and personal agents for more than 250,000 users.' },
-  { when: 'Jun to Sep 2025', place: 'Qoneqt', role: 'AI engineer', text: 'I rebuilt the Aadhaar check from start to finish. Accuracy went from 48% to 95%.' },
+  { when: 'Jun to Sep 2025', place: 'Qoneqt', role: 'AI engineer', text: 'I rebuilt the Aadhaar check from start to finish. Accuracy went from 28% to 95%.' },
   { when: 'May to Sep 2025', place: 'Google Summer of Code', role: 'Developer with SAT Montreal', text: 'I wrote C++ tools that let musicians use gestures on stage.' },
   { when: 'Mar to May 2025', place: 'Stamp ’IT Robotai', role: 'Embedded software engineer', text: 'I made object detection run at more than 30 frames a second on a Raspberry Pi.' },
 ]

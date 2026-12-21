@@ -92,7 +92,7 @@ export const teamWork: Project[] = [
     id: 'identity-checks',
     name: 'Identity checks at Qoneqt',
     headline: '20,000 identity checks a day',
-    text: 'I rebuilt the Aadhaar pipeline. A vision model reads the document and a face match compares the selfie. Accuracy went from 48% to 95%, manual review time fell by 80%, and it handles more than 20,000 checks a day.',
+    text: 'I rebuilt the Aadhaar pipeline. A vision model reads the document and a face match compares the selfie. Accuracy went from 28% to 95%, manual review time fell by 80%, and it handles more than 20,000 checks a day.',
     tools: ['Python', 'FastAPI', 'Qwen3-VL', 'YOLO', 'DeepFace', 'Redis', 'Ollama'],
     year: '2025',
   },
