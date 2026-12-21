@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Fragment } from 'react'
 import { PageJsonLd } from '@/components/json-ld'
 import { QuickAnswers } from '@/components/quick-answers'
 import { Picture } from '@/components/picture'
 import { PageTop } from '@/components/page-top'
 import { SiteFooter } from '@/components/site-footer'
 import { pageMetadata } from '@/lib/metadata'
-import { site } from '@/lib/site'
+import { handle, profiles, site } from '@/lib/site'
 import '../pages.css'
 
 const page = {
@@ -43,6 +44,10 @@ const answers = [
   {
     question: 'What is Forge-S1?',
     answer: <><Link href="/projects/forge-s1">Forge-S1</Link> is an open model by Yash Tiwari that builds CAD parts in FreeCAD, one command at a time. It has 2.6 million parameters and runs on a laptop.</>,
+  },
+  {
+    question: 'Where can you find Yash online?',
+    answer: <>As {handle} on {profiles.map((p, i) => <Fragment key={p.name}>{i > 0 && (i === profiles.length - 1 ? ' and ' : ', ')}<a href={p.href} rel="me">{p.name}</a></Fragment>)}. For email, see <Link href="/contact">Contact</Link>.</>,
   },
   {
     question: 'What does Yash write about?',

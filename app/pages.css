@@ -113,15 +113,17 @@
 .p-profiles { background: var(--blue); color: #fff; }
 .p-profiles :focus-visible { outline-color: #fff; }
 .p-profiles .wrap { padding-top: clamp(64px, 7.4vw, 112px); padding-bottom: clamp(64px, 7.4vw, 112px); }
-.p-profiles ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: clamp(28px, 3.6vw, 52px) 0 0; padding: 0; list-style: none; }
+.p-profiles ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: clamp(28px, 3.6vw, 52px) 0 0; padding: 0; list-style: none; }
 .p-profiles li a { display: flex; flex-direction: column; justify-content: space-between; gap: 34px; height: 100%; padding: 26px; color: var(--ink); text-decoration: none; transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); }
 .p-profiles li:nth-child(1) a { background: #fff; }
 .p-profiles li:nth-child(2) a { background: var(--yellow); }
 .p-profiles li:nth-child(3) a { background: var(--pink); }
 .p-profiles li:nth-child(4) a { background: var(--mint); }
+.p-profiles li:nth-child(5) a { background: var(--orange); }
+.p-profiles li:nth-child(6) a { background: var(--ink); color: #fff; }
 .p-profiles li a:hover { transform: rotate(-1.4deg) scale(1.02); }
 .p-profiles b { font-size: clamp(28px, 2.7vw, 42px); line-height: 1; letter-spacing: -0.035em; font-weight: 680; }
-.p-profiles span { font-size: 18px; line-height: 1.4; }
+.p-profiles span { font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
 
 @media (max-width: 1000px) {
   .p-profiles ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }

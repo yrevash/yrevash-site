@@ -4,12 +4,12 @@ import { PageJsonLd } from '@/components/json-ld'
 import { PageTop } from '@/components/page-top'
 import { SiteFooter } from '@/components/site-footer'
 import { pageMetadata } from '@/lib/metadata'
-import { site } from '@/lib/site'
+import { handle, profiles, site } from '@/lib/site'
 import '../pages.css'
 
 const page = {
   title: 'Contact Yash Tiwari, AI Engineer and GranthVani Founder',
-  description: 'Write to Yash Tiwari about AI work, GranthVani or a post. Email, LinkedIn, X, Instagram and GitHub, all under the name yrevash.',
+  description: 'Write to Yash Tiwari about AI work, GranthVani or a post. Email, LinkedIn, X, Instagram, GitHub and Hugging Face, all under yrevash.',
   path: '/contact',
 }
 export const metadata: Metadata = pageMetadata(page)
@@ -18,13 +18,6 @@ const reasons = [
   ['Work together', 'You are building with AI agents, small models or computer vision, and want help.'],
   ['GranthVani', 'You want to partner with the app, or write about it.'],
   ['The posts', 'You found a mistake, have a question, or want me to explain something next.'],
-]
-
-const profiles = [
-  ['LinkedIn', site.linkedin, 'Work history and work messages'],
-  ['X', site.x, 'New posts and short notes on AI'],
-  ['Instagram', site.instagram, 'Pictures and videos'],
-  ['GitHub', site.github, 'All of my open code'],
 ]
 
 export default function ContactPage() {
@@ -46,9 +39,10 @@ export default function ContactPage() {
           <div className="wrap">
             <h2 id="profiles" className="h2">I’m yrevash everywhere</h2>
             <ul>
-              {profiles.map(([name, href, text]) => (
-                <li key={name}><a href={href}><b>{name}</b><span>{text}</span></a></li>
+              {profiles.map((p) => (
+                <li key={p.name}><a href={p.href} rel="me"><b>{p.name}</b><span>@{handle}<br />{p.text}</span></a></li>
               ))}
+              <li><a href={`mailto:${site.email}`}><b>Email</b><span>{site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}<br />The best way to reach me</span></a></li>
             </ul>
           </div>
         </section>

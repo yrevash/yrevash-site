@@ -16,3 +16,13 @@ export const site = {
   ],
   instagram: 'https://www.instagram.com/yrevash',
 }
+
+/** Every profile, all under the same name. The footer, About, Contact and the data for search engines use this list. */
+export const handle = 'yrevash'
+export const profiles = [
+  { name: 'LinkedIn', href: site.linkedin, text: 'Work history and work messages' },
+  { name: 'X', href: site.x, text: 'New posts and short notes on AI' },
+  { name: 'Instagram', href: site.instagram, text: 'Pictures and videos' },
+  { name: 'GitHub', href: site.github, text: 'All of my open code' },
+  { name: 'Hugging Face', href: site.huggingface, text: 'My open models and data' },
+]

@@ -1,4 +1,4 @@
-import { site } from '@/lib/site'
+import { handle, profiles, site } from '@/lib/site'
 import type { Post } from '@/lib/post-types'
 import type { ProjectPage } from '@/lib/project-pages'
 
@@ -14,7 +14,7 @@ const person = {
   '@type': 'Person',
   '@id': personId,
   name: site.name,
-  alternateName: 'yrevash',
+  alternateName: handle,
   url: site.url,
   image: `${site.url}/images/yash-tiwari-portrait.jpg`,
   description: site.description,
@@ -30,7 +30,7 @@ const person = {
     sameAs: site.granthvaniApps,
     founder: { '@id': personId },
   },
-  sameAs: [site.x, site.linkedin, site.github, site.huggingface, site.instagram],
+  sameAs: profiles.map((p) => p.href),
 }
 
 /** For About, Projects, Skills and Contact. Each one is about the same person, so Google can join them up. */
