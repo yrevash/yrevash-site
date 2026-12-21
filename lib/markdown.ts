@@ -1,9 +1,9 @@
 /**
  * A small parser for the markdown the articles use: headings, paragraphs, lists, tables,
  * fenced code, and an image or clip on its own line with an italic caption under it.
- * Inline: `code`, **bold**, *italic*.
+ * Inline: `code`, **bold**, *italic* and [links](https://...).
  */
-export type Inline = string | { type: 'code' | 'strong' | 'em'; text: string }
+export type Inline = string | { type: 'code' | 'strong' | 'em'; text: string } | { type: 'link'; text: string; href: string }
 
 export type Block =
   | { type: 'heading'; id: string; text: string }
@@ -14,7 +14,7 @@ export type Block =
   | { type: 'code'; lang: string; code: string }
   | { type: 'figure' | 'clip'; file: string; alt: string; caption: string }
 
-const inlinePattern = /`([^`]+)`|\*\*(.+?)\*\*|\*([^*\s][^*]*)\*/g
+const inlinePattern = /`([^`]+)`|\*\*(.+?)\*\*|\*([^*\s][^*]*)\*|\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g
 
 export function parseInline(text: string): Inline[] {
   const out: Inline[] = []
@@ -23,7 +23,8 @@ export function parseInline(text: string): Inline[] {
     if (m.index > last) out.push(text.slice(last, m.index))
     if (m[1]) out.push({ type: 'code', text: m[1] })
     else if (m[2]) out.push({ type: 'strong', text: m[2] })
-    else out.push({ type: 'em', text: m[3] })
+    else if (m[3]) out.push({ type: 'em', text: m[3] })
+    else out.push({ type: 'link', text: m[4], href: m[5] })
     last = m.index + m[0].length
   }
   if (last < text.length) out.push(text.slice(last))

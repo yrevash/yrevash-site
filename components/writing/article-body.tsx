@@ -11,6 +11,7 @@ const HEIGHT = 1000
 export const inline = (content: Inline[]) =>
   content.map((part, i) => {
     if (typeof part === 'string') return part
+    if (part.type === 'link') return <a key={i} href={part.href}>{part.text}</a>
     const Tag = part.type
     return <Tag key={i}>{part.text}</Tag>
   })

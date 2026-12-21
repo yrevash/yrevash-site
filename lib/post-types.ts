@@ -1,4 +1,4 @@
-export const topics = ['AI agents', 'Machine learning', 'Small models', 'Building a startup'] as const
+export const topics = ['AI agents', 'AI models', 'Machine learning', 'Small models', 'Building a startup'] as const
 export type Topic = (typeof topics)[number]
 
 export type Post = {
