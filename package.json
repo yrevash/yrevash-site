@@ -12,7 +12,8 @@
     "pretypecheck": "npm run images",
     "typecheck": "tsc --noEmit",
     "add-post": "node scripts/add-post.mjs",
-    "images": "node scripts/images.mjs"
+    "images": "node scripts/images.mjs",
+    "tell-bing": "node scripts/tell-bing.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

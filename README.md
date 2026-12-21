@@ -13,6 +13,13 @@ Finish it in the articles folder with a `cover.png`, then run one command. It co
 
 Each post is one file, `content/<slug>.md`, with its page at `/blog/<slug>`. The lines at the top hold its title, date and search text. The list under "Coming up" is in `lib/post-types.ts`.
 
+Two things help search engines and AI tools quote a post. Both are optional:
+
+- `short:` at the top: the whole post in two sentences. It shows as "In short".
+- A last section called `## Quick answers`: each one is a `**question**` on its own line, then one paragraph.
+
+When the text changes later, set `updated:` to that day. After the new version is live, run `npm run tell-bing -- /blog/<slug>`.
+
 ## Pages
 
 | Page | Text lives in |
@@ -20,6 +27,7 @@ Each post is one file, `content/<slug>.md`, with its page at `/blog/<slug>`. The
 | `/` | `components/home/` |
 | `/about` | `app/about/page.tsx` |
 | `/projects` | `lib/projects.ts` |
+| `/projects/<id>` | `lib/project-pages.ts` |
 | `/skills` | `lib/skills.ts` |
 | `/blog` and `/blog/<slug>` | `content/<slug>.md` |
 | `/contact` | `app/contact/page.tsx`, links in `lib/site.ts` |

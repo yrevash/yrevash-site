@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { countWords, parseMarkdown, type Block } from '@/lib/markdown'
+import { countWords, parseMarkdown, type Block, type Inline } from '@/lib/markdown'
 import { topics, type Post, type Topic } from '@/lib/post-types'
 
 /**
@@ -22,11 +22,25 @@ export type Article = {
   intro: string
   /** End of the by-line, for example the versions used */
   madeWith?: string
+  /** The whole article in two sentences, shown before it starts */
+  short?: string
   /** Shown beside the next post */
   nextText?: string
   blocks: Block[]
+  /** From the last section, if it is called "Quick answers": a question in bold, then one paragraph */
+  answers: { question: string; answer: Inline[] }[]
   words: number
   minutes: number
+}
+
+function readAnswers(slug: string, blocks: Block[]) {
+  const answers: Article['answers'] = []
+  for (let i = 0; i < blocks.length; i += 2) {
+    const [q, a] = [blocks[i], blocks[i + 1]]
+    if (q.type !== 'subheading' || a?.type !== 'paragraph') throw new Error(`content/${slug}.md: each quick answer is a **question** and then one paragraph`)
+    answers.push({ question: q.text, answer: a.content })
+  }
+  return answers
 }
 
 function read(slug: string): Article {
@@ -42,6 +56,9 @@ function read(slug: string): Article {
   if (!topics.includes(f.topic as Topic)) throw new Error(`content/${slug}.md: topic must be one of ${topics.join(', ')}`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date!)) throw new Error(`content/${slug}.md: date must look like 2026-10-11`)
 
+  if (f.updated && !/^\d{4}-\d{2}-\d{2}$/.test(f.updated)) throw new Error(`content/${slug}.md: updated must look like 2026-10-11`)
+
+  const [body, questions = ''] = parts[2].split('\n## Quick answers\n')
   const words = countWords(parts[2])
   return {
     post: {
@@ -50,6 +67,7 @@ function read(slug: string): Article {
       description: f.description!,
       topic: f.topic as Topic,
       date: f.date!,
+      updated: f.updated,
       cover: `/blog/${slug}/cover.png`,
       coverAlt: f.coverAlt!,
     },
@@ -57,8 +75,10 @@ function read(slug: string): Article {
     metaDescription: f.metaDescription ?? f.description!,
     intro: f.intro ?? f.description!,
     madeWith: f.madeWith,
+    short: f.short,
     nextText: f.nextText,
-    blocks: parseMarkdown(parts[2].trim()),
+    blocks: parseMarkdown(body.trim()),
+    answers: readAnswers(slug, parseMarkdown(questions.trim())),
     words,
     minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
   }

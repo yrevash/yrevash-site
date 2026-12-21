@@ -3,9 +3,11 @@ title: Machine Learning Clearly Explained
 description: How a computer learns from examples, told with one spam filter from start to finish. No maths.
 topic: Machine learning
 date: 2026-10-10
+updated: 2026-12-21
 coverAlt: What is machine learning, explained with one spam filter
 metaTitle: Machine Learning Clearly Explained for Beginners, No Maths
 metaDescription: What machine learning is, told with one spam filter: how a computer learns from examples, why it fails, how to test it, and where ChatGPT fits. No maths.
+short: Machine learning is getting a computer to do a task better by showing it examples, instead of writing out the rules. A spam filter does this: it learns how much each clue counts from messages people have already marked, then uses that on new mail.
 ---
 
 ## Two ways to stop spam
@@ -281,3 +283,29 @@ Linear regression, decision trees, k-means and neural networks. You heard all fo
 Article 2 takes one machine learning project from start to finish. If you want it when it is out, follow me here.
 
 Until then, whenever someone shows you a model that works, take the question back out of your pocket. The examples are yesterday's messages. Will it work on the one that arrives tomorrow?
+
+## Quick answers
+
+**When should you not use machine learning?**
+
+When you can say the rule in one sentence. Sales tax or a password check needs one line of ordinary code, which is right every time. A model is only right most of the time.
+
+**What are the main types of machine learning?**
+
+Supervised learning has examples with all the answers, unsupervised learning has none, and semi-supervised learning has a few. Reinforcement learning has no answers, only a score to improve.
+
+**What is overfitting?**
+
+A model that overfits has learned the accidents in its examples along with the pattern. It looks perfect on the examples it learned from and does worse on new ones.
+
+**What are the training, validation and test sets for?**
+
+The model learns from the training set. You compare models and try changes on the validation set. The test set stays locked until the end and is used once.
+
+**Is ChatGPT machine learning?**
+
+Yes. The model inside it learned from a huge pile of writing by guessing the next word. It gives a likely answer, and likely is not the same as true.
+
+**What is the difference between AI and machine learning?**
+
+AI is any way of getting a computer to do a job that looks smart, even with rules written by hand. Machine learning is the part of AI where the rules come from examples.

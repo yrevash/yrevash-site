@@ -11,7 +11,7 @@ export function pageMetadata({ title, description, path, article }: {
   title: string
   description: string
   path: string
-  article?: { published: string; section: string }
+  article?: { published: string; updated?: string; section: string }
 }): Metadata {
   const shared = { title, description, url: path, siteName: site.name, locale: 'en_GB' }
   return {
@@ -19,7 +19,7 @@ export function pageMetadata({ title, description, path, article }: {
     description,
     alternates: { canonical: path, types: feed },
     openGraph: article
-      ? { ...shared, type: 'article', publishedTime: article.published, modifiedTime: article.published, section: article.section, authors: [site.url] }
+      ? { ...shared, type: 'article', publishedTime: article.published, modifiedTime: article.updated ?? article.published, section: article.section, authors: [site.url] }
       : { ...shared, type: 'website' },
     twitter: { card: 'summary_large_image', site: '@yrevash', creator: '@yrevash', title, description },
   }

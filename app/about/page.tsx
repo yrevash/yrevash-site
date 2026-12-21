@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageJsonLd } from '@/components/json-ld'
+import { QuickAnswers } from '@/components/quick-answers'
 import { Picture } from '@/components/picture'
 import { PageTop } from '@/components/page-top'
 import { SiteFooter } from '@/components/site-footer'
@@ -28,6 +29,25 @@ const more = [
   ['Runner-up among 100+ teams', 'ClearRoute Agentic AI Hackathon, leading a team of five.'],
   ['Robotics club lead', 'We built a navigation aid for visually impaired people.'],
   ['Courses finished', 'IBM Machine Learning, Applied Machine Learning from the University of Michigan, and computer science foundations from the University of London.'],
+]
+
+const answers = [
+  {
+    question: 'Who is Yash Tiwari?',
+    answer: <>Yash Tiwari, known online as yrevash, is the founder of GranthVani and an AI engineer from Thane, near Mumbai in India. The work covers AI agents, small models and <Link href="/blog">articles that explain how AI works</Link>.</>,
+  },
+  {
+    question: 'Who founded GranthVani?',
+    answer: <>Yash Tiwari founded <a href={site.granthvani}>GranthVani</a>, an app for Android and iPhone to read the Gita and the Ramcharitmanas and follow the day’s panchang, in Hindi and English.</>,
+  },
+  {
+    question: 'What is Forge-S1?',
+    answer: <><Link href="/projects/forge-s1">Forge-S1</Link> is an open model by Yash Tiwari that builds CAD parts in FreeCAD, one command at a time. It has 2.6 million parameters and runs on a laptop.</>,
+  },
+  {
+    question: 'What does Yash write about?',
+    answer: <>AI, from the start and in plain words. So far there are posts on <Link href="/blog/machine-learning-clearly-explained">machine learning</Link> and on <Link href="/blog/langchain-clearly-explained">building an AI agent with LangChain</Link>.</>,
+  },
 ]
 
 export default function AboutPage() {
@@ -76,6 +96,7 @@ export default function AboutPage() {
             </dl>
           </div>
         </section>
+        <QuickAnswers title="Questions people ask" items={answers} />
       </main>
       <SiteFooter />
     </>

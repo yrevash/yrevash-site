@@ -50,7 +50,7 @@ export const openCode: Project[] = [
     id: 'revvec',
     name: 'revvec',
     headline: 'Document search with no internet',
-    text: 'For factories and labs that can never send files to a cloud AI. Five embedding models and a language model run on one Mac, and every answer opens the page it came from. Made for the Actian VectorAI DB challenge.',
+    text: 'For factories and labs that can never send files to a cloud AI. Every model runs on one Mac, and every answer opens the page it came from. Made for the Actian VectorAI DB challenge.',
     tools: ['Python', 'MLX', 'Qwen3', 'FastAPI', 'Tauri'],
     year: '2026',
     link: code('revvec'),

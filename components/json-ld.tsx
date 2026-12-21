@@ -1,5 +1,6 @@
 import { site } from '@/lib/site'
 import type { Post } from '@/lib/post-types'
+import type { ProjectPage } from '@/lib/project-pages'
 
 const personId = `${site.url}/#person`
 const websiteId = `${site.url}/#website`
@@ -15,7 +16,7 @@ const person = {
   name: site.name,
   alternateName: 'yrevash',
   url: site.url,
-  image: `${site.url}/images/yash-tiwari.png`,
+  image: `${site.url}/images/yash-tiwari-portrait.jpg`,
   description: site.description,
   jobTitle: 'Founder of GranthVani',
   email: `mailto:${site.email}`,
@@ -26,9 +27,10 @@ const person = {
     '@type': 'Organization',
     name: 'GranthVani',
     url: site.granthvani,
+    sameAs: site.granthvaniApps,
     founder: { '@id': personId },
   },
-  sameAs: [site.x, site.linkedin, site.github, site.instagram],
+  sameAs: [site.x, site.linkedin, site.github, site.huggingface, site.instagram],
 }
 
 /** For About, Projects, Skills and Contact. Each one is about the same person, so Google can join them up. */
@@ -39,7 +41,7 @@ export function PageJsonLd({ type, title, description, path, name, items }: {
   path: string
   /** Short name in the trail under the search result */
   name: string
-  items?: { id: string; name: string; headline: string }[]
+  items?: { id: string; name: string; headline: string; page?: boolean }[]
 }) {
   const url = `${site.url}${path}`
   return (
@@ -57,7 +59,7 @@ export function PageJsonLd({ type, title, description, path, name, items }: {
           ...(items && {
             mainEntity: {
               '@type': 'ItemList',
-              itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, description: p.headline, url: `${url}#${p.id}` })),
+              itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, description: p.headline, url: p.page ? `${url}/${p.id}` : `${url}#${p.id}` })),
             },
           }),
         },
@@ -67,6 +69,38 @@ export function PageJsonLd({ type, title, description, path, name, items }: {
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
             { '@type': 'ListItem', position: 2, name, item: url },
+          ],
+        },
+      ]}
+    />
+  )
+}
+
+export function ProjectJsonLd({ page, name, tools }: { page: ProjectPage; name: string; tools: string[] }) {
+  const url = `${site.url}/projects/${page.id}`
+  return (
+    <JsonLd
+      graph={[
+        {
+          '@type': 'SoftwareSourceCode',
+          '@id': `${url}#project`,
+          url,
+          mainEntityOfPage: url,
+          name,
+          description: page.intro,
+          codeRepository: page.links[0].href,
+          programmingLanguage: tools[0],
+          license: page.license,
+          author: { '@id': personId },
+          sameAs: page.links.slice(1).map((l) => l.href),
+        },
+        person,
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+            { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site.url}/projects` },
+            { '@type': 'ListItem', position: 3, name, item: url },
           ],
         },
       ]}
@@ -113,7 +147,7 @@ export function ArticleJsonLd({ post, headline = post.title, description = post.
           description,
           image: `${site.url}${post.cover}`,
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: post.updated ?? post.date,
           author,
           publisher: author,
           articleSection: post.topic,

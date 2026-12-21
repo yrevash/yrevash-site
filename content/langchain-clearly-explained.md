@@ -3,12 +3,14 @@ title: LangChain Clearly Explained
 description: Build an AI agent in about twenty-five lines of Python, and print out what happens at every step.
 topic: AI agents
 date: 2026-10-11
+updated: 2026-12-21
 coverAlt: LangChain Clearly Explained, build an AI agent and see what it really does
 metaTitle: LangChain Clearly Explained: Build an AI Agent in Python
 metaDescription: Build an AI agent with LangChain 1.4 in about twenty-five lines of Python and see every step: tool calls, the agent loop, memory and structured output.
 intro: An AI agent is a model, some tools and a loop. Here you build one in about twenty-five lines of Python and watch every step it takes.
 madeWith: LangChain 1.4, Python.
 nextText: New to all of this? Start one step earlier, with how a computer learns anything in the first place.
+short: LangChain is a framework that lets a language model use tools. The model asks for a tool, your program runs it, and the result goes back, again and again, until the model can answer. That loop is what makes it an agent.
 ---
 
 ## A model can only write text
@@ -453,3 +455,29 @@ If the words went by quickly, here they all are:
 - **recursion limit**: a cap on the steps in one run
 
 Thank you :)
+
+## Quick answers
+
+**What is LangChain?**
+
+LangChain is a framework, for Python and JavaScript, for building programs around a language model. Its main function, `create_agent`, runs the loop between the model and your tools.
+
+**What is the difference between a chatbot and an AI agent?**
+
+A chatbot only writes text back. An agent can also ask your program to run a tool, such as a web search, and read the result before it answers.
+
+**Does an AI model remember what you told it?**
+
+No. The model keeps nothing between calls. A program saves your messages and sends them all again each time, and that saved list is what people call memory.
+
+**Why does my LangChain agent ignore a tool?**
+
+Look at the tool’s description first. The model sees only its name, its description and its inputs, so a vague description gives it no reason to use the tool.
+
+**Why do old LangChain tutorials stop working?**
+
+LangChain 1.0 came out in October 2025 and changed how agents are built. Use `create_agent` from `langchain.agents` in place of `create_react_agent` or `AgentExecutor`.
+
+**Why do agents use so many tokens?**
+
+Every call sends the whole conversation so far. One question in this post took seven calls and 6,955 tokens, against 50 tokens for a single short call.

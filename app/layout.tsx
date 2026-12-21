@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
+  // Lets search results and AI answers show a full quote and a large picture.
+  robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
   openGraph: { type: 'website', siteName: site.name, locale: 'en_GB' },
   twitter: { card: 'summary_large_image', site: '@yrevash', creator: '@yrevash' },
 }

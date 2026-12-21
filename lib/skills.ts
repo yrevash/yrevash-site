@@ -14,7 +14,7 @@ export const skills: { name: string; proof: string; tools: string[]; links: { hr
     proof: 'I trained Forge-S1, a 2.6 million parameter model that builds CAD parts, and released its code, weights and data. I also fine-tuned Mistral-7B on more than 10,000 examples to write app tests.',
     tools: ['PyTorch', 'TensorFlow', 'scikit-learn', 'Transformers', 'LoRA fine-tuning'],
     links: [
-      { href: '/projects#forge-s1', label: 'Forge-S1' },
+      { href: '/projects/forge-s1', label: 'Forge-S1' },
       { href: '/blog/machine-learning-clearly-explained', label: 'Read the machine learning post' },
     ],
   },
@@ -32,8 +32,8 @@ export const skills: { name: string; proof: string; tools: string[]; links: { hr
     proof: 'revvec searches documents with the internet unplugged. hyrev turns 38,600 files into a graph and refuses to answer when the answer is not there.',
     tools: ['PostgreSQL', 'pgvector', 'Qdrant', 'Redis', 'CockroachDB'],
     links: [
-      { href: '/projects#revvec', label: 'revvec' },
-      { href: '/projects#hyrev', label: 'hyrev' },
+      { href: '/projects/revvec', label: 'revvec' },
+      { href: '/projects/hyrev', label: 'hyrev' },
     ],
   },
   {

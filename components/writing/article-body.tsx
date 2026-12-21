@@ -8,7 +8,7 @@ import { PythonCode } from './python-code'
 const WIDTH = 1600
 const HEIGHT = 1000
 
-const inline = (content: Inline[]) =>
+export const inline = (content: Inline[]) =>
   content.map((part, i) => {
     if (typeof part === 'string') return part
     const Tag = part.type

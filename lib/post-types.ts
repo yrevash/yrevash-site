@@ -8,6 +8,8 @@ export type Post = {
   topic: Topic
   /** ISO date */
   date: string
+  /** ISO date of the last real change to the text */
+  updated?: string
   /** 5:2 image in /public */
   cover: string
   coverAlt: string

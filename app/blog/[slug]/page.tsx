@@ -3,9 +3,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArticleJsonLd } from '@/components/json-ld'
 import { PostCard } from '@/components/post-card'
+import { QuickAnswers } from '@/components/quick-answers'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { ArticleBody } from '@/components/writing/article-body'
+import { ArticleBody, inline } from '@/components/writing/article-body'
 import { pageMetadata } from '@/lib/metadata'
 import { formatDate } from '@/lib/post-types'
 import { getArticle, posts } from '@/lib/posts'
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): P
     title: metaTitle,
     description: metaDescription,
     path: `/blog/${post.slug}`,
-    article: { published: post.date, section: post.topic },
+    article: { published: post.date, updated: post.updated, section: post.topic },
   })
 }
 
@@ -62,10 +63,12 @@ export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>)
               </ol>
             </nav>
             <div className="prose">
+              {article.short && <p className="a-short"><strong>In short:</strong> {article.short}</p>}
               <ArticleBody blocks={blocks} slug={post.slug} />
             </div>
           </div>
         </article>
+        {article.answers.length > 0 && <QuickAnswers items={article.answers.map((a) => ({ ...a, answer: inline(a.answer) }))} />}
         {next !== post && (
           <section className="a-next on-pink" aria-labelledby="next">
             <div className="wrap">

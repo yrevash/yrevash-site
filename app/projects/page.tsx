@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { PageJsonLd } from '@/components/json-ld'
 import { Picture } from '@/components/picture'
 import { PageTop } from '@/components/page-top'
 import { SiteFooter } from '@/components/site-footer'
 import { pageMetadata } from '@/lib/metadata'
+import { getProjectPage } from '@/lib/project-pages'
 import { openCode, teamWork, type Project } from '@/lib/projects'
 import { site } from '@/lib/site'
 import '../pages.css'
@@ -19,6 +21,7 @@ function Links({ project }: { project: Project }) {
   if (!project.link) return null
   return (
     <p className="p-links">
+      {getProjectPage(project.id) && <Link className="textlink" href={`/projects/${project.id}`}>How {project.name} works</Link>}
       {[project.link, project.also].map((l) => l && <a key={l.href} className="textlink" href={l.href}>{l.label}<span className="visually-hidden">, {project.name}</span></a>)}
     </p>
   )
@@ -27,7 +30,7 @@ function Links({ project }: { project: Project }) {
 export default function ProjectsPage() {
   return (
     <>
-      <PageJsonLd type="CollectionPage" {...page} name="Projects" items={[...openCode, ...teamWork]} />
+      <PageJsonLd type="CollectionPage" {...page} name="Projects" items={[...openCode, ...teamWork].map((p) => ({ ...p, page: Boolean(getProjectPage(p.id)) }))} />
       <main id="main">
         <PageTop current="projects" color="green" star="var(--pink)" title="Projects" intro="My startup, the code I’ve opened up and the work I’ve done with other teams." />
         <section className="p-gv on-orange" aria-labelledby="granthvani">

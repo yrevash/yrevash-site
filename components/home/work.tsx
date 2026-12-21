@@ -56,8 +56,8 @@ const projects = [
     label: 'documents',
     name: 'hyrev',
     text: 'Turns a company’s scattered files into a graph you can question. When the answer is not in there, it says so.',
-    href: 'https://github.com/yrevash/hyrev',
-    link: 'Code on GitHub',
+    href: '/projects/hyrev',
+    link: 'How hyrev works',
     drawing: <Graph />,
   },
   {
@@ -86,7 +86,7 @@ export function Work() {
               <div className="work-text">
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
-                <a className="textlink" href={p.href}>{p.link}</a>
+                <Link className="textlink" href={p.href}>{p.link}</Link>
               </div>
               {p.drawing}
             </article>
@@ -95,8 +95,8 @@ export function Work() {
         <article className="work-revvec">
           <div className="work-revvec-text">
             <h3>revvec answers <br />with no internet</h3>
-            <p>Some factories and labs can never send their documents to a cloud AI. revvec runs five embedding models and a language model on one Mac, and every answer links to the page it came from.</p>
-            <a className="btn yellow" href="https://revvec.vercel.app/">See revvec</a>
+            <p>Some factories and labs can never send their documents to a cloud AI. revvec runs every model on one Mac, and every answer links to the page it came from.</p>
+            <Link className="btn yellow" href="/projects/revvec">How revvec works</Link>
           </div>
           <div className="work-revvec-shot">
             <Picture src="/images/revvec.jpg" alt="revvec answering a question about the Perseverance rover, with its sources below" sizes="(max-width: 820px) 90vw, 624px" load="soon" />
