@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { boatCard } from '../../_card/card'
-import { readScore } from '../../game'
+import { readScore } from '../../fair'
 
 export async function GET(_request: Request, { params }: RouteContext<'/boat/[score]/card.jpg'>) {
   const score = readScore((await params).score)
