@@ -20,6 +20,7 @@ body {
   overflow-x: clip;
 }
 img, video { max-width: 100%; }
+picture { display: contents; }
 button, input { font: inherit; color: inherit; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
 a:hover { text-decoration-color: var(--orange); }

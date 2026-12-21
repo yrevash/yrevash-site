@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { PageJsonLd } from '@/components/json-ld'
+import { Picture } from '@/components/picture'
 import { PageTop } from '@/components/page-top'
 import { SiteFooter } from '@/components/site-footer'
 import { pageMetadata } from '@/lib/metadata'
@@ -38,7 +38,7 @@ export default function ProjectsPage() {
               <a className="btn ink" href={site.granthvani}>Visit granthvani.com</a>
             </div>
             <div className="p-phone">
-              <Image src="/images/granthvani-home.png" alt="GranthVani home screen" width={574} height={1304} sizes="300px" />
+              <Picture src="/images/granthvani-home.png" alt="GranthVani home screen" sizes="300px" load="soon" />
             </div>
           </div>
         </section>

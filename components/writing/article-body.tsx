@@ -1,6 +1,4 @@
-import { openSync, readSync, closeSync } from 'node:fs'
-import { join } from 'node:path'
-import Image from 'next/image'
+import { Picture } from '@/components/picture'
 import type { Block, Inline } from '@/lib/markdown'
 import { Clip } from './clip'
 import { CopyButton } from './copy-button'
@@ -9,15 +7,6 @@ import { PythonCode } from './python-code'
 /** Every clip is drawn at this size. */
 const WIDTH = 1600
 const HEIGHT = 1000
-
-/** A PNG keeps its width and height in bytes 16 to 23. */
-function pngSize(src: string) {
-  const head = Buffer.alloc(24)
-  const file = openSync(join(process.cwd(), 'public', src), 'r')
-  readSync(file, head, 0, 24, 0)
-  closeSync(file)
-  return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) }
-}
 
 const inline = (content: Inline[]) =>
   content.map((part, i) => {
@@ -66,7 +55,7 @@ function BlockView({ block, media }: { block: Block; media: string }) {
     case 'figure':
       return (
         <figure>
-          <Image src={`${media}/${block.file}`} alt={block.alt || block.caption} {...pngSize(`${media}/${block.file}`)} sizes="(max-width: 840px) 100vw, 760px" />
+          <Picture src={`${media}/${block.file}`} alt={block.alt || block.caption} sizes="(max-width: 840px) 100vw, 760px" />
           <figcaption>{block.caption}</figcaption>
         </figure>
       )

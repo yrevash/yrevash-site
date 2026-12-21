@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Picture } from '@/components/picture'
 import { site } from '@/lib/site'
 
 export function Hero() {
@@ -15,14 +15,11 @@ export function Hero() {
         </h1>
         <div className="hero-figure">
           <div className="hero-cut">
-            <Image
+            <Picture
               src="/images/yash-tiwari.png"
               alt="Yash Tiwari, smiling, in a navy blazer and white shirt"
-              width={1022}
-              height={1264}
               sizes="(max-width: 999px) 83vw, (max-width: 1560px) 43vw, 673px"
-              preload
-              fetchPriority="high"
+              load="now"
             />
           </div>
         </div>

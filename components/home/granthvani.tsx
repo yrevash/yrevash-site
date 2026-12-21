@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Picture } from '@/components/picture'
 import { site } from '@/lib/site'
 
 const facts = [
@@ -52,7 +52,7 @@ export function GranthVani() {
             </svg>
           </div>
           <div className="gv-handset">
-            <Image src="/images/granthvani-home.png" alt="GranthVani home screen: mala jap, today’s tithi and a box to ask a question" width={574} height={1304} sizes="316px" />
+            <Picture src="/images/granthvani-home.png" alt="GranthVani home screen: mala jap, today’s tithi and a box to ask a question" sizes="316px" load="soon" />
           </div>
         </div>
       </div>

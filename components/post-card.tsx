@@ -1,12 +1,12 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import { Picture } from '@/components/picture'
 import { formatDate, type Post } from '@/lib/post-types'
 
-export function PostCard({ post, as: Heading = 'h3', showTopic = false, eager = false }: { post: Post; as?: 'h2' | 'h3'; showTopic?: boolean; eager?: boolean }) {
+export function PostCard({ post, as: Heading = 'h3', showTopic = false, load = 'soon' }: { post: Post; as?: 'h2' | 'h3'; showTopic?: boolean; load?: 'now' | 'soon' | 'late' }) {
   return (
     <Link className="post" href={`/blog/${post.slug}`}>
       <div className="cover">
-        <Image src={post.cover} alt="" width={1600} height={640} sizes="(max-width: 1080px) 100vw, 640px" loading={eager ? 'eager' : 'lazy'} />
+        <Picture src={post.cover} alt="" sizes="(max-width: 700px) 92vw, 640px" load={load} />
       </div>
       <Heading>{post.title}</Heading>
       <p>{post.description}</p>

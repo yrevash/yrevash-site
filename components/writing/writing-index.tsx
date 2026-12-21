@@ -36,7 +36,7 @@ export function WritingIndex({ posts, children }: { posts: Post[]; children: Rea
       <div className="wrap w-lists">
         {ready.length > 0 && (
           <div className="w-cards">
-            {ready.map((post) => <PostCard key={post.slug} post={post} as="h2" showTopic eager />)}
+            {ready.map((post, i) => <PostCard key={post.slug} post={post} as="h2" showTopic load={i ? 'soon' : 'now'} />)}
           </div>
         )}
         {soon.length > 0 && (

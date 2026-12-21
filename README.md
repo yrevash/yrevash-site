@@ -26,6 +26,10 @@ Each post is one file, `content/<slug>.md`, with its page at `/blog/<slug>`. The
 
 After changing a page's text, move `pagesUpdated` in `app/sitemap.ts` to that day.
 
+## Pictures
+
+Put a picture in `public/images` and show it with `<Picture src="/images/name.png" ... />`. Small, fast copies are made by `scripts/images.mjs` before every `npm run dev` and build. After adding one while `npm run dev` is running, run `npm run images`.
+
 ## Instagram video (optional, free)
 
 The home page can show your newest Instagram video. It checks every hour and keeps the last good answer if Instagram is down. Without a key there is no Videos column.

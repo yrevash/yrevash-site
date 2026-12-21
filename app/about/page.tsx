@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { PageJsonLd } from '@/components/json-ld'
+import { Picture } from '@/components/picture'
 import { PageTop } from '@/components/page-top'
 import { SiteFooter } from '@/components/site-footer'
 import { pageMetadata } from '@/lib/metadata'
@@ -37,7 +37,7 @@ export default function AboutPage() {
       <main id="main">
         <PageTop current="about" color="yellow" star="var(--pink)" title={'About\nYash Tiwari'} intro="I’m an AI engineer and founder from Thane, near Mumbai. I build GranthVani, release small open models and write posts that explain how AI works.">
           <div className="p-photo">
-            <Image src="/images/yash-tiwari-portrait.jpg" alt="Yash Tiwari smiling, in a dark shirt" width={1008} height={1080} sizes="(max-width: 820px) 90vw, 520px" preload />
+            <Picture src="/images/yash-tiwari-portrait.jpg" alt="Yash Tiwari smiling, in a dark shirt" sizes="(max-width: 820px) 90vw, 520px" load="now" />
           </div>
         </PageTop>
         <section className="p-story wrap" aria-label="What I do">

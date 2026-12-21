@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "npm run images",
     "dev": "next dev",
+    "prebuild": "npm run images",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "pretypecheck": "npm run images",
     "typecheck": "tsc --noEmit",
-    "add-post": "node scripts/add-post.mjs"
+    "add-post": "node scripts/add-post.mjs",
+    "images": "node scripts/images.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^3.0.0",

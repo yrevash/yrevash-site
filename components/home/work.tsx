@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import { Picture } from '@/components/picture'
 
 /** 48 dots filled at first, then 95. */
 function Dots() {
@@ -99,7 +99,7 @@ export function Work() {
             <a className="btn yellow" href="https://revvec.vercel.app/">See revvec</a>
           </div>
           <div className="work-revvec-shot">
-            <Image src="/images/revvec.jpg" alt="revvec answering a question about the Perseverance rover, with its sources below" width={1200} height={1122} sizes="(max-width: 820px) 90vw, 624px" />
+            <Picture src="/images/revvec.jpg" alt="revvec answering a question about the Perseverance rover, with its sources below" sizes="(max-width: 820px) 90vw, 624px" load="soon" />
           </div>
         </article>
       </div>

@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# made by scripts/images.mjs
+/public/img
+/lib/images.json
+
 # production
 /build
 
