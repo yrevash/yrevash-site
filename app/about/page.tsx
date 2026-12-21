@@ -51,7 +51,7 @@ const answers = [
   },
   {
     question: 'What does Yash write about?',
-    answer: <>AI, from the start and in plain words. So far there are posts on <Link href="/blog/machine-learning-clearly-explained">machine learning</Link> and on <Link href="/blog/langchain-clearly-explained">building an AI agent with LangChain</Link>.</>,
+    answer: <>AI, from the start and in plain words. So far there are posts on <Link href="/blog/machine-learning-clearly-explained">machine learning</Link>, on <Link href="/blog/langchain-clearly-explained">building an AI agent with LangChain</Link> and on <Link href="/blog/how-a-tiny-ai-model-builds-cad-parts">a tiny model that builds CAD parts</Link>.</>,
   },
 ]
 

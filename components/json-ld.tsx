@@ -92,7 +92,7 @@ export function ProjectJsonLd({ page, name, tools }: { page: ProjectPage; name: 
           programmingLanguage: tools[0],
           license: page.license,
           author: { '@id': personId },
-          sameAs: page.links.slice(1).map((l) => l.href),
+          sameAs: page.links.slice(1).map((l) => l.href).filter((href) => href.startsWith('https://')),
         },
         person,
         {

@@ -77,6 +77,7 @@ export const projectPages: ProjectPage[] = [
       { href: 'https://github.com/yrevash/forge', label: 'Code on GitHub' },
       { href: 'https://huggingface.co/yrevash/forge-s1', label: 'Model on Hugging Face' },
       { href: 'https://huggingface.co/datasets/yrevash/forge-d1', label: 'Training data' },
+      { href: '/blog/how-a-tiny-ai-model-builds-cad-parts', label: 'Read the article' },
     ],
   },
   {
