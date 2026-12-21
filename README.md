@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# yrevash.com
 
-## Getting Started
+Next.js (App Router), React, plain CSS. Hosted on Vercel.
 
-First, run the development server:
+    npm install
+    npm run dev
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Add an article
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Finish it in the articles folder with a `cover.png`, then run one command. It copies the text, pictures and clips, and the page, sitemap, feed and link image follow by themselves.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+    npm run add-post -- <article folder>/final --topic "AI agents" --title "..." --description "..."
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Each post is one file, `content/<slug>.md`, with its page at `/blog/<slug>`. The lines at the top hold its title, date and search text. The list under "Coming up" is in `lib/post-types.ts`.
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+| Page | Text lives in |
+|---|---|
+| `/` | `components/home/` |
+| `/about` | `app/about/page.tsx` |
+| `/projects` | `lib/projects.ts` |
+| `/skills` | `lib/skills.ts` |
+| `/blog` and `/blog/<slug>` | `content/<slug>.md` |
+| `/contact` | `app/contact/page.tsx`, links in `lib/site.ts` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+After changing a page's text, move `pagesUpdated` in `app/sitemap.ts` to that day.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Instagram video (optional, free)
 
-## Deploy on Vercel
+The home page can show your newest Instagram video. It checks every hour and keeps the last good answer if Instagram is down. Without a key there is no Videos column.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Set these in Vercel, under Settings, Environment Variables (never in the code):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Name | What it is |
+|---|---|
+| `INSTAGRAM_ACCESS_TOKEN` | Key from your Meta app. It lasts 60 days and renews itself every week |
+| `CRON_SECRET` | Protects the weekly renewal |
+
+The renewed Instagram key is kept in the private Vercel Blob store connected to the project.

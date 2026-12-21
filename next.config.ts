@@ -1,10 +1,17 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
-const nextConfig: NextConfig = {
+const config: NextConfig = {
+  poweredByHeader: false,
   images: {
-    domains: [],
+    formats: ['image/avif', 'image/webp'],
+    // Covers of Instagram videos.
+    remotePatterns: [
+      { protocol: 'https', hostname: '**.cdninstagram.com' },
+      { protocol: 'https', hostname: '**.fbcdn.net' },
+    ],
   },
-  turbopack: {},
-};
+  // The home page is rebuilt on the server every hour and lists the posts, so it needs these files there.
+  outputFileTracingIncludes: { '/': ['./content/*.md'] },
+}
 
-export default nextConfig;
+export default config

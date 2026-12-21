@@ -1,23 +1,28 @@
-import type { Metadata } from 'next'
-import { Montserrat } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Archivo } from 'next/font/google'
+import { site } from '@/lib/site'
 import './globals.css'
-import ClientShell from '@/components/client-shell'
 
-const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat' })
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Yash Tiwari | AI Engineer',
-  description: 'Building production AI systems, LLM agents, and computer vision pipelines.',
-  icons: {
-    icon: '/favicon.ico',
-  },
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: '%s | Yash Tiwari' },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_GB' },
+  twitter: { card: 'summary_large_image', site: '@yrevash', creator: '@yrevash' },
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = { themeColor: '#1f4fe0' }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={montserrat.className}>
-        <ClientShell>{children}</ClientShell>
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        {children}
       </body>
     </html>
   )

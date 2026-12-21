@@ -1,0 +1,85 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ArticleJsonLd } from '@/components/json-ld'
+import { PostCard } from '@/components/post-card'
+import { SiteFooter } from '@/components/site-footer'
+import { SiteHeader } from '@/components/site-header'
+import { ArticleBody } from '@/components/writing/article-body'
+import { pageMetadata } from '@/lib/metadata'
+import { formatDate } from '@/lib/post-types'
+import { getArticle, posts } from '@/lib/posts'
+import { site } from '@/lib/site'
+import '../blog.css'
+
+export const dynamicParams = false
+export const generateStaticParams = () => posts.map(({ slug }) => ({ slug }))
+
+export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): Promise<Metadata> {
+  const article = getArticle((await params).slug)
+  if (!article) return {}
+  const { post, metaTitle, metaDescription } = article
+  return pageMetadata({
+    title: metaTitle,
+    description: metaDescription,
+    path: `/blog/${post.slug}`,
+    article: { published: post.date, section: post.topic },
+  })
+}
+
+export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>) {
+  const article = getArticle((await params).slug)
+  if (!article) notFound()
+  const { post, blocks, words, minutes } = article
+  const next = posts[(posts.indexOf(post) + 1) % posts.length]
+  // Both titles end the same way, so the break always falls before "Clearly".
+  const [name, rest] = post.title.split(/ (?=Clearly )/)
+
+  return (
+    <>
+      <div className="a-top"><SiteHeader current="blog" /></div>
+      <main id="main">
+        <article>
+          <header className="a-hero">
+            <i className="a-sun" aria-hidden="true" />
+            <i className="star a-star" aria-hidden="true" />
+            <div className="wrap">
+              <h1>{name}{rest && <> <br />{rest}</>}</h1>
+              <p className="w-intro">{article.intro}</p>
+              <p className="a-byline">
+                By <Link href="/">{site.name}</Link>, <time dateTime={post.date}>{formatDate(post.date)}</time>. {`A ${minutes} minute read.`}
+                {article.madeWith && ` ${article.madeWith}`}
+              </p>
+            </div>
+          </header>
+          <div className="a-grid wrap">
+            <nav className="a-toc on-yellow" aria-labelledby="toc">
+              <h2 id="toc">In this post</h2>
+              <ol>
+                {blocks.map((block) => block.type === 'heading' && (
+                  <li key={block.id}><a href={`#${block.id}`}>{block.text}</a></li>
+                ))}
+              </ol>
+            </nav>
+            <div className="prose">
+              <ArticleBody blocks={blocks} slug={post.slug} />
+            </div>
+          </div>
+        </article>
+        {next !== post && (
+          <section className="a-next on-pink" aria-labelledby="next">
+            <div className="wrap">
+              <div>
+                <h2 id="next">Read this next</h2>
+                {article.nextText && <p>{article.nextText}</p>}
+              </div>
+              <PostCard post={next} showTopic />
+            </div>
+          </section>
+        )}
+      </main>
+      <SiteFooter />
+      <ArticleJsonLd post={post} description={article.metaDescription} words={words} />
+    </>
+  )
+}

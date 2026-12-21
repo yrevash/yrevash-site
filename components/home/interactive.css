@@ -1,0 +1,84 @@
+/* Teach a spam filter, and the Forge-S1 part */
+.lab-lead { margin: 24px 0 0; max-width: 23em; font-size: clamp(19px, 1.5vw, 21px); line-height: 1.45; }
+.teach-section .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.teach-section { position: relative; background: var(--pink); color: var(--ink); overflow: hidden; }
+.teach { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 640px; }
+.teach-text { padding: clamp(56px, 6.4vw, 96px) clamp(24px, 4vw, 64px) clamp(56px, 6.4vw, 96px) max(var(--gutter), calc(50vw - 624px)); }
+.teach-lead { max-width: 25em; }
+.teach-score { margin: 26px 0 0; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 650; text-wrap: balance; }
+.teach-tap { margin: 26px 0 10px; font-size: 18px; font-weight: 600; }
+.teach-buttons { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.teach-buttons .btn { padding: 0 18px; background: #fff; color: var(--ink); font-size: 17px; }
+.teach-buttons .btn[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.teach-buttons .teach-again { padding: 0; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.teach-note { margin: 26px 0 0; max-width: 28em; font-size: 17px; line-height: 1.45; }
+.teach-note a { font-weight: 600; }
+.teach-plot { position: relative; min-height: 420px; background: var(--blue); }
+.teach-plot canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; outline: none; }
+.teach-keys { display: none; position: absolute; left: 24px; top: 24px; margin: 0; max-width: calc(100% - 48px); padding: 10px 14px; background: var(--ink); color: #fff; font-size: 16px; line-height: 1.35; font-weight: 600; pointer-events: none; }
+.teach-plot canvas:focus-visible + .teach-keys { display: block; }
+.teach-plot:has(canvas:focus-visible)::after { content: ''; position: absolute; inset: 0; border: 5px solid var(--ink); outline: 3px solid #fff; outline-offset: -8px; pointer-events: none; }
+
+.forge-mat {
+  overflow: hidden; color: #fff; background-color: var(--green);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 2px, transparent 2px), linear-gradient(90deg, rgba(255, 255, 255, 0.12) 2px, transparent 2px),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  background-position: center top;
+}
+.forge-mat :focus-visible { outline-color: var(--yellow); }
+.forge {
+  position: relative; min-height: 870px; display: flex; flex-direction: column; justify-content: space-between; gap: 56px;
+  padding-top: clamp(64px, 7vw, 104px); padding-bottom: clamp(40px, 4vw, 60px);
+}
+.forge-text { position: relative; z-index: 2; align-self: flex-start; } /* only as wide as its words, so the part behind can be dragged */
+.forge-text .btn { margin-top: 28px; }
+.forge-stage { position: absolute; z-index: 1; right: -7%; top: 7%; width: 64%; height: 64%; }
+.forge-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.forge-stage canvas:focus-visible { outline-offset: -6px; }
+.forge-stage canvas[data-held] { cursor: grabbing; }
+.forge-plan { position: relative; z-index: 2; }
+.forge-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin-bottom: 16px; }
+.forge-bar p { margin: 0; flex: 1 1 400px; max-width: 32em; font-size: 18px; line-height: 1.45; }
+.forge-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; font-size: 16px; font-weight: 600; }
+.forge-controls label { display: grid; gap: 4px; }
+/* 44px to touch, in the space of 32px */
+.forge-controls input { width: 190px; height: 44px; margin: -4px 2px; accent-color: var(--yellow); cursor: pointer; }
+.forge-controls .btn { min-height: 46px; padding: 0 20px; font-size: 17px; }
+.forge-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.forge-steps li { display: grid; }
+.forge-step {
+  text-align: left; border: 0; border-radius: 0; font: inherit; color: var(--ink); background: #fff; min-height: 76px; padding: 13px 14px 14px; cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.forge-step:disabled, div.forge-step { cursor: default; }
+.forge-step b { display: block; font-size: 17px; font-weight: 650; }
+.forge-step span { display: block; margin-top: 3px; font-size: 15px; }
+.forge-step[aria-pressed='false'] { background: #07503b; color: #fff; }
+.forge-step[aria-pressed='false'] b { text-decoration: line-through; }
+.forge-step[data-active] { background: var(--yellow); color: var(--ink); }
+/* no WebGL: just the words and the plan */
+.forge:has([data-flat]) { min-height: 0; }
+
+@media (max-width: 1350px) {
+  .forge-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1180px) {
+  .forge-stage { right: 0; width: 57%; }
+}
+@media (max-width: 999px) {
+  .teach { grid-template-columns: minmax(0, 1fr); }
+  .teach-text { padding: 64px var(--gutter) 40px; }
+  .teach-plot { height: min(110vw, 560px); }
+  .forge { min-height: 0; gap: 8px; }
+  .forge:has([data-flat]) { gap: 40px; }
+  .forge-stage { position: relative; right: auto; top: auto; width: calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); height: 340px; }
+}
+@media (min-width: 640px) and (max-width: 999px) {
+  .forge-stage { height: 460px; }
+}
+@media (max-width: 639px) {
+  .forge-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
