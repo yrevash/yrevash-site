@@ -2,6 +2,8 @@ import type { NextConfig } from 'next'
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // The styles are small, so they travel inside the page and nothing has to load before it can show.
+  experimental: { inlineCss: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     // Covers of Instagram videos.

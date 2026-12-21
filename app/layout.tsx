@@ -1,9 +1,16 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo } from 'next/font/google'
+import localFont from 'next/font/local'
 import { site } from '@/lib/site'
 import './globals.css'
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
+/** Archivo, cut down to what the styles use so it arrives fast: weights 400 to 700, widths 100% to 112%, Latin letters. */
+const archivo = localFont({
+  src: './fonts/archivo.woff2',
+  weight: '400 700',
+  declarations: [{ prop: 'font-stretch', value: '100% 112%' }],
+  variable: '--font-archivo',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
