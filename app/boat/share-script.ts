@@ -2,21 +2,29 @@
  * Runs next to the game and never touches its code. It asks the server for a start code when a game begins and for a
  * signed score when it ends, then points "Share on X" and "Copy link" at that page. If the server says no or cannot be
  * reached, the link goes to the game without a score picture. The game's test mode (?cap) never gets a signed score.
+ * Once the score is signed, the end screen shows the picture X will put under the post, in place of the written score.
  */
 export const shareScript = `addEventListener('DOMContentLoaded', () => {
   const home = 'https://www.yrevash.com/boat', $ = id => document.getElementById(id), tweet = $('tweet'), share = $('share');
   const test = new URLSearchParams(location.search).has('cap');
   const ask = body => test ? Promise.resolve(null) : fetch('/boat/run', { method: 'POST', body }).then(r => r.ok ? r.json() : null).catch(() => null);
   const point = url => { const u = new URL(tweet.href); u.searchParams.set('url', url); tweet.href = u.href.replace(/\\+/g, '%20'); };
+  document.head.insertAdjacentHTML('beforeend', '<style>#pic{display:none;width:min(88vw,calc(clamp(120px,31vh,260px)*1.905));height:auto;border-radius:14px}.pic #pic{display:block}.pic #score,.pic #ppl{display:none}</style>');
+  const pic = new Image(); pic.id = 'pic'; $('ppl').after(pic);
+  const hide = () => document.body.classList.remove('pic');
+  const show = async (score, n, mine) => {
+    pic.alt = n + (n === 1 ? ' person' : ' people') + ' brought home'; pic.src = '/boat/' + score + '/card.jpg';
+    try { await pic.decode(); if (mine === game && document.body.dataset.mode === 'end') document.body.classList.add('pic'); } catch { /* the written score stays */ }
+  };
   let start = Promise.resolve(null), game = 0;
   new MutationObserver(async () => {
     const mode = document.body.dataset.mode;
-    if (mode === 'play') { game++; start = ask(); }
+    if (mode === 'play') { game++; start = ask(); hide(); }
     if (mode !== 'end') return;
     const mine = game, score = +$('score').textContent;
     point(home);
     const s = await start, done = s && await ask(JSON.stringify({ start: s.start, score }));
-    if (done && mine === game) point(home + '/' + done.score);
+    if (done && mine === game) { point(home + '/' + done.score); show(done.score, score, mine); }
   }).observe(document.body, { attributeFilter: ['data-mode'] });
   addEventListener('click', async e => {
     if (!share.contains(e.target)) return;
