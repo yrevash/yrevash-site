@@ -3,6 +3,7 @@ import Link from 'next/link'
 const pages = [
   ['about', 'About'],
   ['projects', 'Projects'],
+  ['games', 'Games'],
   ['skills', 'Skills'],
   ['blog', 'Blog'],
   ['contact', 'Contact'],

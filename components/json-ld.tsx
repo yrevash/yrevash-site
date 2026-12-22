@@ -33,7 +33,7 @@ const person = {
   sameAs: profiles.map((p) => p.href),
 }
 
-/** For About, Projects, Skills and Contact. Each one is about the same person, so Google can join them up. */
+/** For About, Projects, Games, Skills and Contact. Each one is about the same person, so Google can join them up. */
 export function PageJsonLd({ type, title, description, path, name, items }: {
   type: 'ProfilePage' | 'CollectionPage' | 'WebPage' | 'ContactPage'
   title: string
@@ -41,7 +41,7 @@ export function PageJsonLd({ type, title, description, path, name, items }: {
   path: string
   /** Short name in the trail under the search result */
   name: string
-  items?: { id: string; name: string; headline: string; page?: boolean }[]
+  items?: { id: string; name: string; headline: string; page?: boolean; path?: string }[]
 }) {
   const url = `${site.url}${path}`
   return (
@@ -59,7 +59,7 @@ export function PageJsonLd({ type, title, description, path, name, items }: {
           ...(items && {
             mainEntity: {
               '@type': 'ItemList',
-              itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, description: p.headline, url: p.page ? `${url}/${p.id}` : `${url}#${p.id}` })),
+              itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, description: p.headline, url: p.path ? `${site.url}${p.path}` : p.page ? `${url}/${p.id}` : `${url}#${p.id}` })),
             },
           }),
         },

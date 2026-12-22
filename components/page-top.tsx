@@ -1,9 +1,9 @@
 import { SiteHeader, type Section } from '@/components/site-header'
 
-/** The coloured block at the top of the About, Projects, Skills and Contact pages, with the menu inside it. */
+/** The coloured block at the top of the About, Projects, Games, Skills and Contact pages, with the menu inside it. */
 export function PageTop({ current, color, star, title, intro, children }: {
   current: Section
-  color: 'yellow' | 'green' | 'orange' | 'mint'
+  color: 'yellow' | 'green' | 'orange' | 'mint' | 'blue'
   star: string
   title: string
   intro: string

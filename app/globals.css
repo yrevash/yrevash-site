@@ -58,6 +58,10 @@ a:hover { text-decoration-color: var(--orange); }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(16px, 2.4vw, 34px); font-size: 17px; font-weight: 500; }
 .site-nav a, .footer-links a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .site-nav a:hover, .site-nav a[aria-current='page'], .footer-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+@media (max-width: 480px) {
+  /* Six links on one line. */
+  .site-nav { gap: 0 12px; font-size: clamp(14px, 4vw, 17px); }
+}
 
 /* footer */
 .site-footer { background: var(--ink); color: #fff; overflow: hidden; }

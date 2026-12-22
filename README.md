@@ -28,6 +28,7 @@ When the text changes later, set `updated:` to that day. After the new version i
 | `/about` | `app/about/page.tsx` |
 | `/projects` | `lib/projects.ts` |
 | `/projects/<id>` | `lib/project-pages.ts` |
+| `/games` | `lib/games.ts` |
 | `/skills` | `lib/skills.ts` |
 | `/blog` and `/blog/<slug>` | `content/<slug>.md` |
 | `/contact` | `app/contact/page.tsx`, links in `lib/site.ts` |
