@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...['about', 'projects', 'skills', 'contact'].map((page) => ({ url: `${site.url}/${page}`, lastModified: pagesUpdated })),
     ...projectPages.map((p) => ({ url: `${site.url}/projects/${p.id}`, lastModified: pagesUpdated })),
     { url: `${site.url}/boat`, lastModified: '2026-12-22' },
+    { url: `${site.url}/rickshaw`, lastModified: '2026-12-22' },
     { url: `${site.url}/blog`, lastModified },
     ...posts.map((p) => ({
       url: `${site.url}/blog/${p.slug}`,

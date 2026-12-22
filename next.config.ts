@@ -17,6 +17,7 @@ const config: NextConfig = {
       // The name changes when the picture changes, so a browser can keep it for a year.
       { source: '/img/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/boat/:file(game-.+\\.js)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/rickshaw/:file(game-.+\\.js)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       // Clips in articles and their first frames.
       { source: '/blog/:slug/:file(.+\\.(?:mp4|webp))', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
     ]
