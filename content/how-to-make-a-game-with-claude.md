@@ -13,7 +13,7 @@ short: To make a 3D browser game with Claude Opus 5.6, ask for ideas first, get 
 
 At 1:08 in the afternoon I asked Claude for a rickshaw game. By 2:22 there was a small rainy Mumbai running in my browser, with traffic, shops, and an auto rickshaw that goes up on two wheels if you turn too hard.
 
-It was the second game that day. The first one, about a fishing boat and a very large sea monster, had gone online before sunrise. Claude Opus 5.6 wrote the code for both, and it also helped me write this article from the notes it kept while building.
+It was the second game that day. The first one, about a fishing boat and a very large sea monster, had gone online before sunrise. Claude Opus 5.6 helped me make both games.
 
 ![A yellow and black auto rickshaw jumps off a ramp and drives through a wet Mumbai street](clip-a.mp4)
 *Monsoon Meter. A bot is driving here, which is why it's this good.*
