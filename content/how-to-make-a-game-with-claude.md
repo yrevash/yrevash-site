@@ -11,21 +11,21 @@ madeWith: Claude Opus 5.6, Claude Code, Three.js, ElevenLabs.
 short: To make a 3D browser game with Claude Opus 5.6, ask for ideas first, get one short moving test before the full game, have a second agent and a bot play it, ask for numbers and not "is it fixed", then play it yourself with the sound on.
 ---
 
-The traffic in my game had stopped, and part of the reason was cows.
+I made two 3D games in one day with Claude Opus 5.6. Claude wrote the code. I told it what I wanted, played each version and said what was wrong.
 
-They were parked in the lane, and no driver knew how to go around one. At that point 59% of the vehicles were standing still. It might be the most realistic thing in the whole game.
+The first is a boat game. You're in a small fishing boat at night, picking up stranded people in a storm while a sea monster comes after you.
 
-This was my second 3D game that day. I'd asked for it at 1:08 in the afternoon, and by 2:22 a small rainy Mumbai was running in my browser. I kept fixing it for the rest of the afternoon. Claude Opus 5.6 helped me make both games.
+The second is a rickshaw game. You drive an auto through Mumbai in the rain and earn as much as you can before your shift ends. I asked for it at 1:08 in the afternoon, and the first full version was running in my browser at 2:22. That's the 74 minutes in the title. I spent the rest of the afternoon fixing it.
 
 ![A yellow and black auto rickshaw jumps off a ramp and drives through a wet Mumbai street](clip-a.mp4)
-*Monsoon Meter. A bot is driving here, which is why it's this good.*
+*Monsoon Meter, the rickshaw game. A bot is driving in this clip.*
 
-You can play them now, free and without an account: [Monsoon Meter](https://www.yrevash.com/rickshaw) and [Small Boat, Bad Night](https://www.yrevash.com/boat).
+You can play both now, free and without an account: [Monsoon Meter](https://www.yrevash.com/rickshaw) and [Small Boat, Bad Night](https://www.yrevash.com/boat).
 
 ![A small fishing boat in a storm under a huge glowing sea monster with its mouth open](fig01.png)
-*Small Boat, Bad Night. You're the one in the small boat.*
+*Small Boat, Bad Night, the boat game.*
 
-Here's how to make one, with the prompts, and what games like these get on the Play Store.
+Below are the six steps I'd follow to make another one, with prompts you can copy. There's also a rickshaw game on the Play Store with more than 50 million downloads, so at the end I looked up what ads in games like these can pay.
 
 ## What you need
 
@@ -77,7 +77,7 @@ The first playable boat game took 16 minutes. It looked finished.
 
 Then a second Claude agent played it for about 24 minutes. It found a white flash every few seconds and a start button that was partly covered on phones. Simple bots showed that a beginner would sink in about 80 seconds, so the monster's first attack got softer.
 
-The rickshaw's traffic jam came out the same way. Bots drove full shifts, and the traffic around them kept getting slower. Cows were one cause. The other was cars driving into crossings they couldn't get out of. Once both were fixed, the traffic went from 2 metres a second to between 4 and 5.
+Bots tested the rickshaw game too, and they found a traffic jam. The longer they drove, the slower the traffic around them got. Some cows were standing in the road, and the cars didn't know how to drive around them. Other cars drove into crossings and got stuck there. Once both were fixed, the traffic went from 2 metres a second to between 4 and 5.
 
 ```prompt
 Start a new agent that hasn't seen the code. Its only job is to break the game, at laptop size and at phone size. Then write a bot that plays 10 full games. Tell me how long they last and what slowly gets worse the longer the game runs.
