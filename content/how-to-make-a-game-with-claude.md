@@ -11,7 +11,7 @@ madeWith: Claude Opus 5.6, Claude Code, Three.js, ElevenLabs.
 short: To make a 3D browser game with Claude Opus 5.6, ask for ideas first, get one short moving test before the full game, have a second agent and a bot play it, ask for numbers and not "is it fixed", then play it yourself with the sound on.
 ---
 
-I made two 3D games in one day with Claude Opus 5.6. Claude wrote the code. I told it what I wanted, played each version and said what was wrong.
+I made two 3D games in one day with Claude Opus 5.6. Claude wrote the code. I played each version and said what was wrong.
 
 The first is a boat game. You're in a small fishing boat at night, picking up stranded people in a storm while a sea monster comes after you.
 
@@ -25,7 +25,7 @@ You can play both now, free and without an account: [Monsoon Meter](https://www.
 ![A small fishing boat in a storm under a huge glowing sea monster with its mouth open](fig01.png)
 *Small Boat, Bad Night, the boat game.*
 
-Below are the six steps I'd follow to make another one, with prompts you can copy. There's also a rickshaw game on the Play Store with more than 50 million downloads, so at the end I looked up what ads in games like these can pay.
+Below are the six steps I'd follow again, with prompts you can copy. At the end I look at how many downloads games like these get on the Play Store, and what the ads can pay.
 
 ## What you need
 
@@ -77,7 +77,7 @@ The first playable boat game took 16 minutes. It looked finished.
 
 Then a second Claude agent played it for about 24 minutes. It found a white flash every few seconds and a start button that was partly covered on phones. Simple bots showed that a beginner would sink in about 80 seconds, so the monster's first attack got softer.
 
-Bots tested the rickshaw game too, and they found a traffic jam. The longer they drove, the slower the traffic around them got. Some cows were standing in the road, and the cars didn't know how to drive around them. Other cars drove into crossings and got stuck there. Once both were fixed, the traffic went from 2 metres a second to between 4 and 5.
+Bots also found a traffic jam in the rickshaw game. The longer they drove, the slower the traffic got. Cows were standing in the road, and the cars couldn't drive around them. Other cars got stuck in the crossings. Once both were fixed, the traffic went from 2 metres a second to between 4 and 5.
 
 ```prompt
 Start a new agent that hasn't seen the code. Its only job is to break the game, at laptop size and at phone size. Then write a bot that plays 10 full games. Tell me how long they last and what slowly gets worse the longer the game runs.
@@ -127,7 +127,7 @@ Claude built each game as one HTML file of about 1 MB or less. A file like that 
 
 Scores are the one thing to be careful with. Mine are in the share link, so anyone can try typing a bigger number into it. That's why the server signs each score, and a changed number doesn't work. That part needs a small server, so ask Claude for it before you share the link.
 
-Both run at 60 pictures a second on my Mac, at laptop and phone sizes, but they haven't been tested properly on a real phone, or in Safari or Firefox. If it breaks on yours, tell me which phone.
+Both run at 60 pictures a second on my Mac, at laptop and phone sizes, but they haven't been tested properly on a real phone, or in Safari or Firefox.
 
 ## What if I put them on the Play Store?
 
@@ -146,7 +146,7 @@ Trying is cheap, though. A Google Play developer account is [$25, paid once](htt
 
 ## Your turn
 
-Copy the first prompt, change nothing, and see which three ideas you get. That takes a few minutes, and you'll know by the end if you want to build one.
+Copy the first prompt, change nothing, and see which three ideas you get.
 
 Or just play mine. [Drive the rickshaw](https://www.yrevash.com/rickshaw), [survive the monster](https://www.yrevash.com/boat), and tell me your score.
 
