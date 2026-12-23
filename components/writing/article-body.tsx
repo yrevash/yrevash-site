@@ -45,6 +45,13 @@ function BlockView({ block, media }: { block: Block; media: string }) {
         </table>
       )
     case 'code':
+      // Prompts are sentences, so they wrap. Code and terminal text scroll sideways.
+      if (block.lang === 'prompt') return (
+        <div className="code prompt">
+          <pre tabIndex={0} role="group" aria-label="Prompt"><code>{block.code}</code></pre>
+          <CopyButton label="Copy prompt" />
+        </div>
+      )
       return block.lang === 'python' ? (
         <div className="code">
           <pre tabIndex={0} role="group" aria-label="Python code"><PythonCode code={block.code} /></pre>

@@ -77,6 +77,8 @@
 .prose .code pre { margin: 0; }
 .code-copy { min-width: 76px; min-height: 44px; margin: 7px 7px 7px 0; padding: 0 12px; border: 0; background: #2a3040; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
 .code-copy:hover { background: #3a4257; }
+.code.prompt { background: var(--pale); color: var(--ink); }
+.prose .prompt pre { background: none; white-space: pre-wrap; overflow-wrap: break-word; }
 .py-str { color: var(--mint); }
 .py-com { color: #aab2c5; }
 .py-key { color: #ff9cc8; }
