@@ -1,3 +1,4 @@
+import { withCoffee } from '@/lib/game-coffee'
 import { site } from '@/lib/site'
 import { html } from './page-html'
 import { shareScript } from './share-script'
@@ -33,7 +34,7 @@ export function gamePage(score?: number, signed?: string) {
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>${shareScript}</script>`
-  return new Response(html.replace('<!--HEAD-->', () => head), {
+  return new Response(withCoffee(html).replace('<!--HEAD-->', () => head), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=31536000' },
   })
 }

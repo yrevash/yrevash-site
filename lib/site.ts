@@ -16,6 +16,8 @@ export const site = {
     'https://apps.apple.com/in/app/granthvani/id6827246856',
   ],
   instagram: 'https://www.instagram.com/yrevash',
+  /** Shown at the bottom of every page, at the end of every article, and on the games' start and end screens. */
+  coffee: 'https://buymeacoffee.com/yrevash',
 }
 
 /** Every profile, all under the same name. The footer, About, Contact and the data for search engines use this list. */

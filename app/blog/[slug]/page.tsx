@@ -65,6 +65,7 @@ export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>)
             <div className="prose">
               {article.short && <p className="a-short"><strong>In short:</strong> {article.short}</p>}
               <ArticleBody blocks={blocks} slug={post.slug} />
+              <p className="a-coffee"><span>If this helped you, you can buy me a coffee. It helps me write more.</span> <a className="btn ink" href={site.coffee}>Buy me a coffee</a></p>
             </div>
           </div>
         </article>

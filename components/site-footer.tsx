@@ -14,6 +14,7 @@ export function SiteFooter() {
             <p>New posts go up on X the day they are out. If you use a feed reader, there is a feed too.</p>
             <div className="actions">
               <a className="btn orange" href={site.x}>Follow on X</a>
+              <a className="btn yellow" href={site.coffee}>Buy me a coffee</a>
               <a className="textlink" href="/feed.xml">RSS feed</a>
             </div>
           </div>
