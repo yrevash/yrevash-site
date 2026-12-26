@@ -19,6 +19,7 @@ const config: NextConfig = {
       { source: '/boat/:file(game-.+\\.js)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/rickshaw/:file(game-.+\\.js)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/without-ticket/:file(.+\\.(?:js|css|jpg))', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }] },
+      { source: '/without-ticket/:version(v\\d+)/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       // Clips in articles and their first frames.
       { source: '/blog/:slug/:file(.+\\.(?:mp4|webp))', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
     ]

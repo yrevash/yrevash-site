@@ -39,6 +39,10 @@ After changing a page's text, move `pagesUpdated` in `app/sitemap.ts` to that da
 
 Put a picture in `public/images` and show it with `<Picture src="/images/name.png" ... />`. Small, fast copies are made by `scripts/images.mjs` before every `npm run dev` and build. After adding one while `npm run dev` is running, run `npm run images`.
 
+## The Without Ticket game
+
+`/without-ticket` is `app/without-ticket/game.html` plus the files in `public/without-ticket/v1`. The game itself is made in `~/personal/yrevash/games/master`. To put a change online: run `bash tools/ship.sh v2` there, set `version` in `app/without-ticket/route.ts` to the new name and delete the old folder.
+
 ## Instagram video (optional, free)
 
 The home page can show your newest Instagram video. It checks every hour and keeps the last good answer if Instagram is down. Without a key there is no Videos column.

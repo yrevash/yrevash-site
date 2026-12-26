@@ -1,0 +1,2014 @@
+{
+ "tc_start_1": {
+  "file": "vo/tc_start_1.mp3",
+  "group": "vo",
+  "event": "start",
+  "who": "tc",
+  "text": "अरे ओ! टिकट! टिकट दिखा!",
+  "en": "Hey you! Ticket! Show me the ticket!",
+  "dur": 2.18
+ },
+ "tc_start_2": {
+  "file": "vo/tc_start_2.mp3",
+  "group": "vo",
+  "event": "start",
+  "who": "tc",
+  "text": "ए हीरो! रुक! टिकट किधर है?",
+  "en": "Oi, hero! Stop! Where's your ticket?",
+  "dur": 2.23
+ },
+ "tc_start_3": {
+  "file": "vo/tc_start_3.mp3",
+  "group": "vo",
+  "event": "start",
+  "who": "tc",
+  "text": "कॉलेज का टाइम है, टिकट का नहीं? रुक!",
+  "en": "Time for college, none for a ticket?",
+  "dur": 2.44
+ },
+ "tc_start_4": {
+  "file": "vo/tc_start_4.mp3",
+  "group": "vo",
+  "event": "start",
+  "who": "tc",
+  "text": "भाग मत! मेरी अभी ड्यूटी शुरू हुई है!",
+  "en": "Don't run! My shift just started!",
+  "dur": 2.52
+ },
+ "tc_caught_1": {
+  "file": "vo/tc_caught_1.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "tc",
+  "text": "चल बेटा, ढाई सौ रुपये फाइन!",
+  "en": "Come on, kid. 250 rupees fine!",
+  "dur": 2.12
+ },
+ "tc_caught_2": {
+  "file": "vo/tc_caught_2.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "tc",
+  "text": "पकड़ लिया! अब बोल, टिकट किधर है?",
+  "en": "Got you! Now, where's that ticket?",
+  "dur": 2.39
+ },
+ "tc_caught_3": {
+  "file": "vo/tc_caught_3.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "tc",
+  "text": "चाय पिला पहले... फिर फाइन भर!",
+  "en": "First buy me tea... then pay up!",
+  "dur": 1.81
+ },
+ "tc_caught_4": {
+  "file": "vo/tc_caught_4.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "tc",
+  "text": "हो गई दौड़? अब रसीद पे साइन कर!",
+  "en": "Done running? Now sign the receipt!",
+  "dur": 2.11
+ },
+ "tc_caught_5": {
+  "file": "vo/tc_caught_5.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "tc",
+  "text": "बीस साल की नौकरी में, पहली बार इतना भागा!",
+  "en": "Twenty years, never ran this much!",
+  "dur": 3.26
+ },
+ "tc_jump_1": {
+  "file": "vo/tc_jump_1.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "tc",
+  "text": "अरे, गिरेगा!",
+  "en": "Hey, you'll fall!",
+  "for": "m",
+  "dur": 1.23
+ },
+ "tc_jump_1f": {
+  "file": "vo/tc_jump_1f.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "tc",
+  "text": "अरे, गिरेगी!",
+  "en": "Hey, you'll fall!",
+  "for": "f",
+  "dur": 1.13
+ },
+ "tc_jump_2": {
+  "file": "vo/tc_jump_2.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "tc",
+  "text": "ये लोकल है, सर्कस नहीं!",
+  "en": "This is a local, not a circus!",
+  "dur": 1.98
+ },
+ "tc_jump_3": {
+  "file": "vo/tc_jump_3.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "tc",
+  "text": "ओलंपिक में जा ना! इधर क्यों कूदता है?",
+  "en": "Go to the Olympics! Why jump here?",
+  "for": "m",
+  "dur": 2.21
+ },
+ "tc_jump_3f": {
+  "file": "vo/tc_jump_3f.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "tc",
+  "text": "ओलंपिक में जा ना! इधर क्यों कूदती है?",
+  "en": "Go to the Olympics! Why jump here?",
+  "for": "f",
+  "dur": 2.39
+ },
+ "tc_slide_1": {
+  "file": "vo/tc_slide_1.mp3",
+  "group": "vo",
+  "event": "slide",
+  "who": "tc",
+  "text": "झुक के निकल गया! वाह!",
+  "en": "Ducked right under! Wow!",
+  "for": "m",
+  "dur": 1.78
+ },
+ "tc_slide_1f": {
+  "file": "vo/tc_slide_1f.mp3",
+  "group": "vo",
+  "event": "slide",
+  "who": "tc",
+  "text": "झुक के निकल गई! वाह!",
+  "en": "Ducked right under! Wow!",
+  "for": "f",
+  "dur": 1.87
+ },
+ "tc_slide_2": {
+  "file": "vo/tc_slide_2.mp3",
+  "group": "vo",
+  "event": "slide",
+  "who": "tc",
+  "text": "अरे, कपड़े कौन धोएगा?",
+  "en": "And who will wash those clothes?",
+  "dur": 1.65
+ },
+ "tc_slide_3": {
+  "file": "vo/tc_slide_3.mp3",
+  "group": "vo",
+  "event": "slide",
+  "who": "tc",
+  "text": "नीचे से नहीं, गेट से जाते हैं!",
+  "en": "Use the gate, not the gap!",
+  "dur": 2.31
+ },
+ "tc_coins_1": {
+  "file": "vo/tc_coins_1.mp3",
+  "group": "vo",
+  "event": "coins",
+  "who": "tc",
+  "text": "पैसे उठा रहा है, टिकट नहीं लेता!",
+  "en": "Picks up coins, won't buy a ticket!",
+  "for": "m",
+  "dur": 2.19
+ },
+ "tc_coins_1f": {
+  "file": "vo/tc_coins_1f.mp3",
+  "group": "vo",
+  "event": "coins",
+  "who": "tc",
+  "text": "पैसे उठा रही है, टिकट नहीं लेती!",
+  "en": "Picks up coins, won't buy a ticket!",
+  "for": "f",
+  "dur": 2.19
+ },
+ "tc_coins_2": {
+  "file": "vo/tc_coins_2.mp3",
+  "group": "vo",
+  "event": "coins",
+  "who": "tc",
+  "text": "इतने में तो फर्स्ट क्लास आ जाता!",
+  "en": "That much buys you first class!",
+  "dur": 1.72
+ },
+ "tc_coins_3": {
+  "file": "vo/tc_coins_3.mp3",
+  "group": "vo",
+  "event": "coins",
+  "who": "tc",
+  "text": "अरे, वो छुट्टा मुझे दे दे!",
+  "en": "Hey, give me that loose change!",
+  "dur": 1.68
+ },
+ "tc_near_1": {
+  "file": "vo/tc_near_1.mp3",
+  "group": "vo",
+  "event": "near",
+  "who": "tc",
+  "text": "बच गया! बाल-बाल बच गया!",
+  "en": "Phew! Missed by a hair!",
+  "for": "m",
+  "dur": 2.5
+ },
+ "tc_near_1f": {
+  "file": "vo/tc_near_1f.mp3",
+  "group": "vo",
+  "event": "near",
+  "who": "tc",
+  "text": "बच गई! बाल-बाल बच गई!",
+  "en": "Phew! Missed by a hair!",
+  "for": "f",
+  "dur": 2.17
+ },
+ "tc_near_2": {
+  "file": "vo/tc_near_2.mp3",
+  "group": "vo",
+  "event": "near",
+  "who": "tc",
+  "text": "मेरा बीपी बढ़ा दिया!",
+  "en": "There goes my blood pressure!",
+  "dur": 1.96
+ },
+ "tc_near_3": {
+  "file": "vo/tc_near_3.mp3",
+  "group": "vo",
+  "event": "near",
+  "who": "tc",
+  "text": "देख के! रिपोर्ट मुझे लिखनी पड़ेगी!",
+  "en": "Careful! I'd have to do the paperwork!",
+  "dur": 2.22
+ },
+ "tc_stumble_1": {
+  "file": "vo/tc_stumble_1.mp3",
+  "group": "vo",
+  "event": "stumble",
+  "who": "tc",
+  "text": "आ गया मैं! अब पकड़ा!",
+  "en": "Here I come! Got you now!",
+  "dur": 1.71
+ },
+ "tc_stumble_2": {
+  "file": "vo/tc_stumble_2.mp3",
+  "group": "vo",
+  "event": "stumble",
+  "who": "tc",
+  "text": "गिरा? मैंने बोला था ना!",
+  "en": "Fell? I told you so!",
+  "for": "m",
+  "dur": 1.83
+ },
+ "tc_stumble_2f": {
+  "file": "vo/tc_stumble_2f.mp3",
+  "group": "vo",
+  "event": "stumble",
+  "who": "tc",
+  "text": "गिरी? मैंने बोला था ना!",
+  "en": "Fell? I told you so!",
+  "for": "f",
+  "dur": 1.89
+ },
+ "tc_stumble_3": {
+  "file": "vo/tc_stumble_3.mp3",
+  "group": "vo",
+  "event": "stumble",
+  "who": "tc",
+  "text": "बस बेटा, अब दो कदम और!",
+  "en": "Just two more steps, kiddo!",
+  "dur": 1.97
+ },
+ "tc_losing_1": {
+  "file": "vo/tc_losing_1.mp3",
+  "group": "vo",
+  "event": "losing",
+  "who": "tc",
+  "text": "रुक... रुक बेटा... साँस लेने दे...",
+  "en": "Wait... wait, kid... let me breathe...",
+  "dur": 3.78
+ },
+ "tc_losing_2": {
+  "file": "vo/tc_losing_2.mp3",
+  "group": "vo",
+  "event": "losing",
+  "who": "tc",
+  "text": "अरे... कोई पानी पिलाओ...",
+  "en": "Somebody... some water... please...",
+  "dur": 1.49
+ },
+ "tc_losing_3": {
+  "file": "vo/tc_losing_3.mp3",
+  "group": "vo",
+  "event": "losing",
+  "who": "tc",
+  "text": "रिटायरमेंट में... दो साल बचे हैं...",
+  "en": "Two years... to retirement...",
+  "dur": 2.901
+ },
+ "tc_losing_4": {
+  "file": "vo/tc_losing_4.mp3",
+  "group": "vo",
+  "event": "losing",
+  "who": "tc",
+  "text": "तू जा... मैं अगली लोकल से आता हूँ...",
+  "en": "You go... I'll take the next local...",
+  "dur": 2.66
+ },
+ "tc_roof_1": {
+  "file": "vo/tc_roof_1.mp3",
+  "group": "vo",
+  "event": "roof",
+  "who": "tc",
+  "text": "नीचे उतर! ऊपर पच्चीस हज़ार वोल्ट है!",
+  "en": "Get down! That wire is 25,000 volts!",
+  "dur": 3.09
+ },
+ "tc_roof_2": {
+  "file": "vo/tc_roof_2.mp3",
+  "group": "vo",
+  "event": "roof",
+  "who": "tc",
+  "text": "छत पे सीट नंबर नहीं होता!",
+  "en": "There are no seats on the roof!",
+  "dur": 1.66
+ },
+ "tc_roof_3": {
+  "file": "vo/tc_roof_3.mp3",
+  "group": "vo",
+  "event": "roof",
+  "who": "tc",
+  "text": "उतर नीचे! मम्मी को फोन लगाऊँ क्या?",
+  "en": "Get down! Should I call your mummy?",
+  "dur": 2.49
+ },
+ "tc_rain_1": {
+  "file": "vo/tc_rain_1.mp3",
+  "group": "vo",
+  "event": "rain",
+  "who": "tc",
+  "text": "मेरा नया कोट भीग गया!",
+  "en": "My new coat is soaked!",
+  "dur": 1.71
+ },
+ "tc_rain_2": {
+  "file": "vo/tc_rain_2.mp3",
+  "group": "vo",
+  "event": "rain",
+  "who": "tc",
+  "text": "छतरी घर पे भूल गया, यार!",
+  "en": "I left my umbrella at home!",
+  "dur": 2.62
+ },
+ "tc_rain_3": {
+  "file": "vo/tc_rain_3.mp3",
+  "group": "vo",
+  "event": "rain",
+  "who": "tc",
+  "text": "बारिश में भी चैन नहीं है तुझे?",
+  "en": "No rest for you even in this rain?",
+  "dur": 1.54
+ },
+ "tc_coach_1": {
+  "file": "vo/tc_coach_1.mp3",
+  "group": "vo",
+  "event": "coach",
+  "who": "tc",
+  "text": "जाने दो भाई, साइड दो! ऑन ड्यूटी!",
+  "en": "Move aside, brother! On duty!",
+  "dur": 2.6
+ },
+ "tc_coach_2": {
+  "file": "vo/tc_coach_2.mp3",
+  "group": "vo",
+  "event": "coach",
+  "who": "tc",
+  "text": "अंदर चलो, अंदर चलो! बहुत जगह है!",
+  "en": "Move in, move in! Lots of space!",
+  "dur": 2.48
+ },
+ "tc_coach_3": {
+  "file": "vo/tc_coach_3.mp3",
+  "group": "vo",
+  "event": "coach",
+  "who": "tc",
+  "text": "अरे भाई, मेरा पैर! मेरा पैर!",
+  "en": "Brother, my foot! My foot!",
+  "dur": 2.85
+ },
+ "tc_platform_1": {
+  "file": "vo/tc_platform_1.mp3",
+  "group": "vo",
+  "event": "platform",
+  "who": "tc",
+  "text": "पकड़ो उसको! अरे, कोई तो पकड़ो!",
+  "en": "Catch that one! Somebody, please!",
+  "dur": 2.74
+ },
+ "tc_platform_2": {
+  "file": "vo/tc_platform_2.mp3",
+  "group": "vo",
+  "event": "platform",
+  "who": "tc",
+  "text": "साइड प्लीज़! साइड! रेलवे का काम है!",
+  "en": "Side please! Railway business!",
+  "dur": 2.96
+ },
+ "tc_platform_3": {
+  "file": "vo/tc_platform_3.mp3",
+  "group": "vo",
+  "event": "platform",
+  "who": "tc",
+  "text": "चाय बाद में, भाई! पहले टिकट!",
+  "en": "Tea later, brother! Ticket first!",
+  "dur": 2.3
+ },
+ "tc_plane_1": {
+  "file": "vo/tc_plane_1.mp3",
+  "group": "vo",
+  "event": "plane",
+  "who": "tc",
+  "text": "प्लेन में भी टिकट लगता है, बेटा!",
+  "en": "Planes need tickets too, kid!",
+  "dur": 2.03
+ },
+ "tc_plane_2": {
+  "file": "vo/tc_plane_2.mp3",
+  "group": "vo",
+  "event": "plane",
+  "who": "tc",
+  "text": "ऊपर देख! उनके पास भी टिकट है!",
+  "en": "Look up! Even they have tickets!",
+  "dur": 2.5
+ },
+ "tc_plane_3": {
+  "file": "vo/tc_plane_3.mp3",
+  "group": "vo",
+  "event": "plane",
+  "who": "tc",
+  "text": "क्या बोला? सुनाई नहीं दिया!",
+  "en": "What did you say? Can't hear a thing!",
+  "dur": 1.7
+ },
+ "tc_sea_1": {
+  "file": "vo/tc_sea_1.mp3",
+  "group": "vo",
+  "event": "sea",
+  "who": "tc",
+  "text": "वाह, क्या हवा है... अरे, रुक!",
+  "en": "Ah, what a breeze... hey, stop!",
+  "dur": 3.55
+ },
+ "tc_sea_2": {
+  "file": "vo/tc_sea_2.mp3",
+  "group": "vo",
+  "event": "sea",
+  "who": "tc",
+  "text": "इधर लोग घूमने आते हैं, भागने नहीं!",
+  "en": "People come here to stroll, not run!",
+  "dur": 2.71
+ },
+ "tc_sea_3": {
+  "file": "vo/tc_sea_3.mp3",
+  "group": "vo",
+  "event": "sea",
+  "who": "tc",
+  "text": "रात हो गई, अब तो घर जाने दे!",
+  "en": "It's night now, let me go home!",
+  "dur": 2.58
+ },
+ "tc_power_1": {
+  "file": "vo/tc_power_1.mp3",
+  "group": "vo",
+  "event": "power",
+  "who": "tc",
+  "text": "ये कौन सा पास है? मैंने तो नहीं दिया!",
+  "en": "What pass is that? I never issued it!",
+  "dur": 2.39
+ },
+ "tc_power_2": {
+  "file": "vo/tc_power_2.mp3",
+  "group": "vo",
+  "event": "power",
+  "who": "tc",
+  "text": "अरे! ये तो चीटिंग है!",
+  "en": "Hey! That's cheating!",
+  "dur": 1.86
+ },
+ "tc_power_3": {
+  "file": "vo/tc_power_3.mp3",
+  "group": "vo",
+  "event": "power",
+  "who": "tc",
+  "text": "मुझे भी दे ना एक!",
+  "en": "Give me one of those too!",
+  "dur": 1.15
+ },
+ "tc_andheri_1": {
+  "file": "vo/tc_andheri_1.mp3",
+  "group": "vo",
+  "event": "andheri",
+  "who": "tc",
+  "text": "अंधेरी आ गया! अब भीड़ से कौन बचेगा?",
+  "en": "Andheri! Nobody escapes this crowd!",
+  "dur": 3.14
+ },
+ "tc_andheri_2": {
+  "file": "vo/tc_andheri_2.mp3",
+  "group": "vo",
+  "event": "andheri",
+  "who": "tc",
+  "text": "अंधेरी है! यहाँ तो मैं भी उतर नहीं पाता!",
+  "en": "Andheri! Even I can't get off here!",
+  "dur": 3.17
+ },
+ "tc_andheri_3": {
+  "file": "vo/tc_andheri_3.mp3",
+  "group": "vo",
+  "event": "andheri",
+  "who": "tc",
+  "text": "मेट्रो पकड़ ले, मेरा पीछा छोड़!",
+  "en": "Take the metro and spare me!",
+  "dur": 1.94
+ },
+ "tc_dadar_1": {
+  "file": "vo/tc_dadar_1.mp3",
+  "group": "vo",
+  "event": "dadar",
+  "who": "tc",
+  "text": "दादर! यहाँ भीड़ मेरे साथ है!",
+  "en": "Dadar! The crowd is on my side!",
+  "dur": 2.52
+ },
+ "tc_dadar_2": {
+  "file": "vo/tc_dadar_2.mp3",
+  "group": "vo",
+  "event": "dadar",
+  "who": "tc",
+  "text": "दादर में तो पूरी मुंबई उतरती है!",
+  "en": "All of Mumbai gets off at Dadar!",
+  "dur": 2.3
+ },
+ "tc_dadar_3": {
+  "file": "vo/tc_dadar_3.mp3",
+  "group": "vo",
+  "event": "dadar",
+  "who": "tc",
+  "text": "फूल बाद में लेना, पहले टिकट!",
+  "en": "Flowers later, ticket first!",
+  "dur": 1.91
+ },
+ "tc_ticket_1": {
+  "file": "vo/tc_ticket_1.mp3",
+  "group": "vo",
+  "event": "ticket",
+  "who": "tc",
+  "text": "ओ... टिकट है? पहले बोलना था ना!",
+  "en": "Oh... you have one? Say so first!",
+  "dur": 2.69
+ },
+ "tc_ticket_2": {
+  "file": "vo/tc_ticket_2.mp3",
+  "group": "vo",
+  "event": "ticket",
+  "who": "tc",
+  "text": "अरे वाह! जाओ बेटा, हैप्पी जर्नी!",
+  "en": "Oh, nice! Go, kid. Happy journey!",
+  "dur": 2.81
+ },
+ "tc_ticket_3": {
+  "file": "vo/tc_ticket_3.mp3",
+  "group": "vo",
+  "event": "ticket",
+  "who": "tc",
+  "text": "टिकट था, तो मुझे भगाया क्यों?",
+  "en": "You had one? Then why make me run?",
+  "dur": 2.15
+ },
+ "tc_win_1": {
+  "file": "vo/tc_win_1.mp3",
+  "group": "vo",
+  "event": "win",
+  "who": "tc",
+  "text": "ये ले... पानी पी. कल टिकट ले के आना.",
+  "en": "Here... drink water. Ticket tomorrow.",
+  "dur": 2.71
+ },
+ "tc_win_2": {
+  "file": "vo/tc_win_2.mp3",
+  "group": "vo",
+  "event": "win",
+  "who": "tc",
+  "text": "मान गए बेटा... कल मैं नए जूते पहन के आऊँगा!",
+  "en": "Respect. Tomorrow I bring new shoes!",
+  "dur": 3.38
+ },
+ "tc_win_3": {
+  "file": "vo/tc_win_3.mp3",
+  "group": "vo",
+  "event": "win",
+  "who": "tc",
+  "text": "चर्चगेट! चल, साथ में कटिंग पीते हैं.",
+  "en": "Churchgate! Come, let's have tea.",
+  "dur": 2.57
+ },
+ "tc_idle_1": {
+  "file": "vo/tc_idle_1.mp3",
+  "group": "vo",
+  "event": "idle",
+  "who": "tc",
+  "text": "आज कोई बिना टिकट नहीं जाएगा... कोई नहीं!",
+  "en": "Nobody rides free today. Nobody!",
+  "dur": 3.13
+ },
+ "tc_idle_2": {
+  "file": "vo/tc_idle_2.mp3",
+  "group": "vo",
+  "event": "idle",
+  "who": "tc",
+  "text": "अगली लोकल कब है?",
+  "en": "When is the next local?",
+  "dur": 2.34
+ },
+ "tc_idle_3": {
+  "file": "vo/tc_idle_3.mp3",
+  "group": "vo",
+  "event": "idle",
+  "who": "tc",
+  "text": "मैं इधर ही खड़ा हूँ. सब देख रहा हूँ.",
+  "en": "I'm right here. I see everything.",
+  "dur": 2.84
+ },
+ "boy_start_1": {
+  "file": "vo/boy_start_1.mp3",
+  "group": "vo",
+  "event": "start",
+  "who": "boy",
+  "text": "चलो, चर्चगेट! बिना ब्रेक!",
+  "en": "Churchgate, here we come! No brakes!",
+  "dur": 2.59
+ },
+ "boy_start_2": {
+  "file": "vo/boy_start_2.mp3",
+  "group": "vo",
+  "event": "start",
+  "who": "boy",
+  "text": "लेट हो गया यार, भागो!",
+  "en": "Late again! Run!",
+  "dur": 1.9
+ },
+ "boy_reply_1": {
+  "file": "vo/boy_reply_1.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "boy",
+  "text": "अंकल, कल पक्का!",
+  "en": "Uncle, tomorrow for sure!",
+  "dur": 2.11
+ },
+ "boy_reply_2": {
+  "file": "vo/boy_reply_2.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "boy",
+  "text": "पास घर पे है!",
+  "en": "My pass is at home!",
+  "dur": 1.37
+ },
+ "boy_reply_3": {
+  "file": "vo/boy_reply_3.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "boy",
+  "text": "अंकल, लाइन बहुत लंबी थी!",
+  "en": "Uncle, the queue was too long!",
+  "dur": 2.59
+ },
+ "boy_reply_4": {
+  "file": "vo/boy_reply_4.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "boy",
+  "text": "सर, बस एक स्टेशन!",
+  "en": "Sir, just one station!",
+  "dur": 2.0
+ },
+ "boy_reply_5": {
+  "file": "vo/boy_reply_5.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "boy",
+  "text": "सर, ऐप डाउन था!",
+  "en": "Sir, the app was down!",
+  "dur": 1.98
+ },
+ "boy_coins_1": {
+  "file": "vo/boy_coins_1.mp3",
+  "group": "vo",
+  "event": "coins",
+  "who": "boy",
+  "text": "वड़ा पाव के पैसे हो गए!",
+  "en": "That's my vada pav money!",
+  "dur": 1.75
+ },
+ "boy_coins_2": {
+  "file": "vo/boy_coins_2.mp3",
+  "group": "vo",
+  "event": "coins",
+  "who": "boy",
+  "text": "छुट्टा ही छुट्टा!",
+  "en": "So much loose change!",
+  "dur": 1.5
+ },
+ "boy_rain_1": {
+  "file": "vo/boy_rain_1.mp3",
+  "group": "vo",
+  "event": "rain",
+  "who": "boy",
+  "text": "मुंबई की बारिश! मज़ा आ गया!",
+  "en": "Mumbai rain! Love it!",
+  "dur": 2.77
+ },
+ "boy_rain_2": {
+  "file": "vo/boy_rain_2.mp3",
+  "group": "vo",
+  "event": "rain",
+  "who": "boy",
+  "text": "नोट्स भीग गए यार!",
+  "en": "My notes are soaked!",
+  "dur": 1.9
+ },
+ "boy_caught_1": {
+  "file": "vo/boy_caught_1.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "boy",
+  "text": "सर, सच में, कल से पक्का!",
+  "en": "Sir, honestly, from tomorrow!",
+  "dur": 2.26
+ },
+ "boy_caught_2": {
+  "file": "vo/boy_caught_2.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "boy",
+  "text": "पर्स घर पे भूल गया, सर!",
+  "en": "I left my wallet at home, sir!",
+  "dur": 1.88
+ },
+ "boy_caught_3": {
+  "file": "vo/boy_caught_3.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "boy",
+  "text": "सर, मैं तो बस प्लेटफॉर्म देखने आया था!",
+  "en": "Sir, I only came to see the platform!",
+  "dur": 2.56
+ },
+ "boy_caught_4": {
+  "file": "vo/boy_caught_4.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "boy",
+  "text": "स्टूडेंट डिस्काउंट मिलेगा क्या?",
+  "en": "Any student discount on the fine?",
+  "dur": 1.73
+ },
+ "boy_win_1": {
+  "file": "vo/boy_win_1.mp3",
+  "group": "vo",
+  "event": "win",
+  "who": "boy",
+  "text": "चर्चगेट! पहुँच गए!",
+  "en": "Churchgate! We made it!",
+  "dur": 2.14
+ },
+ "boy_win_2": {
+  "file": "vo/boy_win_2.mp3",
+  "group": "vo",
+  "event": "win",
+  "who": "boy",
+  "text": "कल से टिकट लूँगा. प्रॉमिस!",
+  "en": "I'll buy a ticket tomorrow. Promise!",
+  "dur": 2.01
+ },
+ "boy_jump_1": {
+  "file": "vo/boy_jump_1.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "boy",
+  "text": "वूहू!",
+  "en": "Woohoo!",
+  "dur": 1.21
+ },
+ "boy_jump_2": {
+  "file": "vo/boy_jump_2.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "boy",
+  "text": "उड़ गए रे!",
+  "en": "We're flying!",
+  "dur": 1.17
+ },
+ "boy_stumble_1": {
+  "file": "vo/boy_stumble_1.mp3",
+  "group": "vo",
+  "event": "stumble",
+  "who": "boy",
+  "text": "ओह्हो!",
+  "en": "Oh no!",
+  "dur": 0.72
+ },
+ "boy_stumble_2": {
+  "file": "vo/boy_stumble_2.mp3",
+  "group": "vo",
+  "event": "stumble",
+  "who": "boy",
+  "text": "अरे यार!",
+  "en": "Oh, come on!",
+  "dur": 1.35
+ },
+ "boy_hup_1": {
+  "file": "vo/boy_hup_1.mp3",
+  "group": "vo",
+  "event": "hup",
+  "who": "boy",
+  "text": "हप!",
+  "en": "",
+  "dur": 0.175
+ },
+ "boy_hup_2": {
+  "file": "vo/boy_hup_2.mp3",
+  "group": "vo",
+  "event": "hup",
+  "who": "boy",
+  "text": "हुप्प!",
+  "en": "",
+  "dur": 0.325
+ },
+ "boy_land_1": {
+  "file": "vo/boy_land_1.mp3",
+  "group": "vo",
+  "event": "land",
+  "who": "boy",
+  "text": "उफ़!",
+  "en": "",
+  "dur": 0.345
+ },
+ "boy_land_2": {
+  "file": "vo/boy_land_2.mp3",
+  "group": "vo",
+  "event": "land",
+  "who": "boy",
+  "text": "हम्फ़!",
+  "en": "",
+  "dur": 0.155
+ },
+ "boy_slide_1": {
+  "file": "vo/boy_slide_1.mp3",
+  "group": "vo",
+  "event": "slide",
+  "who": "boy",
+  "text": "हुश!",
+  "en": "",
+  "dur": 0.215
+ },
+ "boy_slide_2": {
+  "file": "vo/boy_slide_2.mp3",
+  "group": "vo",
+  "event": "slide",
+  "who": "boy",
+  "text": "शूऊ!",
+  "en": "",
+  "dur": 0.245
+ },
+ "girl_start_1": {
+  "file": "vo/girl_start_1.mp3",
+  "group": "vo",
+  "event": "start",
+  "who": "girl",
+  "text": "चलो, चर्चगेट! बिना ब्रेक!",
+  "en": "Churchgate, here we come! No brakes!",
+  "dur": 2.33
+ },
+ "girl_start_2": {
+  "file": "vo/girl_start_2.mp3",
+  "group": "vo",
+  "event": "start",
+  "who": "girl",
+  "text": "लेट हो गई यार, भागो!",
+  "en": "Late again! Run!",
+  "dur": 1.83
+ },
+ "girl_reply_1": {
+  "file": "vo/girl_reply_1.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "girl",
+  "text": "अंकल, कल पक्का!",
+  "en": "Uncle, tomorrow for sure!",
+  "dur": 1.88
+ },
+ "girl_reply_2": {
+  "file": "vo/girl_reply_2.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "girl",
+  "text": "पास घर पे है!",
+  "en": "My pass is at home!",
+  "dur": 1.18
+ },
+ "girl_reply_3": {
+  "file": "vo/girl_reply_3.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "girl",
+  "text": "अंकल, लाइन बहुत लंबी थी!",
+  "en": "Uncle, the queue was too long!",
+  "dur": 2.34
+ },
+ "girl_reply_4": {
+  "file": "vo/girl_reply_4.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "girl",
+  "text": "सर, बस एक स्टेशन!",
+  "en": "Sir, just one station!",
+  "dur": 1.93
+ },
+ "girl_reply_5": {
+  "file": "vo/girl_reply_5.mp3",
+  "group": "vo",
+  "event": "reply",
+  "who": "girl",
+  "text": "सर, ऐप डाउन था!",
+  "en": "Sir, the app was down!",
+  "dur": 1.82
+ },
+ "girl_coins_1": {
+  "file": "vo/girl_coins_1.mp3",
+  "group": "vo",
+  "event": "coins",
+  "who": "girl",
+  "text": "वड़ा पाव के पैसे हो गए!",
+  "en": "That's my vada pav money!",
+  "dur": 1.7
+ },
+ "girl_coins_2": {
+  "file": "vo/girl_coins_2.mp3",
+  "group": "vo",
+  "event": "coins",
+  "who": "girl",
+  "text": "छुट्टा ही छुट्टा!",
+  "en": "So much loose change!",
+  "dur": 1.42
+ },
+ "girl_rain_1": {
+  "file": "vo/girl_rain_1.mp3",
+  "group": "vo",
+  "event": "rain",
+  "who": "girl",
+  "text": "मुंबई की बारिश! मज़ा आ गया!",
+  "en": "Mumbai rain! Love it!",
+  "dur": 2.71
+ },
+ "girl_rain_2": {
+  "file": "vo/girl_rain_2.mp3",
+  "group": "vo",
+  "event": "rain",
+  "who": "girl",
+  "text": "नोट्स भीग गए यार!",
+  "en": "My notes are soaked!",
+  "dur": 1.9
+ },
+ "girl_caught_1": {
+  "file": "vo/girl_caught_1.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "girl",
+  "text": "सर, सच में, कल से पक्का!",
+  "en": "Sir, honestly, from tomorrow!",
+  "dur": 2.52
+ },
+ "girl_caught_2": {
+  "file": "vo/girl_caught_2.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "girl",
+  "text": "पर्स घर पे भूल गई, सर!",
+  "en": "I left my wallet at home, sir!",
+  "dur": 1.82
+ },
+ "girl_caught_3": {
+  "file": "vo/girl_caught_3.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "girl",
+  "text": "सर, मैं तो बस प्लेटफॉर्म देखने आई थी!",
+  "en": "Sir, I only came to see the platform!",
+  "dur": 2.67
+ },
+ "girl_caught_4": {
+  "file": "vo/girl_caught_4.mp3",
+  "group": "vo",
+  "event": "caught",
+  "who": "girl",
+  "text": "स्टूडेंट डिस्काउंट मिलेगा क्या?",
+  "en": "Any student discount on the fine?",
+  "dur": 1.57
+ },
+ "girl_win_1": {
+  "file": "vo/girl_win_1.mp3",
+  "group": "vo",
+  "event": "win",
+  "who": "girl",
+  "text": "चर्चगेट! पहुँच गए!",
+  "en": "Churchgate! We made it!",
+  "dur": 1.9
+ },
+ "girl_win_2": {
+  "file": "vo/girl_win_2.mp3",
+  "group": "vo",
+  "event": "win",
+  "who": "girl",
+  "text": "कल से टिकट लूँगी. प्रॉमिस!",
+  "en": "I'll buy a ticket tomorrow. Promise!",
+  "dur": 1.87
+ },
+ "girl_jump_1": {
+  "file": "vo/girl_jump_1.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "girl",
+  "text": "वूहू!",
+  "en": "Woohoo!",
+  "dur": 1.12
+ },
+ "girl_jump_2": {
+  "file": "vo/girl_jump_2.mp3",
+  "group": "vo",
+  "event": "jump",
+  "who": "girl",
+  "text": "उड़ गए रे!",
+  "en": "We're flying!",
+  "dur": 1.24
+ },
+ "girl_stumble_1": {
+  "file": "vo/girl_stumble_1.mp3",
+  "group": "vo",
+  "event": "stumble",
+  "who": "girl",
+  "text": "ओह्हो!",
+  "en": "Oh no!",
+  "dur": 0.8
+ },
+ "girl_stumble_2": {
+  "file": "vo/girl_stumble_2.mp3",
+  "group": "vo",
+  "event": "stumble",
+  "who": "girl",
+  "text": "अरे यार!",
+  "en": "Oh, come on!",
+  "dur": 1.3
+ },
+ "girl_hup_1": {
+  "file": "vo/girl_hup_1.mp3",
+  "group": "vo",
+  "event": "hup",
+  "who": "girl",
+  "text": "हप!",
+  "en": "",
+  "dur": 0.185
+ },
+ "girl_hup_2": {
+  "file": "vo/girl_hup_2.mp3",
+  "group": "vo",
+  "event": "hup",
+  "who": "girl",
+  "text": "हुप्प!",
+  "en": "",
+  "dur": 0.415
+ },
+ "girl_land_1": {
+  "file": "vo/girl_land_1.mp3",
+  "group": "vo",
+  "event": "land",
+  "who": "girl",
+  "text": "उफ़!",
+  "en": "",
+  "dur": 0.355
+ },
+ "girl_land_2": {
+  "file": "vo/girl_land_2.mp3",
+  "group": "vo",
+  "event": "land",
+  "who": "girl",
+  "text": "हम्फ़!",
+  "en": "",
+  "dur": 0.215
+ },
+ "girl_slide_1": {
+  "file": "vo/girl_slide_1.mp3",
+  "group": "vo",
+  "event": "slide",
+  "who": "girl",
+  "text": "हुश!",
+  "en": "",
+  "dur": 0.235
+ },
+ "girl_slide_2": {
+  "file": "vo/girl_slide_2.mp3",
+  "group": "vo",
+  "event": "slide",
+  "who": "girl",
+  "text": "शूऊ!",
+  "en": "",
+  "dur": 0.255
+ },
+ "ann_01": {
+  "file": "vo/ann_01.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, बोरीवली. Next station, Borivali.",
+  "en": "Next station, Borivali.",
+  "station": "Borivali",
+  "dur": 4.19
+ },
+ "ann_02": {
+  "file": "vo/ann_02.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, कांदिवली. Next station, Kandivali.",
+  "en": "Next station, Kandivali.",
+  "station": "Kandivali",
+  "dur": 4.181
+ },
+ "ann_03": {
+  "file": "vo/ann_03.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, मालाड. Next station, Malad.",
+  "en": "Next station, Malad.",
+  "station": "Malad",
+  "dur": 3.9
+ },
+ "ann_04": {
+  "file": "vo/ann_04.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, गोरेगांव. Next station, Goregaon.",
+  "en": "Next station, Goregaon.",
+  "station": "Goregaon",
+  "dur": 4.17
+ },
+ "ann_05": {
+  "file": "vo/ann_05.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, राम मंदिर. Next station, Ram Mandir.",
+  "en": "Next station, Ram Mandir.",
+  "station": "Ram Mandir",
+  "dur": 4.181
+ },
+ "ann_06": {
+  "file": "vo/ann_06.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, जोगेश्वरी. Next station, Jogeshwari.",
+  "en": "Next station, Jogeshwari.",
+  "station": "Jogeshwari",
+  "dur": 4.37
+ },
+ "ann_07": {
+  "file": "vo/ann_07.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, अंधेरी. Next station, Andheri.",
+  "en": "Next station, Andheri.",
+  "station": "Andheri",
+  "dur": 3.89
+ },
+ "ann_08": {
+  "file": "vo/ann_08.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, विले पार्ले. Next station, Vile Parle.",
+  "en": "Next station, Vile Parle.",
+  "station": "Vile Parle",
+  "dur": 4.42
+ },
+ "ann_09": {
+  "file": "vo/ann_09.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, सांताक्रूज़. Next station, Santacruz.",
+  "en": "Next station, Santacruz.",
+  "station": "Santacruz",
+  "dur": 4.59
+ },
+ "ann_10": {
+  "file": "vo/ann_10.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, खार रोड. Next station, Khar Road.",
+  "en": "Next station, Khar Road.",
+  "station": "Khar Road",
+  "dur": 4.09
+ },
+ "ann_11": {
+  "file": "vo/ann_11.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, बांद्रा. Next station, Bandra.",
+  "en": "Next station, Bandra.",
+  "station": "Bandra",
+  "dur": 3.94
+ },
+ "ann_12": {
+  "file": "vo/ann_12.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, माहिम. Next station, Mahim.",
+  "en": "Next station, Mahim.",
+  "station": "Mahim",
+  "dur": 3.93
+ },
+ "ann_13": {
+  "file": "vo/ann_13.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, माटुंगा रोड. Next station, Matunga Road.",
+  "en": "Next station, Matunga Road.",
+  "station": "Matunga Road",
+  "dur": 4.49
+ },
+ "ann_14": {
+  "file": "vo/ann_14.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, दादर. Next station, Dadar.",
+  "en": "Next station, Dadar.",
+  "station": "Dadar",
+  "dur": 3.82
+ },
+ "ann_15": {
+  "file": "vo/ann_15.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, प्रभादेवी. Next station, Prabhadevi.",
+  "en": "Next station, Prabhadevi.",
+  "station": "Prabhadevi",
+  "dur": 4.17
+ },
+ "ann_16": {
+  "file": "vo/ann_16.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, लोअर परेल. Next station, Lower Parel.",
+  "en": "Next station, Lower Parel.",
+  "station": "Lower Parel",
+  "dur": 4.45
+ },
+ "ann_17": {
+  "file": "vo/ann_17.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, महालक्ष्मी. Next station, Mahalaxmi.",
+  "en": "Next station, Mahalaxmi.",
+  "station": "Mahalaxmi",
+  "dur": 4.37
+ },
+ "ann_18": {
+  "file": "vo/ann_18.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, मुंबई सेंट्रल. Next station, Mumbai Central.",
+  "en": "Next station, Mumbai Central.",
+  "station": "Mumbai Central",
+  "dur": 4.77
+ },
+ "ann_19": {
+  "file": "vo/ann_19.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, ग्रांट रोड. Next station, Grant Road.",
+  "en": "Next station, Grant Road.",
+  "station": "Grant Road",
+  "dur": 4.25
+ },
+ "ann_20": {
+  "file": "vo/ann_20.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, चर्नी रोड. Next station, Charni Road.",
+  "en": "Next station, Charni Road.",
+  "station": "Charni Road",
+  "dur": 4.181
+ },
+ "ann_21": {
+  "file": "vo/ann_21.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, मरीन लाइंस. Next station, Marine Lines.",
+  "en": "Next station, Marine Lines.",
+  "station": "Marine Lines",
+  "dur": 4.6
+ },
+ "ann_22": {
+  "file": "vo/ann_22.mp3",
+  "group": "vo",
+  "event": "station",
+  "who": "announcer",
+  "text": "अगला स्टेशन, चर्चगेट. Next station, Churchgate.",
+  "en": "Next station, Churchgate.",
+  "station": "Churchgate",
+  "dur": 4.11
+ },
+ "ann_ticket": {
+  "file": "vo/ann_ticket.mp3",
+  "group": "vo",
+  "event": "notice",
+  "who": "announcer",
+  "text": "यात्रीगण कृपया ध्यान दें, बिना टिकट यात्रा करना दंडनीय अपराध है।",
+  "en": "No ticket? That is an offence.",
+  "dur": 5.31
+ },
+ "ann_gap_hi": {
+  "file": "vo/ann_gap_hi.mp3",
+  "group": "vo",
+  "event": "gap",
+  "who": "announcer",
+  "text": "कृपया ट्रेन और प्लेटफॉर्म के बीच के अंतर का ध्यान रखें।",
+  "en": "Please mind the gap.",
+  "dur": 4.09
+ },
+ "ann_gap_en": {
+  "file": "vo/ann_gap_en.mp3",
+  "group": "vo",
+  "event": "gap",
+  "who": "announcer",
+  "text": "Please mind the gap between the train and the platform.",
+  "en": "Please mind the gap.",
+  "dur": 3.36
+ },
+ "ann_rain": {
+  "file": "vo/ann_rain.mp3",
+  "group": "vo",
+  "event": "rain",
+  "who": "announcer",
+  "text": "भारी बारिश के कारण, गाड़ियाँ देरी से चल रही हैं। असुविधा के लिए हमें खेद है।",
+  "en": "Heavy rain. Trains are late. Sorry!",
+  "dur": 5.61
+ },
+ "chai_1": {
+  "file": "vo/chai_1.mp3",
+  "group": "vo",
+  "event": "chai",
+  "who": "seller",
+  "text": "चाय! गरम चाय! कटिंग चाय!",
+  "en": "Tea! Hot tea! Cutting chai!",
+  "dur": 3.08
+ },
+ "chai_2": {
+  "file": "vo/chai_2.mp3",
+  "group": "vo",
+  "event": "chai",
+  "who": "seller",
+  "text": "चाय बोलो, चाय! अदरक वाली चाय!",
+  "en": "Who wants tea? Ginger tea!",
+  "dur": 2.84
+ },
+ "vada_1": {
+  "file": "vo/vada_1.mp3",
+  "group": "vo",
+  "event": "vada",
+  "who": "seller",
+  "text": "वड़ा पाव! गरमागरम वड़ा पाव!",
+  "en": "Vada pav! Piping hot vada pav!",
+  "dur": 2.75
+ },
+ "vada_2": {
+  "file": "vo/vada_2.mp3",
+  "group": "vo",
+  "event": "vada",
+  "who": "seller",
+  "text": "वड़ा पाव लो, वड़ा पाव! तीखी चटनी!",
+  "en": "Get your vada pav! Spicy chutney!",
+  "dur": 2.88
+ },
+ "auntie_1": {
+  "file": "vo/auntie_1.mp3",
+  "group": "vo",
+  "event": "bump",
+  "who": "auntie",
+  "text": "अरे, देख के चल!",
+  "en": "Hey, watch where you're going!",
+  "dur": 1.46
+ },
+ "auntie_2": {
+  "file": "vo/auntie_2.mp3",
+  "group": "vo",
+  "event": "bump",
+  "who": "auntie",
+  "text": "ए! मेरी थैली!",
+  "en": "Hey! My bag!",
+  "dur": 1.74
+ },
+ "uncle_1": {
+  "file": "vo/uncle_1.mp3",
+  "group": "vo",
+  "event": "bump",
+  "who": "uncle",
+  "text": "अरे भाई, धक्का मत दो!",
+  "en": "Brother, stop pushing!",
+  "dur": 1.56
+ },
+ "uncle_2": {
+  "file": "vo/uncle_2.mp3",
+  "group": "vo",
+  "event": "bump",
+  "who": "uncle",
+  "text": "आजकल के बच्चे... कमाल है!",
+  "en": "Kids these days... unbelievable!",
+  "dur": 2.34
+ },
+ "ann_chime": {
+  "file": "sfx/ann_chime.mp3",
+  "group": "sfx",
+  "event": "ann_chime",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Station PA chime",
+  "dur": 1.467
+ },
+ "caught_sting": {
+  "file": "sfx/caught_sting.mp3",
+  "group": "sfx",
+  "event": "caught_sting",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Caught sting",
+  "dur": 1.382
+ },
+ "click": {
+  "file": "sfx/click.mp3",
+  "group": "sfx",
+  "event": "click",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Button click",
+  "dur": 0.09
+ },
+ "coin": {
+  "file": "sfx/coin.mp3",
+  "group": "sfx",
+  "event": "coin",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Coin (safe to pitch up)",
+  "dur": 0.564
+ },
+ "crash_metal": {
+  "file": "sfx/crash_metal.mp3",
+  "group": "sfx",
+  "event": "crash_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Crash into metal",
+  "dur": 0.948
+ },
+ "crash_wood": {
+  "file": "sfx/crash_wood.mp3",
+  "group": "sfx",
+  "event": "crash_wood",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Crash into crates",
+  "dur": 0.833
+ },
+ "crowd_cheer": {
+  "file": "sfx/crowd_cheer.mp3",
+  "group": "sfx",
+  "event": "crowd_cheer",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Group cheer",
+  "dur": 1.609
+ },
+ "crowd_gasp": {
+  "file": "sfx/crowd_gasp.mp3",
+  "group": "sfx",
+  "event": "crowd_gasp",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Group gasp",
+  "dur": 0.731
+ },
+ "horn_1": {
+  "file": "sfx/horn_1.mp3",
+  "group": "sfx",
+  "event": "horn",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Train horn",
+  "dur": 1.227
+ },
+ "horn_2": {
+  "file": "sfx/horn_2.mp3",
+  "group": "sfx",
+  "event": "horn",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Train horn",
+  "dur": 1.324
+ },
+ "jump": {
+  "file": "sfx/jump.mp3",
+  "group": "sfx",
+  "event": "jump",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Jump whoosh",
+  "dur": 0.294
+ },
+ "land_metal": {
+  "file": "sfx/land_metal.mp3",
+  "group": "sfx",
+  "event": "land_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Landing on metal",
+  "dur": 0.524
+ },
+ "lane_1": {
+  "file": "sfx/lane_1.mp3",
+  "group": "sfx",
+  "event": "lane",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Lane change whoosh",
+  "dur": 0.35
+ },
+ "lane_2": {
+  "file": "sfx/lane_2.mp3",
+  "group": "sfx",
+  "event": "lane",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Lane change whoosh",
+  "dur": 0.35
+ },
+ "pass_1": {
+  "file": "sfx/pass_1.mp3",
+  "group": "sfx",
+  "event": "pass",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Train passes",
+  "dur": 2.362
+ },
+ "pass_2": {
+  "file": "sfx/pass_2.mp3",
+  "group": "sfx",
+  "event": "pass",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Train passes",
+  "dur": 2.073
+ },
+ "plane": {
+  "file": "sfx/plane.mp3",
+  "group": "sfx",
+  "event": "plane",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Plane flyover",
+  "dur": 6.0
+ },
+ "powerup": {
+  "file": "sfx/powerup.mp3",
+  "group": "sfx",
+  "event": "powerup",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Power-up pickup",
+  "dur": 0.639
+ },
+ "record": {
+  "file": "sfx/record.mp3",
+  "group": "sfx",
+  "event": "record",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "New record chime",
+  "dur": 1.277
+ },
+ "shield_break": {
+  "file": "sfx/shield_break.mp3",
+  "group": "sfx",
+  "event": "shield_break",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Shield breaks",
+  "dur": 0.494
+ },
+ "slide_metal": {
+  "file": "sfx/slide_metal.mp3",
+  "group": "sfx",
+  "event": "slide_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Slide on metal",
+  "dur": 0.6
+ },
+ "step_gravel_1": {
+  "file": "sfx/step_gravel_1.mp3",
+  "group": "sfx",
+  "event": "step_gravel",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the track",
+  "dur": 0.202
+ },
+ "step_gravel_2": {
+  "file": "sfx/step_gravel_2.mp3",
+  "group": "sfx",
+  "event": "step_gravel",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the track",
+  "dur": 0.202
+ },
+ "step_gravel_3": {
+  "file": "sfx/step_gravel_3.mp3",
+  "group": "sfx",
+  "event": "step_gravel",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the track",
+  "dur": 0.202
+ },
+ "step_gravel_4": {
+  "file": "sfx/step_gravel_4.mp3",
+  "group": "sfx",
+  "event": "step_gravel",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the track",
+  "dur": 0.202
+ },
+ "step_metal_1": {
+  "file": "sfx/step_metal_1.mp3",
+  "group": "sfx",
+  "event": "step_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the train roof",
+  "dur": 0.182
+ },
+ "step_metal_2": {
+  "file": "sfx/step_metal_2.mp3",
+  "group": "sfx",
+  "event": "step_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the train roof",
+  "dur": 0.182
+ },
+ "step_metal_3": {
+  "file": "sfx/step_metal_3.mp3",
+  "group": "sfx",
+  "event": "step_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the train roof",
+  "dur": 0.182
+ },
+ "step_metal_4": {
+  "file": "sfx/step_metal_4.mp3",
+  "group": "sfx",
+  "event": "step_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the train roof",
+  "dur": 0.182
+ },
+ "step_metal_5": {
+  "file": "sfx/step_metal_5.mp3",
+  "group": "sfx",
+  "event": "step_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the train roof",
+  "dur": 0.182
+ },
+ "step_metal_6": {
+  "file": "sfx/step_metal_6.mp3",
+  "group": "sfx",
+  "event": "step_metal",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the train roof",
+  "dur": 0.182
+ },
+ "step_stone_1": {
+  "file": "sfx/step_stone_1.mp3",
+  "group": "sfx",
+  "event": "step_stone",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the platform",
+  "dur": 0.182
+ },
+ "step_stone_2": {
+  "file": "sfx/step_stone_2.mp3",
+  "group": "sfx",
+  "event": "step_stone",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the platform",
+  "dur": 0.182
+ },
+ "step_stone_3": {
+  "file": "sfx/step_stone_3.mp3",
+  "group": "sfx",
+  "event": "step_stone",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the platform",
+  "dur": 0.182
+ },
+ "step_stone_4": {
+  "file": "sfx/step_stone_4.mp3",
+  "group": "sfx",
+  "event": "step_stone",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Footstep on the platform",
+  "dur": 0.182
+ },
+ "stumble": {
+  "file": "sfx/stumble.mp3",
+  "group": "sfx",
+  "event": "stumble",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Stumble",
+  "dur": 0.107
+ },
+ "thunder_1": {
+  "file": "sfx/thunder_1.mp3",
+  "group": "sfx",
+  "event": "thunder",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Thunder",
+  "dur": 3.285
+ },
+ "thunder_2": {
+  "file": "sfx/thunder_2.mp3",
+  "group": "sfx",
+  "event": "thunder",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Thunder",
+  "dur": 3.4
+ },
+ "thunder_3": {
+  "file": "sfx/thunder_3.mp3",
+  "group": "sfx",
+  "event": "thunder",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Thunder",
+  "dur": 3.24
+ },
+ "whistle_1": {
+  "file": "sfx/whistle_1.mp3",
+  "group": "sfx",
+  "event": "whistle",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "T.C. whistle",
+  "dur": 0.576
+ },
+ "whistle_2": {
+  "file": "sfx/whistle_2.mp3",
+  "group": "sfx",
+  "event": "whistle",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "T.C. whistle",
+  "dur": 0.197
+ },
+ "win": {
+  "file": "sfx/win.mp3",
+  "group": "sfx",
+  "event": "win",
+  "who": "",
+  "text": "",
+  "en": "",
+  "note": "Win fanfare",
+  "dur": 3.637
+ },
+ "loop_hum": {
+  "file": "loop/loop_hum.mp3",
+  "group": "loop",
+  "event": "loop_hum",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 8.56,
+  "loopStart": 0.1,
+  "loopEnd": 8.46
+ },
+ "loop_magnet": {
+  "file": "loop/loop_magnet.mp3",
+  "group": "loop",
+  "event": "loop_magnet",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 2.72,
+  "loopStart": 0.1,
+  "loopEnd": 2.62
+ },
+ "loop_wheels": {
+  "file": "loop/loop_wheels.mp3",
+  "group": "loop",
+  "event": "loop_wheels",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 11.26,
+  "loopStart": 0.1,
+  "loopEnd": 11.16
+ },
+ "loop_wind": {
+  "file": "loop/loop_wind.mp3",
+  "group": "loop",
+  "event": "loop_wind",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 10.5,
+  "loopStart": 0.1,
+  "loopEnd": 10.4
+ },
+ "music_run": {
+  "file": "music/music_run.mp3",
+  "group": "music",
+  "event": "music_run",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 45.2,
+  "loopStart": 0.1,
+  "loopEnd": 45.1,
+  "bpm": 128
+ },
+ "music_rain": {
+  "file": "music/music_rain.mp3",
+  "group": "music",
+  "event": "music_rain",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 45.2,
+  "loopStart": 0.1,
+  "loopEnd": 45.1,
+  "bpm": 128
+ },
+ "music_night": {
+  "file": "music/music_night.mp3",
+  "group": "music",
+  "event": "music_night",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 45.2,
+  "loopStart": 0.1,
+  "loopEnd": 45.1,
+  "bpm": 128
+ },
+ "music_title": {
+  "file": "music/music_title.mp3",
+  "group": "music",
+  "event": "music_title",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 45.914,
+  "loopStart": 0.1,
+  "loopEnd": 45.814286,
+  "bpm": 84
+ },
+ "loop_rain": {
+  "file": "loop/loop_rain.mp3",
+  "group": "loop",
+  "event": "loop_rain",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 11.92,
+  "loopStart": 0.1,
+  "loopEnd": 11.82
+ },
+ "loop_station": {
+  "file": "loop/loop_station.mp3",
+  "group": "loop",
+  "event": "loop_station",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 15.31,
+  "loopStart": 0.1,
+  "loopEnd": 15.21
+ },
+ "loop_coach": {
+  "file": "loop/loop_coach.mp3",
+  "group": "loop",
+  "event": "loop_coach",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 13.82,
+  "loopStart": 0.1,
+  "loopEnd": 13.72
+ },
+ "loop_sea": {
+  "file": "loop/loop_sea.mp3",
+  "group": "loop",
+  "event": "loop_sea",
+  "who": "",
+  "text": "",
+  "en": "",
+  "dur": 16.32,
+  "loopStart": 0.1,
+  "loopEnd": 16.22
+ }
+}

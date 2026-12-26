@@ -1,6 +1,18 @@
 /** Every game on the site, newest first. The Games page, its data for search engines and the sitemap use this list. */
 export const games = [
   {
+    id: 'without-ticket',
+    name: 'Without Ticket',
+    headline: 'Borivali to Churchgate, with a ticket checker behind you',
+    text: 'You have no ticket, and Gawde sahab has seen you. Run on train roofs, along the tracks and through a packed coach, from morning sun into heavy rain and all the way to the sea at night. He shouts at you in Hindi, and your runner answers back.',
+    keys: 'left and right arrows to change lane, up to jump, down to slide.',
+    phone: 'swipe to move, jump and slide.',
+    play: 'Play Without Ticket',
+    picture: '/images/game-without-ticket.jpg',
+    alt: 'A student with a green backpack runs along a train roof at Borivali in the morning sun, with a ticket checker in a black coat right behind.',
+    updated: '2026-12-26',
+  },
+  {
     id: 'without-ticket/chhedi-lal',
     name: 'Without Ticket: Chhedi Lal',
     headline: 'Run from the ticket checker on a Mumbai local line',
