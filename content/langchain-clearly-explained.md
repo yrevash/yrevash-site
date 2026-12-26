@@ -1,5 +1,5 @@
 ---
-title: LangChain Clearly Explained
+title: How To Build Your First AI Agent With LangChain in About 25 Lines of Python
 description: Build an AI agent in about twenty-five lines of Python, and print out what happens at every step.
 topic: AI agents
 date: 2026-10-11

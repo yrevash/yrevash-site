@@ -1,5 +1,5 @@
 ---
-title: A Rickshaw Game Has 50 Million Downloads. I Made Mine in 74 Minutes With Claude Opus 5.6.
+title: How To Make a 3D Browser Game With Claude in One Day (6 Prompts to Copy)
 description: How I made two 3D browser games in one day with Claude Opus 5.6, with six prompts you can copy, and what ads in games like these can pay.
 topic: AI agents
 date: 2026-12-23
@@ -16,7 +16,7 @@ I made two 3D games in one day with Claude Opus 5.6. Claude wrote the code. I pl
 
 The first is a boat game. You're in a small fishing boat at night, picking up stranded people in a storm while a sea monster comes after you.
 
-The second is a rickshaw game. You drive an auto through Mumbai in the rain and earn as much as you can before your shift ends. I asked for it at 1:08 in the afternoon, and the first full version was running in my browser at 2:22. That's the 74 minutes in the title. I spent the rest of the afternoon fixing it.
+The second is a rickshaw game. You drive an auto through Mumbai in the rain and earn as much as you can before your shift ends. I asked for it at 1:08 in the afternoon, and the first full version was running in my browser at 2:22. That's 74 minutes. I spent the rest of the afternoon fixing it.
 
 ![A yellow and black auto rickshaw jumps off a ramp and drives through a wet Mumbai street](clip-a.mp4)
 *Monsoon Meter, the rickshaw game. A bot is driving in this clip.*

@@ -1,5 +1,5 @@
 ---
-title: Claude Opus 5.6 vs GPT-6.3 Astra: Benchmarks, Price and Limits
+title: Claude Opus 5.6 or GPT-6.3 Astra: Which One Should You Use?
 description: Every Claude Opus 5.6 benchmark next to GPT-6.3 Astra and Gemini 4 Neon, the price per task, and what it refuses to do.
 topic: AI models
 date: 2026-12-22

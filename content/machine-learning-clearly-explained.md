@@ -1,5 +1,5 @@
 ---
-title: Machine Learning Clearly Explained
+title: Understand Machine Learning With One Spam Filter (No Maths)
 description: How a computer learns from examples, told with one spam filter from start to finish. No maths.
 topic: Machine learning
 date: 2026-10-10
