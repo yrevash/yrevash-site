@@ -17,7 +17,7 @@ export class Actor{
 export async function loadCrowd(w){let g;try{g=await load('crowd')}catch{return false}const names=[];g.scene.updateMatrixWorld(true);
   g.scene.traverse(m=>{if(!m.isMesh)return;const nm=m.name.startsWith('crowd')?m.name:m.parent.name;const geo=m.geometry.clone();for(const k of Object.keys(geo.attributes))if(!['position','normal','uv'].includes(k))geo.deleteAttribute(k);
     const f=k=>{const a=geo.attributes[k],n=new Float32Array(a.count*a.itemSize);for(let i=0;i<a.count;i++)for(let j=0;j<a.itemSize;j++)n[i*a.itemSize+j]=a.getComponent(i,j);geo.setAttribute(k,new T.BufferAttribute(n,a.itemSize))};f('position');f('normal');f('uv');geo.applyMatrix4(m.matrixWorld);
-    const mt=(loadCrowd.mat??=skin(m.material));w.pools.add(nm,geo,46,{mat:mt});names.push(nm)});
+    const mt=(loadCrowd.mat??=skin(m.material));w.pools.add(nm,geo,80,{mat:mt});names.push(nm)});
   const stand=names.filter(n=>/phone|bag|walk|chai/.test(n)),sit=names.filter(n=>/sit/.test(n)),hold=names.filter(n=>/handle/.test(n));if(!stand.length)return false;const pk=(a,h)=>a[Math.floor(h*997)%a.length];
   w.crowd=(P,x,y,z,h,sd)=>{const n=pk(stand,h);const s=.94+h*.1;P.draw(n,x,y,z,(sd>0?1:-1)*(1.2+h*1.1)+(h>.6?1.6:0),null,null,s,s,s)};
   w.seat=(P,x,y,z,h,sd)=>{if(h>.72||!sit.length)return;P.draw(pk(sit,h),x,y,z,sd>0?Math.PI/2:-Math.PI/2)};

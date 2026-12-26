@@ -55,6 +55,11 @@ export class Course{
   tick(D,dt){for(const t of this.trains)if(t.mov&&D>t.at&&!t.off){t.s0+=t.v*dt;t.s1+=t.v*dt;if(!t.horn&&t.s0-D<95&&t.s0>D){t.horn=1;this.onHorn&&this.onHorn(t)}if(!t.pass&&t.s0<D+3){t.pass=1;this.onPass&&this.onPass(t)}if(t.s1<D-40)t.off=1}
     const cut=D-45;if((this._c=(this._c||0)+dt)>1){this._c=0;this.trains=this.trains.filter(t=>t.s1>cut);this.obs=this.obs.filter(o=>o.s>cut);this.coins=this.coins.filter(c=>c.s>cut&&c.on);this.pw=this.pw.filter(c=>c.s>cut&&c.on)}}
   laneX(l,s){return(l-1)*this.spacing(s)}
+  // everything that can stop the runner: drawn before the scenery, so a full pool can never hide it
+  drawObs(w,D,view){const P=w.pools,Z=s=>-(s-D);
+    for(const o of this.obs){if(o.s<D-30||o.s>D+view*.7)continue;const x=this.laneX(o.lane,o.s),z=Z(o.s);
+      if(o.k=='people'){w.group(P,x,o.base,z,o.n)}else if(o.k=='rider')w.rider(P,x,o.base,z,o.n);else if(o.k=='stall')P.draw('stall',x,o.base,z,-Math.PI/2+.0,[[.75,.08,.06],[.05,.3,.18],[.05,.2,.5]][Math.floor(o.n*3)],[.95,.9,.75]);else if(o.k=='bench')P.draw('bench',x,o.base,z,-Math.PI/2);
+      else{P.draw(o.k,x,o.base-(o.base?0:.06)-(o.k=='panto'?3.88:0),z,0,null,null,1,1,1,o.n);if(o.k=='panto')P.draw('ebox',x,o.base,z);if(o.k=='hibar')P.draw('danger',x,o.base+1.835-(o.base?0:.06),z+.075)}}}
   draw(w,D,view,t){const P=w.pools,Z=s=>-(s-D);
     for(const a of this.areas){if(a.s1<D-40||a.s0>D+view)continue;
       if(a.t=='island'){P.draw('iramp',0,0,Z(a.s0));P.draw('iramp',0,0,Z(a.s1),Math.PI);for(let s=a.s0+10;s<a.s1-10;s+=20){const f=Math.min(20,a.s1-10-s)/20;P.draw('island',0,0,Z(s),0,null,null,1,1,f);if(f==1){P.draw('icanopy',0,0,Z(s),0,a.i%2?[.30,.46,.36]:[.28,.42,.55],[.70,.67,.58])}}
@@ -64,9 +69,6 @@ export class Course{
         if(w.crowd)for(let s=c0;s<c1-1;s+=20)for(const sd of[-1,1])for(const d of[6.0,7.3,12.8,14.1,18.9])w.seat(P,sd*1.42,CF+.47,Z(s+d),(d*3.7+s)%1,sd)}}
     for(const t of this.trains){if(t.off||t.s1<D-40||t.s0>D+view)continue;const x=(t.lane-1)*LANE,L=t.s1-t.s0,n=Math.max(1,Math.round(L/20)),k=L/n/20;for(let c=0;c<n;c++){const s=t.s0+c*20*k;if(s+20<D-30||s>D+view)continue;P.draw(c==0?'cab':'coach',x,0,Z(s),0,...LIV[t.liv],1,1,k,(t.seed+c*.17)%1)}
       if(t.ramp)P.draw('ramp',x,0,Z(t.s0-RAMP));if(t.s0>D-5)P.draw('dest'+(t.mov?1:0),x,3.42,Z(t.s0)-.36+.52,0,null,null,1,1,1,0,-.5)}
-    for(const o of this.obs){if(o.s<D-30||o.s>D+view*.7)continue;const x=this.laneX(o.lane,o.s),z=Z(o.s);
-      if(o.k=='people'){w.group(P,x,o.base,z,o.n)}else if(o.k=='rider')w.rider(P,x,o.base,z,o.n);else if(o.k=='stall')P.draw('stall',x,o.base,z,-Math.PI/2+.0,[[.75,.08,.06],[.05,.3,.18],[.05,.2,.5]][Math.floor(o.n*3)],[.95,.9,.75]);else if(o.k=='bench')P.draw('bench',x,o.base,z,-Math.PI/2);
-      else{P.draw(o.k,x,o.base-(o.base?0:.06),z,0,null,null,1,1,1,o.n);if(o.k=='hibar')P.draw('danger',x,o.base+1.835-(o.base?0:.06),z+.075)}}
     const sp=t*3.2;for(const c of this.coins)if(c.on&&c.s>D-6&&c.s<D+130){P.draw('coin',c.x??this.laneX(c.lane,c.s),c.yy??c.y,c.z??Z(c.s),sp+c.s*.25)}
     for(const p of this.pw)if(p.on&&p.s>D-6&&p.s<D+150){const x=this.laneX(p.lane,p.s);P.draw('p_'+p.k,x,p.y+Math.sin(t*3+p.s)*.1,Z(p.s),t*2.2,null,null,1.5,1.5,1.5);w.halo(x,p.y,Z(p.s),p.k)}}
 }

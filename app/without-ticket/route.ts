@@ -6,7 +6,7 @@ import { site } from '@/lib/site'
  * The full Without Ticket game. Its page is game.html next to this file, its code, sounds and models are in public/without-ticket/<version>.
  * Browsers keep those files for a year, so every change to the game goes online under a new version name.
  */
-const version = 'v1'
+const version = 'v2'
 
 const title = 'Without Ticket: Free 3D Mumbai Local Train Running Game'
 const text = 'Run from Borivali to Churchgate with an angry ticket checker behind you. Train roofs, a packed coach, monsoon rain and Hindi voices. Free in your browser, on a phone or a computer.'
