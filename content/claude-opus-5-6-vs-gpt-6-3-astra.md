@@ -3,6 +3,7 @@ title: Claude Opus 5.6 vs GPT-6.3 Astra: Benchmarks, Price and Limits
 description: Every Claude Opus 5.6 benchmark next to GPT-6.3 Astra and Gemini 4 Neon, the price per task, and what it refuses to do.
 topic: AI models
 date: 2026-12-22
+updated: 2026-12-26
 coverAlt: Claude Opus 5.6 vs GPT-6.3 Astra and Gemini 4 Neon, with FrontierCode scores of 57.6%, 44.1% and 46.2%
 metaTitle: Claude Opus 5.6 vs GPT-6.3 Astra: Benchmarks and Price
 metaDescription: Claude Opus 5.6 benchmarks against GPT-6.3 Astra and Gemini 4 Neon, exactly as published, plus price, cost per task, safeguards and independent tests.
@@ -104,7 +105,7 @@ Going only by these numbers:
 - **Security, cryptography or LLM pretraining work:** check the limits above first, because Opus 5.6 may hand your request to an older model.
 - **Already on Opus 5.5:** the price is the same and every score in the table went up. Test your API calls before you switch.
 
-I haven't run my own tests yet. When I do, I'll add them here.
+**My own test, 26 December 2026:** I gave both models one prompt for [a game like Subway Surfers](https://www.yrevash.com/blog/claude-prompt-subway-surfers-game) and played the results without knowing which was which. I liked the Opus 5.6 game more, but GPT-6.3 Astra finished in 16 minutes and Opus took 68. It's one game and one try each.
 
 One more thing you should know: I used Claude to help research and write this post, and Claude is made by Anthropic. That's why every number links to where it came from.
 

@@ -1,0 +1,17 @@
+// The logo: a punched railway ticket, with his moustache under it.
+import { canvas, DISP } from './atlas.js';
+import { TAU } from './util.js';
+export function moustache(c, x, y, s, col = '#1c1626') { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col; for (const k of [-1, 1]) { c.beginPath(); c.moveTo(0, -12); c.bezierCurveTo(k * 24, -22, k * 52, -6, k * 78, -10); c.bezierCurveTo(k * 98, -13, k * 98, -36, k * 82, -34); c.bezierCurveTo(k * 116, -52, k * 126, 4, k * 84, 14); c.bezierCurveTo(k * 52, 24, k * 16, 20, 0, 6); c.fill(); } c.restore(); }
+function word(c, t, x, y, size, track, fill, deep, arch = 0, tilt = 0) {
+  c.font = `${size}px ${DISP}`; const w = [...t].map(ch => c.measureText(ch).width + track), W = w.reduce((a, b) => a + b, 0) - track; let X = x - W / 2; const G = [...t].map((ch, i) => { const m = X + (w[i] - track) / 2; X += w[i]; const u = (m - x) / (W / 2); return [ch, m, y + arch * u * u, u * tilt + (i % 2 ? .025 : -.025)]; });
+  const each = f => G.forEach(([ch, m, yy, a]) => { c.save(); c.translate(m, yy); c.rotate(a); f(ch, -c.measureText(ch).width / 2); c.restore(); }); c.lineJoin = 'round'; const e = size * .1;
+  for (let d = Math.round(e * 1.5); d >= 0; d -= 2) { c.strokeStyle = d > e * .95 ? '#1c1626' : deep; c.lineWidth = size * .17; each((ch, q) => c.strokeText(ch, q, d)); } c.strokeStyle = '#1c1626'; c.lineWidth = size * .15; each((ch, q) => c.strokeText(ch, q, 0)); each((ch, q) => { const g = c.createLinearGradient(0, -size * .7, 0, 0); fill.forEach((f, i) => g.addColorStop(i / (fill.length - 1), f)); c.fillStyle = g; c.fillText(ch, q, 0); }); c.save(); c.globalAlpha = .55; each((ch, q) => { c.save(); c.beginPath(); c.rect(-size, -size, size * 2, size * .56); c.clip(); c.fillStyle = 'rgba(255,255,255,.5)'; c.fillText(ch, q, 0); c.restore(); }); c.restore();
+}
+export function makeLogo() {
+  const cv = canvas(1200, 700), c = cv.getContext('2d'); c.translate(600, 350); c.rotate(-.045);
+  const tk = (o) => { const w = 535, h = 285, n = 9; c.beginPath(); c.moveTo(-w, -h + o); c.lineTo(w, -h + o); for (let i = 0; i < n; i++) { const y = -h + o + (i + .5) * (h * 2 - 40) / n; c.arc(w, y + 20, 15, -Math.PI / 2, Math.PI / 2, true); } c.lineTo(w, h + o); c.lineTo(-w, h + o); for (let i = n - 1; i >= 0; i--) { const y = -h + o + (i + .5) * (h * 2 - 40) / n; c.arc(-w, y + 20, 15, Math.PI / 2, -Math.PI / 2, true); } c.closePath(); };
+  c.save(); c.translate(0, 8); tk(18); c.fillStyle = 'rgba(20,12,40,.45)'; c.fill(); c.restore(); tk(0); c.fillStyle = '#ffcf33'; c.fill(); c.save(); c.clip(); for (let i = 0; i < 28; i++) { c.fillStyle = i % 2 ? '#ffc01f' : '#ffd84f'; c.beginPath(); c.moveTo(0, 60); c.arc(0, 60, 900, i * TAU / 28, (i + 1) * TAU / 28); c.fill(); } c.restore(); c.strokeStyle = '#1c1626'; c.lineWidth = 11; tk(0); c.stroke();
+  c.setLineDash([16, 13]); c.lineWidth = 5; c.strokeStyle = 'rgba(214,31,58,.75)'; c.strokeRect(-492, -252, 984, 504); c.setLineDash([]);
+  c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(412, -188, 31, 0, TAU); c.fill(); c.globalCompositeOperation = 'source-over'; c.strokeStyle = '#1c1626'; c.lineWidth = 9; c.beginPath(); c.arc(412, -188, 33, 0, TAU); c.stroke();
+  word(c, 'WITHOUT', -30, -92, 168, 4, ['#ffffff', '#ffe9d2'], '#12857f', 14, .05); word(c, 'TICKET', 0, 142, 262, 6, ['#ff5d8f', '#e8203a'], '#8c1030', -10, -.04); moustache(c, 0, 226, 1.75); return cv;
+}

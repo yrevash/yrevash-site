@@ -9,7 +9,7 @@ import '../pages.css'
 
 const page = {
   title: 'Games by Yash Tiwari: Free 3D Browser Games Made with AI',
-  description: 'Free 3D games by Yash Tiwari that run in your browser, made with Claude Opus 5.6. Drive a rickshaw in the Mumbai rain or steer a small boat through a storm.',
+  description: 'Free 3D games by Yash Tiwari that run in your browser, made with AI. Run from a ticket checker, drive a rickshaw in the Mumbai rain or steer a boat through a storm.',
   path: '/games',
 }
 export const metadata: Metadata = pageMetadata(page)
@@ -19,7 +19,7 @@ export default function GamesPage() {
     <>
       <PageJsonLd type="CollectionPage" {...page} name="Games" items={games.map((g) => ({ ...g, path: `/${g.id}` }))} />
       <main id="main">
-        <PageTop current="games" color="blue" star="var(--yellow)" title="Games" intro="Small 3D games I’m making with Claude Opus 5.6. They’re free and run in your browser, with nothing to install." />
+        <PageTop current="games" color="blue" star="var(--yellow)" title="Games" intro="Small 3D games I’m making with AI. They’re free and run in your browser, with nothing to install." />
         <div className="p-games wrap">
           {games.map((g, i) => (
             <article key={g.id} id={g.id} aria-labelledby={`${g.id}-name`}>
@@ -32,7 +32,7 @@ export default function GamesPage() {
                 <p className="p-line">{g.headline}</p>
                 <p>{g.text}</p>
                 <p><b>On a computer:</b> {g.keys}</p>
-                <p><b>On a phone:</b> use the buttons on the screen. It’s best with the phone sideways.</p>
+                <p><b>On a phone:</b> {g.phone}</p>
                 <a className="btn" href={`/${g.id}`}>{g.play}</a>
               </div>
             </article>

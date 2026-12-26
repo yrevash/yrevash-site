@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/without-ticket/chhedi-lal/">
+<!--HEAD-->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1440">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/without-ticket/three/three.module.js","three/addons/geometries/":"/without-ticket/three/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-label="Without Ticket game view"></canvas>
+<div id="hud" hidden>
+  <div class="tl"><div id="score">0</div><div class="row"><span id="mult">×1</span><span id="coinbox"><i class="coin"></i><b id="coins">0</b></span></div><div id="powers"></div></div>
+  <div id="meter" aria-hidden="true"><div class="rail"></div><canvas id="mTC" width="160" height="160"></canvas><canvas id="mST" width="112" height="112"></canvas><div id="mTxt"></div></div>
+  <div id="pop" aria-live="polite"></div>
+  <div id="sign"><small>NOW PASSING</small><b></b></div>
+  <div id="hint"><div class="ico"></div><b></b></div>
+</div>
+<div id="bubble"><span></span></div>
+<div class="btns"><button id="bPause" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button id="bMute" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+<div id="title" hidden><div id="logo"></div><p class="tag">CATCH ME IF YOU CHAI</p><button id="bPlay" class="big">RUN!</button><p class="how"><span class="kb"><kbd>←</kbd><kbd>→</kbd> switch <kbd>↑</kbd> jump <kbd>↓</kbd> slide</span><span class="sw">Swipe to switch, jump and slide</span></p><p id="tBest"></p></div>
+<div id="paused" class="veil" hidden><h2>CHAI BREAK</h2><p>He is stretching his hamstrings.</p><button id="bResume" class="big">KEEP RUNNING</button><button id="bQuit" class="small">Back to the platform</button></div>
+<div id="end" hidden><div id="card"><div id="paper"></div><div id="stamp"></div></div><div id="acts"><button id="bAgain" class="big">RUN AGAIN</button><button id="bShare" class="small">Save the evidence</button></div></div>
+<div id="flash"></div>
+<div id="load"><div id="loadlogo"></div><div class="bar"><i id="bar"></i></div><p id="ltxt">Looking for ticket...</p></div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

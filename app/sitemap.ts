@@ -5,7 +5,7 @@ import { projectPages } from '@/lib/project-pages'
 import { site } from '@/lib/site'
 
 /** The day the pages themselves last changed. Move it when their text or layout changes. */
-const pagesUpdated = '2026-12-22'
+const pagesUpdated = '2026-12-26'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = [pagesUpdated, ...posts.map((p) => p.updated ?? p.date)].sort().at(-1)

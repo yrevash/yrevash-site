@@ -3,6 +3,7 @@ title: A Rickshaw Game Has 50 Million Downloads. I Made Mine in 74 Minutes With 
 description: How I made two 3D browser games in one day with Claude Opus 5.6, with six prompts you can copy, and what ads in games like these can pay.
 topic: AI agents
 date: 2026-12-23
+updated: 2026-12-26
 coverAlt: 2 games in 1 day with Claude Opus 5.6, beside a glowing sea monster over a fishing boat and an auto rickshaw in mid-air
 metaTitle: How to Make a 3D Game with Claude Opus 5.6 (Prompts)
 metaDescription: Two 3D browser games in one day with Claude Opus 5.6. The six steps, six prompts you can copy, and what ads in games like these can pay.
@@ -150,7 +151,7 @@ Copy the first prompt, change nothing, and see which three ideas you get.
 
 Or just play mine. [Drive the rickshaw](https://www.yrevash.com/rickshaw), [survive the monster](https://www.yrevash.com/boat), and tell me your score.
 
-I want to make a third one. What should it be?
+I made a third one a few days later: [a runner like Subway Surfers on a Mumbai local train, from one prompt](https://www.yrevash.com/blog/claude-prompt-subway-surfers-game).
 
 ## Quick answers
 
