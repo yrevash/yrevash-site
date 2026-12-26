@@ -39,18 +39,12 @@
 }
 .hero-cut { position: absolute; inset: 0; overflow: hidden; border-radius: 0 0 calc(var(--u) * 21.55) calc(var(--u) * 21.55); }
 .hero-cut img { position: absolute; max-width: none; left: calc(var(--u) * 1.1); top: calc(var(--u) * 0.6); width: calc(var(--u) * 43.1); height: auto; }
-.hero-slab {
-  position: absolute; z-index: 3; left: calc(var(--u) * 3.9); top: calc(var(--u) * 42); font-size: calc(var(--u) * 6); line-height: 1; letter-spacing: -0.04em; white-space: nowrap;
-  transform: translate(calc(var(--mx) * 14px), calc(var(--my) * 8px)) rotate(calc(-4deg + var(--s) * 5deg));
-}
-.hero-slab > span { display: block; padding: 0.24em 0.34em 0.32em; background: var(--yellow); color: var(--ink); animation: home-unroll 0.8s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .hero-intro { position: absolute; z-index: 3; left: calc(var(--u) * 66); top: calc(var(--u) * 21.5); width: calc(var(--u) * 30); }
 .hero-intro p { margin: 0; font-size: clamp(19px, 1.65vw, 24px); line-height: 1.4; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: clamp(20px, 2vw, 30px); font-size: 18px; }
 @keyframes home-from-left { from { translate: -30% 0; } }
 @keyframes home-from-right { from { translate: 30% 0; } }
 @keyframes home-rise { from { translate: 0 12%; } }
-@keyframes home-unroll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 /* ---------- Moving band ---------- */
 .band { position: relative; z-index: 4; height: 0; }
@@ -104,6 +98,7 @@
 .gv-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; max-width: 680px; margin: clamp(30px, 3.6vw, 52px) 0 clamp(30px, 3.4vw, 48px); }
 .gv-facts h3 { margin: 0 0 4px; font-size: 21px; font-weight: 650; }
 .gv-facts p { margin: 0; font-size: 17px; line-height: 1.45; }
+.gv-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; }
 .gv-phone { position: relative; align-self: end; width: 340px; margin-bottom: -120px; }
 .gv-sky { position: absolute; inset: -200px -600px; }
 .gv-moons { position: absolute; left: 50%; top: calc(200px + (100% - 400px) * 0.46); width: 800px; height: 800px; margin: -400px 0 0 -400px; transform: rotate(calc((0.5 - var(--p, 0.5)) * 70deg)); }
@@ -190,7 +185,6 @@
   .hero-cut img { left: -0.4vw; top: 0; width: 83vw; }
   .hero-star { left: -9vw; top: 60vw; width: 34vw; height: 34vw; }
   .hero-green { right: -16vw; bottom: -18vw; width: 48vw; height: 48vw; }
-  .hero-slab { left: 5vw; top: 92vw; font-size: 8.9vw; }
   .hero-intro { position: relative; left: auto; top: auto; width: auto; max-width: 34em; margin-top: 8vw; }
 }
 @media (max-width: 1080px) {

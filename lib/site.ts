@@ -1,9 +1,9 @@
 export const site = {
   url: 'https://www.yrevash.com',
   name: 'Yash Tiwari',
-  title: 'Yash Tiwari, founder of GranthVani, explains AI clearly',
+  title: 'Yash Tiwari, founder of GranthVani and AI engineer',
   description:
-    'Yash Tiwari is the founder of GranthVani and an AI engineer near Mumbai. Clear posts on machine learning, AI agents, small models and building a startup.',
+    'Yash Tiwari is the founder of GranthVani and an AI engineer near Mumbai. Posts on machine learning, AI agents, small models and building a startup.',
   email: 'yashtiwari9182@gmail.com',
   x: 'https://x.com/yrevash',
   linkedin: 'https://www.linkedin.com/in/yrevash',
@@ -11,6 +11,8 @@ export const site = {
   huggingface: 'https://huggingface.co/yrevash',
   medium: 'https://medium.com/@yrevash',
   granthvani: 'https://granthvani.com',
+  /** Download page with both app stores. */
+  granthvaniGet: 'https://granthvani.com/get',
   granthvaniApps: [
     'https://play.google.com/store/apps/details?id=com.granthvani.granthvani',
     'https://apps.apple.com/in/app/granthvani/id6827246856',

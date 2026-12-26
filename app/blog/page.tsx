@@ -8,7 +8,7 @@ import './blog.css'
 export const metadata = pageMetadata({
   title: 'Blog: AI, Machine Learning and Agents Explained | Yash Tiwari',
   description:
-    'Clear posts by Yash Tiwari on machine learning, AI agents, small models and building a startup. Start with LangChain or machine learning, clearly explained.',
+    'Posts by Yash Tiwari on machine learning, AI agents, small models and building a startup. Start with LangChain or machine learning.',
   path: '/blog',
 })
 
@@ -18,7 +18,7 @@ export default function Blog() {
       <div className="w-top on-pink"><SiteHeader current="blog" /></div>
       <main id="main" className="w-index">
         <WritingIndex posts={posts}>
-          <h1>AI, clearly explained</h1>
+          <h1>AI articles</h1>
           <p className="w-intro">Posts on machine learning, AI agents, small models and building a startup. Every output you see came from code that ran.</p>
         </WritingIndex>
       </main>

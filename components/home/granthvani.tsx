@@ -37,7 +37,10 @@ export function GranthVani() {
               </div>
             ))}
           </div>
-          <a className="btn ink" href={site.granthvani}>Visit granthvani.com</a>
+          <div className="gv-actions">
+            <a className="btn ink" href={site.granthvaniGet}>Download now</a>
+            <a className="btn white" href={site.granthvani}>Visit GranthVani</a>
+          </div>
         </div>
         <div className="gv-phone">
           <div className="gv-sky">

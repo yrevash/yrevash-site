@@ -38,7 +38,10 @@ export default function ProjectsPage() {
             <div>
               <h2 id="granthvani" className="h2">GranthVani</h2>
               <p>My startup. One app to read the Gita and the Ramcharitmanas verse by verse, ask a book a question, and know the day’s tithi and festivals. In Hindi and English, on Google Play and the App Store.</p>
-              <a className="btn ink" href={site.granthvani}>Visit granthvani.com</a>
+              <div className="p-actions">
+                <a className="btn ink" href={site.granthvaniGet}>Download now</a>
+                <a className="btn white" href={site.granthvani}>Visit GranthVani</a>
+              </div>
             </div>
             <div className="p-phone">
               <Picture src="/images/granthvani-home.png" alt="GranthVani home screen" sizes="300px" load="soon" />

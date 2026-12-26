@@ -10,8 +10,7 @@ export function Hero() {
         <i className="hero-sun" aria-hidden="true" />
         <h1 id="hero-title">
           <span className="hero-first">Yash</span>{' '}
-          <span className="hero-last">Tiwari</span>{' '}
-          <span className="hero-slab"><span>explains AI clearly</span></span>
+          <span className="hero-last">Tiwari</span>
         </h1>
         <div className="hero-figure">
           <div className="hero-cut">
