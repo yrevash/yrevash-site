@@ -1,17 +1,17 @@
 ---
-title: I Made My Own 3D Subway Surfers in 50 Minutes Without Writing Code (7 Claude Prompts)
+title: 7 Claude Prompts That Turn a Cool Demo Into a Real 3D Game (No Coding)
 description: Seven prompts I would use to make a 3D browser game with Claude Opus 5.6, and the free Mumbai local train game they are from. Play it in your browser.
 topic: AI agents
 date: 2026-12-26
 coverAlt: My own 3D Subway Surfers, 50 minutes, no code, 7 prompts to copy, beside a ticket checker chasing a student on a train roof
-metaTitle: I Made a 3D Subway Surfers With Claude: 7 Prompts to Copy
+metaTitle: 7 Claude Prompts to Make a Real 3D Game, No Coding
 metaDescription: Seven prompts to copy for a 3D game with Claude Opus 5.6, from a free Mumbai train runner you can play now. What broke, what it cost, how it was fixed.
 intro: Seven prompts to copy, from a free 3D game on a Mumbai local that you can play right now.
 madeWith: Claude Opus 5.6, Claude Code, Three.js, Blender, ElevenLabs, Microsoft Rocketbox, Poly Haven.
 short: To make a 3D browser game with Claude that other people can play, say exactly what the light, air and camera look like, fix all sizes on one page first, start from free characters, write voice lines for each moment, change the place every minute, have a bot finish it, and check that everything that can stop the player is really drawn.
 ---
 
-I made my own 3D Subway Surfers with Claude Opus 5.6. You run on the roof of a Mumbai local train. It was running in 50 minutes, and I didn't write any code. It's called [Without Ticket](https://www.yrevash.com/without-ticket), it's free, and you can play it in your browser right now.
+I made my own 3D Subway Surfers with Claude Opus 5.6. You run on the roof of a Mumbai local train. It was running in 50 minutes, and I didn't write any code. It's called [Without Ticket](https://www.yrevash.com/without-ticket), it's free, and you can play it in your browser right now. Below are the seven prompts to copy for your own game.
 
 This week [a post on X](https://x.com/Leo_Elory/status/2136176405067223504) showed another 3D train runner made with the same model. It has 8.4 million views, and it looks great. It has no link. The public note under the post says the same thing: nothing to play.
 

@@ -10,6 +10,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import sharp from 'sharp'
+import { checkArticle, oldTitles } from './check-article.mjs'
 
 const stop = (message) => { console.error(message); process.exit(1) }
 const { values: v, positionals } = parseArgs({
@@ -46,6 +47,9 @@ const body = sections.map((section) =>
     return `![${alt}](${short})`
   }),
 ).join('\n\n')
+
+const wrong = checkArticle(v.title, body, oldTitles())
+if (wrong.length) stop(`Not in our format yet:\n  ${wrong.join('\n  ')}`)
 
 mkdirSync(media, { recursive: true })
 // If a step fails, leave nothing half made behind.

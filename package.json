@@ -12,6 +12,7 @@
     "pretypecheck": "npm run images",
     "typecheck": "tsc --noEmit",
     "add-post": "node scripts/add-post.mjs",
+    "check-article": "node scripts/check-article.mjs",
     "images": "node scripts/images.mjs",
     "tell-bing": "node scripts/tell-bing.mjs"
   },
