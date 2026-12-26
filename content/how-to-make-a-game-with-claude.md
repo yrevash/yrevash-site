@@ -151,7 +151,7 @@ Copy the first prompt, change nothing, and see which three ideas you get.
 
 Or just play mine. [Drive the rickshaw](https://www.yrevash.com/rickshaw), [survive the monster](https://www.yrevash.com/boat), and tell me your score.
 
-I made a third one a few days later: [a runner like Subway Surfers on a Mumbai local train, from one prompt](https://www.yrevash.com/blog/claude-prompt-subway-surfers-game).
+I made a third one a few days later: [a runner like Subway Surfers on a Mumbai local train, from one prompt](https://www.yrevash.com/blog/claude-prompt-subway-surfers-game). Then came the big one: [a 3D run from Borivali to Churchgate, with the seven prompts behind it](https://www.yrevash.com/blog/claude-3d-game-prompts).
 
 ## Quick answers
 
