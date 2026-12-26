@@ -1,5 +1,5 @@
 ---
-title: 6 Claude Prompt Lines That Built My Own Subway Surfers (Copy Them)
+title: 6 Lines to Add to Any Claude Prompt When You Want a Real Game
 description: One prompt, two 3D games like Subway Surfers on a Mumbai local train. The six lines you can reuse, the full prompt, and which AI model made the better game.
 topic: AI models
 date: 2026-12-26
