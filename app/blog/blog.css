@@ -59,6 +59,7 @@
 .prose > * { margin: 0 0 1.15em; }
 .prose .a-short { margin-bottom: 2.2em; padding: 24px 28px 26px; background: var(--mint); }
 .prose > .a-short + h2 { margin-top: 0; }
+.prose .a-medium { margin: 1.2em 0 0; }
 .prose .a-coffee { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; margin: 2.6em 0 0; padding: 24px 28px; background: var(--yellow); line-height: 1.4; }
 .a-coffee span { flex: 1 1 15em; }
 .a-coffee :focus-visible { outline-color: var(--ink); }
@@ -92,6 +93,7 @@
 .prose figure img, .clip video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; background: #faf9f5; }
 .prose figcaption { margin-top: 10px; font-size: 17px; line-height: 1.45; color: #3d4352; }
 .clip { background: #faf9f5; }
+.clip-buttons { display: flex; gap: 2px; background: #fff; }
 .clip button { display: flex; align-items: center; gap: 9px; min-height: 44px; min-width: 104px; padding: 0 16px; border: 0; background: var(--ink); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
 .clip button:hover { background: #2a3040; }
 

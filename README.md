@@ -18,6 +18,10 @@ Two things help search engines and AI tools quote a post. Both are optional:
 - `short:` at the top: the whole post in two sentences. It shows as "In short".
 - A last section called `## Quick answers`: each one is a `**question**` on its own line, then one paragraph.
 
+A clip whose name ends in `-sound.mp4` (1920 x 1080) keeps its sound and gets a "Play with sound" button. Every other clip is silent.
+
+Every article ends with the Buy me a coffee box and a link to Medium by itself. Once the Medium copy is out, add `medium:` at the top with the 12 letters and numbers at the end of its link, and link back to the site from the Medium copy.
+
 When the text changes later, set `updated:` to that day. After the new version is live, run `npm run tell-bing -- /blog/<slug>`.
 
 ## Pages

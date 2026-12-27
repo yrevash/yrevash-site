@@ -4,6 +4,7 @@ description: Build an AI agent in about twenty-five lines of Python, and print o
 topic: AI agents
 date: 2026-10-11
 updated: 2026-12-21
+medium: eeac1074f005
 coverAlt: LangChain Clearly Explained, build an AI agent and see what it really does
 metaTitle: LangChain Clearly Explained: Build an AI Agent in Python
 metaDescription: Build an AI agent with LangChain 1.4 in about twenty-five lines of Python and see every step: tool calls, the agent loop, memory and structured output.

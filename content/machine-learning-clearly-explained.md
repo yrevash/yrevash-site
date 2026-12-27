@@ -4,6 +4,7 @@ description: How a computer learns from examples, told with one spam filter from
 topic: Machine learning
 date: 2026-10-10
 updated: 2026-12-21
+medium: bea89f8930c6
 coverAlt: What is machine learning, explained with one spam filter
 metaTitle: Machine Learning Clearly Explained for Beginners, No Maths
 metaDescription: What machine learning is, told with one spam filter: how a computer learns from examples, why it fails, how to test it, and where ChatGPT fits. No maths.

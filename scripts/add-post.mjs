@@ -59,7 +59,7 @@ const ffmpeg = (...args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args
 for (const [name, source] of files) {
   const target = join(media, name)
   if (name.endsWith('.png')) { copyFileSync(source, target); continue }
-  ffmpeg('-i', source, '-an', '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', target)
+  ffmpeg('-i', source, ...(name.endsWith('-sound.mp4') ? ['-c:a', 'aac', '-b:a', '160k'] : ['-an']), '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', target)
   const frame = execFileSync('ffmpeg', ['-v', 'error', '-ss', '1', '-i', source, '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-'], { maxBuffer: 1 << 28 })
   await sharp(frame).webp({ quality: 82 }).toFile(target.replace('.mp4', '.webp'))
 }

@@ -127,11 +127,13 @@ export function HomeJsonLd() {
   )
 }
 
-export function ArticleJsonLd({ post, headline = post.title, description = post.description, words }: {
+export function ArticleJsonLd({ post, headline = post.title, description = post.description, words, medium }: {
   post: Post
   headline?: string
   description?: string
   words?: number
+  /** The same post on Medium */
+  medium?: string
 }) {
   const url = `${site.url}/blog/${post.slug}`
   const author = { '@type': 'Person', '@id': personId, name: site.name, url: site.url }
@@ -152,6 +154,7 @@ export function ArticleJsonLd({ post, headline = post.title, description = post.
           publisher: author,
           articleSection: post.topic,
           wordCount: words,
+          sameAs: medium,
           inLanguage: 'en',
           isPartOf: { '@type': 'WebSite', '@id': websiteId, name: site.name, url: site.url },
         },

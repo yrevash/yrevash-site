@@ -4,6 +4,7 @@ description: How I made two 3D browser games in one day with Claude Opus 5.6, wi
 topic: AI agents
 date: 2026-12-23
 updated: 2026-12-26
+medium: c49851daf3c7
 coverAlt: 2 games in 1 day with Claude Opus 5.6, beside a glowing sea monster over a fishing boat and an auto rickshaw in mid-air
 metaTitle: How to Make a 3D Game with Claude Opus 5.6 (Prompts)
 metaDescription: Two 3D browser games in one day with Claude Opus 5.6. The six steps, six prompts you can copy, and what ads in games like these can pay.

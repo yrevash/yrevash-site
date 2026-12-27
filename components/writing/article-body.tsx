@@ -4,9 +4,9 @@ import { Clip } from './clip'
 import { CopyButton } from './copy-button'
 import { PythonCode } from './python-code'
 
-/** Every clip is drawn at this size. */
-const WIDTH = 1600
-const HEIGHT = 1000
+/** Every clip is drawn at this size. One whose name ends in -sound.mp4 is a full HD video with a sound button. */
+const SILENT = { width: 1600, height: 1000 }
+const WITH_SOUND = { width: 1920, height: 1080, sound: true }
 
 export const inline = (content: Inline[]) =>
   content.map((part, i) => {
@@ -74,8 +74,7 @@ function BlockView({ block, media }: { block: Block; media: string }) {
             src={`${media}/${block.file}`}
             poster={`${media}/${block.file.replace('.mp4', '.webp')}`}
             caption={block.caption}
-            width={WIDTH}
-            height={HEIGHT}
+            {...(block.file.endsWith('-sound.mp4') ? WITH_SOUND : SILENT)}
           />
           <figcaption>{block.caption}</figcaption>
         </figure>

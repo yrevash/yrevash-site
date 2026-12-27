@@ -3,7 +3,8 @@ title: Claude Opus 5.6 or GPT-6.3 Astra: Which One Should You Use?
 description: Every Claude Opus 5.6 benchmark next to GPT-6.3 Astra and Gemini 4 Neon, the price per task, and what it refuses to do.
 topic: AI models
 date: 2026-12-22
-updated: 2026-12-26
+updated: 2026-12-27
+medium: 8c17ded57d6b
 coverAlt: Claude Opus 5.6 vs GPT-6.3 Astra and Gemini 4 Neon, with FrontierCode scores of 57.6%, 44.1% and 46.2%
 metaTitle: Claude Opus 5.6 vs GPT-6.3 Astra: Benchmarks and Price
 metaDescription: Claude Opus 5.6 benchmarks against GPT-6.3 Astra and Gemini 4 Neon, exactly as published, plus price, cost per task, safeguards and independent tests.
@@ -71,7 +72,7 @@ So Opus 5.6 is half the price of GPT-6.3 Astra per token. That doesn't mean half
 
 Source: [Artificial Analysis comparison](https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra), Intelligence Index v5.1, read on 22 December 2026.
 
-This is the table I'd look at before choosing. On max, Opus 5.6 costs more per task than GPT-6.3 Astra. On high it gets the same 61 for about a quarter of the money.
+This is the table I'd look at before choosing. On max, Opus 5.6 costs more per task than GPT-6.3 Astra. On high it gets the same 61 for about a quarter of the money. I also turned this table into [a 20 second video with one prompt](https://www.yrevash.com/blog/claude-animation-video-prompts).
 
 ## What Opus 5.6 won't do
 

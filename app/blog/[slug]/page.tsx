@@ -66,6 +66,7 @@ export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>)
               {article.short && <p className="a-short"><strong>In short:</strong> {article.short}</p>}
               <ArticleBody blocks={blocks} slug={post.slug} />
               <p className="a-coffee"><span>If this helped you, you can buy me a coffee. It helps me write more.</span> <a className="btn ink" href={site.coffee}>Buy me a coffee</a></p>
+              <p className="a-medium">{article.medium ? <>This article is <a href={article.medium}>also on Medium</a>, where you can clap, comment or save it.</> : <>I also write <a href={site.medium}>on Medium</a>.</>}</p>
             </div>
           </div>
         </article>
@@ -83,7 +84,7 @@ export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>)
         )}
       </main>
       <SiteFooter />
-      <ArticleJsonLd post={post} description={article.metaDescription} words={words} />
+      <ArticleJsonLd post={post} description={article.metaDescription} words={words} medium={article.medium} />
     </>
   )
 }

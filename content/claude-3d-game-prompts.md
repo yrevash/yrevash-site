@@ -3,6 +3,7 @@ title: 7 Claude Prompts That Turn a Cool Demo Into a Real 3D Game (No Coding)
 description: Seven prompts I would use to make a 3D browser game with Claude Opus 5.6, and the free Mumbai local train game they are from. Play it in your browser.
 topic: AI agents
 date: 2026-12-26
+medium: 6dfd6f2bf3cc
 coverAlt: My own 3D Subway Surfers, 50 minutes, no code, 7 prompts to copy, beside a ticket checker chasing a student on a train roof
 metaTitle: 7 Claude Prompts to Make a Real 3D Game, No Coding
 metaDescription: Seven prompts to copy for a 3D game with Claude Opus 5.6, from a free Mumbai train runner you can play now. What broke, what it cost, how it was fixed.

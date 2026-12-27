@@ -24,6 +24,8 @@ export type Article = {
   madeWith?: string
   /** The whole article in two sentences, shown before it starts */
   short?: string
+  /** The same post on Medium */
+  medium?: string
   /** Shown beside the next post */
   nextText?: string
   blocks: Block[]
@@ -58,6 +60,8 @@ function read(slug: string): Article {
 
   if (f.updated && !/^\d{4}-\d{2}-\d{2}$/.test(f.updated)) throw new Error(`content/${slug}.md: updated must look like 2026-10-11`)
 
+  if (f.medium && !/^[0-9a-f]{12}$/.test(f.medium)) throw new Error(`content/${slug}.md: medium is the 12 letters and numbers at the end of the Medium link`)
+
   const [body, questions = ''] = parts[2].split('\n## Quick answers\n')
   const words = countWords(parts[2])
   return {
@@ -76,6 +80,7 @@ function read(slug: string): Article {
     intro: f.intro ?? f.description!,
     madeWith: f.madeWith,
     short: f.short,
+    medium: f.medium && `https://medium.com/@yrevash/${f.medium}`,
     nextText: f.nextText,
     blocks: parseMarkdown(body.trim()),
     answers: readAnswers(slug, parseMarkdown(questions.trim())),

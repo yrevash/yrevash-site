@@ -3,6 +3,7 @@ title: This Tiny AI Builds CAD Parts on Your Laptop, No Graphics Card Needed
 description: How Forge-S1, a model with 2.6 million parameters, builds CAD parts in FreeCAD one command at a time, and where it still fails.
 topic: Small models
 date: 2026-12-21
+medium: 5ca0035f3019
 coverAlt: How a tiny AI model builds CAD parts, beside a machine control panel it built in FreeCAD
 metaTitle: How a Tiny AI Model Builds CAD Parts in FreeCAD
 metaDescription: Forge-S1 is an open AI model with 2.6 million parameters that builds CAD parts in FreeCAD. How it picks each command, learns from mistakes, and fails.
