@@ -3,6 +3,7 @@ title: 5 Videos You Can Make With Claude Opus 5.6, No Editing App Needed (Copy t
 description: Five prompts to make animated videos with Claude Opus 5.6: a cartoon, an explainer, a moving chart, a website ad and a game trailer. Watch all five.
 topic: AI agents
 date: 2026-12-27
+medium: 7ab43df334c2
 coverAlt: 5 videos with Claude, 38 minutes, no editing app, 5 prompts to copy, beside a yellow auto rickshaw smiling at a puppy in its mirror
 metaTitle: How to Make Animation Videos With Claude Opus 5.6: 5 Prompts
 metaDescription: Make animated videos with Claude Opus 5.6 and no editing app. Five prompts to copy, five finished videos to watch, how long each took and what broke.
