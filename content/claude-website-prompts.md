@@ -3,6 +3,7 @@ title: 7 Copy-Paste Claude Prompts for Websites That Don't Look AI-Made
 description: Seven Claude prompts that turn one small bakery into seven different websites. Copy them, open all seven sites, then use the empty version for your business.
 topic: AI agents
 date: 2026-12-30
+medium: 19fdc8ce1d79
 coverAlt: 7 prompts, 7 looks, one tiny bakery, beside a painted shop, a picture book, a red croissant poster and a newspaper front page
 metaTitle: 7 Claude Prompts for Websites That Don't Look AI-Made
 metaDescription: Copy 7 Claude prompts that turn the same bakery into a newspaper, a painted shop, a picture book and more. Open all seven sites and see how each one looks.
