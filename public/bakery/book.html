@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kneaded, a bakery in Pune (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A picture book about one night at Kneaded, a bakery in Pune. Sourdough loaf ₹280, butter croissant ₹140, birthday cakes from ₹900. Open 7 am to 8 pm, closed on Mondays.">
+<meta name="theme-color" content="#0f1b3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400&display=swap">
+<!-- only the rupee sign, which Londrina does not have -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&text=%E2%82%B9&display=swap">
+<style>
+  :root{
+    --cream:#fff1d6; --ink:#2a1a2e;
+    --type:"Londrina Solid","Baloo 2","Gill Sans","Trebuchet MS",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;overflow:hidden;background:#0f1b3d}
+  body{font-family:var(--type);color:var(--cream);-webkit-text-size-adjust:100%}
+  .book{position:fixed;inset:0;overflow:hidden;touch-action:pan-y pinch-zoom;
+    user-select:none;-webkit-user-select:none;cursor:grab}
+  .book.dragging{cursor:grabbing}
+
+  /* the sky: one sheet at the back of the whole book */
+  .sky,.bands,.flap{position:absolute;inset:0;width:100%;height:100%}
+  .bands{display:block}
+  .star{position:absolute;background:#ffe9a8;
+    clip-path:polygon(50% 0,61% 37%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  .orb,.cloud{position:absolute;left:0;top:0;overflow:visible;will-change:transform}
+  .orb{width:17vmin;height:17vmin;margin:-8.5vmin 0 0 -8.5vmin}
+  .cloud{width:clamp(150px,20vw,320px)}
+
+  /* pages: see-through paper cut-outs in front of the sky */
+  .page{position:absolute;inset:0;visibility:hidden}
+  .page.on{visibility:visible}
+  .sheet{position:absolute;inset:0;display:flex;flex-direction:column;will-change:transform}
+  .sheet>svg{flex:1 1 0;min-height:0;width:100%;display:block;overflow:visible}
+  .words{position:relative;flex:none;margin-top:-1px;background:var(--ground);color:var(--text);
+    padding:clamp(8px,2vh,24px) clamp(24px,9vw,150px) clamp(30px,6vh,60px);
+    text-align:center}
+  .words p{font-size:clamp(30px,min(4.6vw,8vh),64px);line-height:1.08;text-wrap:balance;letter-spacing:.005em}
+  .sh{opacity:.24}
+  .sh *{fill:#0b1026!important}
+  .sh .n{fill:none!important;stroke:#0b1026!important}
+  .t{font-family:var(--type);fill:var(--ink);text-anchor:middle}
+
+  /* last page */
+  .order p{font-size:clamp(24px,min(3vw,5.4vh),42px)}
+  .go{display:inline-block;margin:clamp(8px,1.6vh,16px) 0 clamp(2px,.8vh,8px);
+    padding:.42em 1em .5em;font-size:clamp(28px,min(3.8vw,6.6vh),52px);line-height:1;
+    color:#fff;background:#0f6b46;text-decoration:none;
+    clip-path:polygon(1% 6%,99.4% 0,100% 95%,0 100%)}
+  .go:hover{background:#0b5639}
+  .again{display:block;margin:0 auto;padding:10px 14px;font:inherit;font-size:clamp(19px,2vw,24px);
+    color:#8f3323;background:none;border:0;cursor:pointer}
+  .again:hover{color:var(--ink)}
+
+  /* turning */
+  .flap{pointer-events:none;overflow:visible}
+  .corner{position:absolute;bottom:0;width:88px;height:88px;padding:0;border:0;background:none;
+    cursor:pointer;color:inherit;transition:opacity .2s}
+  .corner svg{position:absolute;width:18px;height:20px;bottom:33px}
+  #next{right:0;color:#8f3323} #next svg{right:31px}
+  #prev{left:0} #prev svg{left:26px;bottom:26px;width:22px;height:24px}
+  .corner[disabled]{opacity:0;pointer-events:none}
+  .ribbon{position:absolute;top:0;right:clamp(18px,3.4vw,52px);padding:16px 13px 30px;
+    font:inherit;font-size:22px;line-height:1;color:#fff;background:#b93a26;border:0;cursor:pointer;
+    clip-path:polygon(0 0,100% 0,98% 100%,50% 82%,2% 100%);transition:transform .35s}
+  .ribbon:hover{background:#9f2e1c}
+  .ribbon[disabled]{transform:translateY(-110%);visibility:hidden}
+  .go:focus-visible,.ribbon:focus-visible{outline:3px solid #ffd24d;outline-offset:-6px}
+  .again:focus-visible,.corner:focus-visible{outline:3px solid #e08a1e;outline-offset:-8px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  @media (max-width:600px){
+    .words{padding:12px 24px max(74px,calc(env(safe-area-inset-bottom) + 62px))}
+    .order{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .breathe,.press,.ring,.flick{transform-box:fill-box}
+    .breathe{transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}
+    .press{transform-origin:50% 100%;animation:press 1.5s ease-in-out infinite}
+    .ring{transform-origin:50% 100%;animation:ring .22s linear infinite}
+    .flick{transform-origin:50% 100%;animation:flick .7s ease-in-out infinite alternate}
+    @keyframes breathe{50%{transform:scale(1.02,1.06)}}
+    @keyframes press{50%{transform:scale(1.1,.84)}}
+    @keyframes ring{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+    @keyframes flick{to{transform:scale(.92,1.14)}}
+  }
+  .page:not(.on) *{animation-play-state:paused!important}
+</style>
+<noscript><style>.page.order-page{visibility:visible}.corner,.ribbon,.again{display:none}</style></noscript>
+</head>
+<body>
+<h1 class="vh">Kneaded, a bakery in Pune</h1>
+
+<main class="book" id="book">
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <section class="page" style="--ground:#17424a;--text:#fff1d6"><div class="sheet">
+    <div class="words"><p>The story of one night at a bakery in Pune.</p></div></div></section>
+
+  <section class="page" style="--ground:#8a4331;--text:#fff1d6"><div class="sheet">
+    <div class="words"><p>At four o’clock, the baker wakes up.</p></div></div></section>
+
+  <section class="page" style="--ground:#17424a;--text:#fff1d6"><div class="sheet">
+    <div class="words"><p>Only the moon is up too.</p></div></div></section>
+
+  <section class="page" style="--ground:#7a3528;--text:#fff1d6"><div class="sheet">
+    <div class="words"><p>The dough gets a push, a fold and a squeeze.</p></div></div></section>
+
+  <section class="page" style="--ground:#7a3528;--text:#fff1d6"><div class="sheet">
+    <div class="words"><p>Then the dough takes a nap.</p></div></div></section>
+
+  <section class="page" style="--ground:#4d2230;--text:#fff1d6"><div class="sheet">
+    <div class="words"><p>Into the hot oven go the loaves.</p></div></div></section>
+
+  <section class="page" style="--ground:#2f5d54;--text:#fff1d6"><div class="sheet">
+    <div class="words"><p>The smell of bread wakes the whole lane.</p></div></div></section>
+
+  <section class="page" style="--ground:#f2c66d;--text:#2a1a2e"><div class="sheet">
+    <div class="words"><p>At seven o’clock, the first customer says good morning.</p></div></div></section>
+
+  <section class="page order-page" style="--ground:#fff1d6;--text:#2a1a2e"><div class="sheet">
+    <div class="words order">
+      <noscript><p>Sourdough loaf ₹280. Butter croissant ₹140. Birthday cakes from ₹900.</p></noscript>
+      <p>Open 7 am to 8 pm, closed on Mondays.</p>
+      <a class="go" id="go" href="https://wa.me/" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <button class="again" id="again" type="button">Read it again</button>
+    </div></div></section>
+
+  <svg class="flap" id="flap" aria-hidden="true"><polygon id="flapShade" fill="#0b1026" opacity=".26"/><polygon id="flapPaper" fill="#fbe6bf"/></svg>
+
+  <button class="corner" id="prev" type="button" aria-label="Turn back a page"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M17 1 1 10.5 16 19Z" fill="currentColor"/></svg></button>
+  <button class="corner" id="next" type="button" aria-label="Turn the page"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1 17 9.5 2 19Z" fill="currentColor"/></svg></button>
+  <button class="ribbon" id="ribbon" type="button" aria-label="Skip to prices and ordering">Order</button>
+</main>
+<div class="vh" id="say" aria-live="polite"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   Kneaded's WhatsApp number: country code first, digits only,
+   e.g. "91" followed by the ten-digit mobile number.
+   While this is empty, WhatsApp opens and asks who to send to.
+------------------------------------------------------------------- */
+const WHATSAPP_NUMBER = "";
+const WHATSAPP_MESSAGE = "Hello Kneaded! I would like to order: ";
+
+/* ---------- scissors: every shape is cut a little unevenly ---------- */
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const wob = a => (rnd() - .5) * 2 * a;
+const f1 = n => Math.round(n * 10) / 10;
+const P = (d, fill, x = '') => `<path d="${d}" fill="${fill}" ${x}/>`;
+const E = (cx, cy, rx, ry, fill) => {
+  const r = Math.max(rx, ry);
+  if (r < 11) return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
+  const n = Math.round(6 + Math.sqrt(r) * 2.2), o = rnd() * 6;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a = o + (i + wob(.12)) / n * Math.PI * 2;
+    d += (i ? 'L' : 'M') + f1(cx + Math.cos(a) * rx) + ' ' + f1(cy + Math.sin(a) * ry);
+  }
+  return P(d + 'Z', fill);
+};
+const C = (x, y, r, fill) => E(x, y, r, r, fill);
+const R = (x, y, w, h, fill) => {
+  const a = Math.min(3, Math.min(w, h) * .06), q = () => wob(a);
+  return P(`M${f1(x + q())} ${f1(y + q())}L${f1(x + w + q())} ${f1(y + q())}L${f1(x + w + q())} ${f1(y + h + q())}L${f1(x + q())} ${f1(y + h + q())}Z`, fill);
+};
+const L = (d, w, color) => `<path class="n" d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const G = (x, y, s, inner, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${inner}</g>`;
+const cut = (inner, dx = 5, dy = 6) => `<g class="sh" transform="translate(${dx} ${dy})">${inner}</g><g>${inner}</g>`;
+const A = (cls, inner) => `<g class="${cls}">${inner}</g>`;
+const range = n => [...Array(n).keys()];
+
+/* ---------- paper colours ---------- */
+const cream = '#fff1d6', skin = '#a5623c', hair = '#2b1a22', teal = '#2a8a80',
+      red = '#cf4a30', gold = '#ffc24b', ginger = '#f2993a', crust = '#b8622c', bake = '#dc9145';
+
+/* ---------- people, cat, bread ---------- */
+const eyes = o => o === 'c'
+  ? P('M-25 3Q-16 13-7 3Q-16 8-25 3Z', hair) + P('M25 3Q16 13 7 3Q16 8 25 3Z', hair)
+  : E(-16, 4, 4.5, 6, hair) + E(16, 4, 4.5, 6, hair);
+
+const head = (o = {}) =>
+  E(0, 4, 50, 48, o.hair || hair) + C(-44, 8, 9, o.skin || skin) + C(44, 8, 9, o.skin || skin) +
+  E(0, 2, 42, 43, o.skin || skin) +
+  P('M-44-6C-42-54 42-54 44-6C22-26-14-30-44-6Z', o.hair || hair) +
+  C(-25, 17, 8, '#cf7a50') + C(25, 17, 8, '#cf7a50') + eyes(o.eyes) +
+  P('M-10 19Q0 32 10 19Q0 24-10 19Z', hair) +
+  (o.cap ? P('M-44-28C-80-36-68-86-36-78C-24-108 24-108 36-78C68-86 80-36 44-28Z', cream) +
+           P('M-45-36L45-38L43-14L-43-13Z', '#f0d6a8') : '');
+
+/* origin: base of the neck */
+const torso = () =>
+  P('M-54 12C-42-8 42-8 54 12L66 190L-67 190Z', teal) +
+  P('M-31 26L31 25L46 190L-46 190Z', cream) +
+  P('M-31 30L-24 2L-14 0L-20 30Z', cream) + P('M31 30L24 2L14 0L20 30Z', cream) +
+  R(-24, 104, 48, 34, '#f0d6a8');
+const legs = () => R(-42, 186, 32, 72, '#33415f') + R(10, 186, 32, 72, '#33415f') +
+  P('M-52 270L-52 254L-10 254L-10 270Z', red) + P('M52 270L52 254L10 254L10 270Z', red);
+
+const catSit = () => cut(
+  L('M22-10C62-6 62-46 46-58', 13, ginger) +
+  P('M-31 0C-38-48-20-80 0-80C20-80 38-48 31 0Z', ginger) + P('M-12 0C-16-34-8-50 0-50C8-50 16-34 12 0Z', cream) +
+  P('M-27-92L-25-128L-6-112L8-112L26-127L27-92Z', ginger) + C(0, -92, 27, ginger) +
+  E(-10, -95, 3.4, 5, hair) + E(10, -95, 3.4, 5, hair) + P('M-5-86L5-86L0-80Z', '#8a3b22'), 3, 4);
+const catNap = () => cut(A('breathe',
+  E(0, -25, 56, 27, ginger) + P('M-57-34L-58-66L-40-54L-28-54L-13-65L-14-34Z', ginger) + C(-35, -30, 23, ginger) +
+  P('M-49-31Q-43-24-37-31Q-43-28-49-31Z', hair) + P('M-21-31Q-27-24-33-31Q-27-28-21-31Z', hair) +
+  P('M50-20C40 6-10 4-22-4C-4-12 24-10 34-22Z', '#d97d22')), 3, 4);
+
+const loaf = () =>
+  P('M-100-8C-112-66-66-104 0-106C66-106 112-66 100-8C92 4-92 4-100-8Z', crust) +
+  P('M-90-24C-94-66-56-94 0-96C56-96 94-66 90-24C50-36-50-36-90-24Z', bake) +
+  range(3).map(i => G(-46 + i * 46, -62, 1, P('M-7 24C-14 4-2-20 12-28C18-6 8 16-7 24Z', '#ffe3b0'))).join('');
+const croissant = () => [-2, 2, -1, 1, 0].map(i =>
+  G(i * 41, -50 + i * i * 7, 1, E(0, 0, 33 - Math.abs(i) * 4, 50 - Math.abs(i) * 11, i % 2 ? '#c9772a' : '#e59a3c') +
+    P(`M-10 ${-34 + Math.abs(i) * 10}C-22-12-20 10-12 ${26 - Math.abs(i) * 8}C-10 8-8-12-10 ${-34 + Math.abs(i) * 10}Z`, '#f8c77a'), i * 22)).join('');
+const cake = () =>
+  R(-104, -10, 208, 12, '#2a8a80') + R(-84, -88, 168, 80, '#ee7f6b') +
+  P('M-86-90L86-90L86-62C74-46 62-52 58-62C48-38 34-44 28-62C16-42 0-42-6-62C-18-36-34-42-38-62C-50-46-80-40-86-62Z', cream) +
+  R(-54, -152, 108, 64, '#ffc24b') +
+  P('M-56-154L56-154L56-132C44-118 34-126 28-134C18-114 2-120-4-134C-16-116-28-120-32-134C-42-120-56-122-56-134Z', cream) +
+  range(3).map(i => R(-34 + i * 30, -190, 9, 38, [red, teal, red][i]) +
+    G(-30 + i * 30, -188, 1, A('flick', P('M0-26C11-12 9 0 0 0C-9 0-11-12 0-26Z', '#f28a1e')))).join('');
+
+/* ---------- buildings ---------- */
+const house = (x, w, h, wall, roof, o = {}) => {
+  const y = 646 - h, cols = w > 150 ? 2 : 1, rows = h > 246 ? 2 : 1, ww = 44, gap = w / (cols + 1);
+  let s = o.flat ? R(x - 10, y - 20, w + 20, 26, roof) : P(`M${x - 16} ${y + 4}L${x + w * .5 + wob(12)} ${y - w * .42}L${x + w + 16} ${y + 2}Z`, roof);
+  s += R(x, y, w, h + 60, wall);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const wx = x + gap * (c + 1) - ww / 2, wy = y + 30 + r * 92, on = o.lit && rnd() < o.lit;
+    s += R(wx, wy, ww, 56, on ? gold : o.dark || '#0f2040');
+    if (on && o.faces) s += E(wx + 22, wy + 34, 16, 17, hair) + E(wx + 22, wy + 38, 13, 14, rnd() < .5 ? skin : '#c98a5a') +
+      E(wx + 17, wy + 37, 2, 2.6, hair) + E(wx + 27, wy + 37, 2, 2.6, hair) + R(wx - 4, wy + 50, 52, 9, cream);
+  }
+  return cut(s + R(x + w / 2 - 19, 580, 38, 80, roof));
+};
+/* a lane that runs off both sides, with a gap from a to b */
+const lane = (a, b, walls, roof, o) => {
+  let x = -1000, i = 0, s = '';
+  while (x < 1760) {
+    const w = 128 + (i * 53) % 90, h = 170 + (i * 71) % 118;
+    if (x + w > a && x < b) { x = b; continue; }
+    s += house(x, w, h, walls[i % walls.length], roof[i % roof.length], { ...o, flat: i % 3 === 1 });
+    x += w + 12; i++;
+  }
+  return s;
+};
+/* origin: middle of the doorstep */
+const shop = (o = {}) => {
+  const w = o.lit ? gold : '#27365e';
+  return cut(R(84, -436, 42, 90, '#8c3a34')) +
+    cut(P('M-184-292L-142-382L144-380L184-294Z', '#6d2a35')) +
+    cut(R(-160, -300, 320, 302, '#d2664a')) +
+    R(-38, -282, 76, 62, o.up ? gold : '#27365e') + R(-3, -282, 6, 62, cream) + R(-46, -222, 92, 9, cream) +
+    R(-142, -152, 166, 112, w) +
+    (o.goods ? R(-142, -88, 166, 8, '#8c3a34') + G(-98, -88, .34, loaf()) + G(-20, -88, .34, loaf()) +
+      G(-100, -42, .34, croissant()) + G(-22, -42, .32, cake()) : '') +
+    cut(R(-148, -42, 178, 14, cream), 2, 4) +
+    R(46, -150, 84, 152, o.open ? gold : '#1c5f63') + (o.open ? '' : R(60, -136, 56, 56, w) + C(118, -66, 5, gold)) +
+    cut(range(8).map(i => { const x = -172 + i * 43; return P(`M${x}-208L${x + 43}-208L${x + 43}-164A21.5 16 0 0 1 ${x}-164Z`, i % 2 ? cream : red); }).join(''), 3, 6) +
+    R(36, -4, 104, 14, '#e8b98a');
+};
+const lamp = (x, on) => (on ? C(x, 372, 74, 'rgba(255,205,95,.18)') : '') +
+  cut(R(x - 5, 390, 10, 260, '#0d1b33') + P(`M${x - 22} 392L${x - 15} 350L${x + 15} 350L${x + 22} 392Z`, on ? gold : cream) + P(`M${x - 26} 352L${x} 330L${x + 26} 351Z`, '#0d1b33'), 3, 4);
+const ground = (y, c) => P(`M-1200 ${y + 6}L-300 ${y - 4}L380 ${y + 4}L1000 ${y - 5}L1960 ${y + 5}L1960 720L-1200 720Z`, c);
+const hills = (y, c) => cut(P(`M-1200 720L-1200 ${y + 20}C-900 ${y - 60}-600 ${y + 50}-300 ${y}C-60 ${y - 50} 200 ${y + 50} 460 ${y + 6}C720 ${y - 50} 980 ${y + 50} 1300 ${y}C1540 ${y - 40} 1760 ${y + 30} 1960 ${y}L1960 720Z`, c));
+
+/* ---------- rooms: walls with real holes, so the sky shows through ---------- */
+const hole = (x, y, w, h) => `M${x} ${y + h}L${x} ${y + 44}Q${x + 4} ${y} ${x + w / 2} ${y}Q${x + w - 4} ${y} ${x + w} ${y + 44}L${x + w} ${y + h}Z`;
+const wall = (top, color, holes) => cut(P(
+  `M-1200 ${top + 8}L-420 ${top - 5}L330 ${top + 6}L1000 ${top - 6}L1960 ${top + 4}L1960 720L-1200 720Z` + holes.map(h => hole(...h)).join(''),
+  color, 'fill-rule="evenodd"')) +
+  holes.map(([x, y, w, h]) => cut(R(x + w / 2 - 4, y, 8, h, cream) + R(x, y + h * .5, w, 8, cream) + R(x - 14, y + h - 4, w + 28, 15, cream), 2, 4)).join('');
+const shelf = (x, y) => cut(R(x - 118, y, 236, 14, '#8a4331') +
+  G(x - 62, y, .48, loaf()) + R(x + 6, y - 58, 40, 58, teal) + R(x + 2, y - 68, 48, 13, cream) + R(x + 60, y - 44, 38, 44, red) + R(x + 56, y - 54, 46, 13, cream), 3, 5);
+const counter = () => cut(R(-1200, 536, 3160, 200, '#7a3528')) + cut(R(-1200, 506, 3160, 34, '#e2a869'), 0, 6);
+
+/* ---------- the title, cut by hand ---------- */
+const bowl = 'M59 93C46 93 38 102 38 114C38 127 46 136 59 136C72 136 81 127 81 114C81 102 72 93 59 93Z';
+const eGlyph = 'M116 125L38 124C41 136 50 142 63 142C74 142 84 138 92 131L110 154C98 166 80 172 61 172C25 172 0 148 0 114C0 80 25 55 59 55C94 55 120 80 116 125ZM38 102L80 101C78 90 70 84 59 84C48 84 40 91 38 102Z';
+const dGlyph = 'M119 1L117 170L80 171L80 158C72 168 62 172 51 172C21 172 0 147 0 114C0 81 21 56 51 56C62 56 72 60 80 68L79 0Z' + bowl;
+const letters = [
+  ['M0 2L40 0L40 66L88 0L135 2L78 77L141 170L92 171L52 108L40 124L41 171L1 170Z', 146, -3],
+  ['M0 60L36 58L36 74C46 62 60 56 74 56C104 56 116 76 116 106L117 170L78 171L78 112C78 98 72 90 60 90C46 90 38 100 38 114L39 170L1 171Z', 127, 2],
+  [eGlyph, 127, -3],
+  ['M117 58L116 171L80 170L80 158C72 168 62 172 51 172C21 172 0 147 0 114C0 81 21 56 51 56C62 56 72 60 80 70L80 57Z' + bowl, 128, 2],
+  [dGlyph, 129, -1], [eGlyph, 127, 3], [dGlyph, 119, 1]];
+const title = () => {
+  let x = 0;
+  return G(37, 48, .76, letters.map(([d, w, r], i) => {
+    const g = G(x, i % 2 ? 5 : 0, 1, cut(P(d, [cream, gold][i % 2], 'fill-rule="evenodd"'), 6, 8), r);
+    x += w; return g;
+  }).join(''));
+};
+
+/* ---------- the pages ---------- */
+const nightWalls = ['#28497a', '#1f5a68', '#3a4372', '#24607a'], nightRoofs = ['#132a4e', '#163e4c', '#1d2450'];
+const dayWalls = ['#e98b6b', '#3f9a94', '#f0bd62', '#d9707a', '#6a9fb5'], dayRoofs = ['#8c3a34', '#24565c', '#a34e2e'];
+
+const scenes = [
+  /* cover */
+  () => hills(470, '#1d3a66') + lane(196, 564, nightWalls, nightRoofs, {}) + G(380, 648, .96, shop({})) +
+    G(330, 283, .56, catNap()) + ground(642, '#17424a') + title(),
+
+  /* 4:00, waking up */
+  () => wall(226, '#1d666b', [[52, 268, 190, 176], [-300, 268, 190, 176], [880, 268, 190, 176]]) + ground(614, '#8a4331') +
+    cut(R(104, 536, 136, 14, '#e2a869') + R(116, 548, 16, 84, '#c98848') + R(212, 548, 16, 84, '#c98848')) +
+    A('ring', cut(C(152, 456, 15, red) + C(192, 456, 15, red) + R(148, 520, 12, 17, red) + R(186, 520, 12, 17, red) + C(172, 494, 38, red) + C(172, 494, 29, cream) +
+      L('M172 494L172 474', 5, hair) + L('M172 494L186 502', 6, hair), 3, 4)) +
+    cut(R(696, 396, 34, 236, '#e2a869') + R(286, 500, 26, 132, '#e2a869') + R(296, 556, 420, 48, cream)) +
+    cut(P('M618 556C600 500 640 470 690 482C716 500 706 540 700 560Z', '#ffd98f')) +
+    cut(L('M548 450C520 420 520 380 500 346', 26, '#f0bd62') + L('M622 450C650 420 652 380 670 344', 26, '#f0bd62') + C(498, 338, 15, skin) + C(672, 336, 15, skin) +
+      P('M532 452C545 432 625 432 638 452L654 566L518 566Z', '#f0bd62')) +
+    cut(G(585, 392, 1, head({ eyes: 'c' }) + P('M-5 22C-13 24-11 38 0 38C11 38 13 24 5 22Z', '#5c1f23'))) +
+    cut(P('M284 522C340 500 420 516 480 506C540 498 600 512 650 520L660 612L284 616Z', red)) +
+    [[306, 532, gold], [382, 530, cream], [458, 526, teal], [534, 526, gold], [346, 572, teal], [422, 570, gold], [498, 568, cream], [574, 570, teal]].map(q => R(q[0], q[1], 34, 30, q[2])).join('') +
+    G(384, 516, .95, catNap()),
+
+  /* the lane, only the moon */
+  () => hills(450, '#26477a') + lane(252, 706, nightWalls, nightRoofs, {}) + lamp(262, false) +
+    G(498, 648, 1.06, shop({ up: true })) + G(420, 244, .56, catSit()) + ground(642, '#17424a') +
+    C(214, 560, 104, 'rgba(255,205,95,.16)') + C(214, 560, 66, 'rgba(255,205,95,.22)') +
+    G(128, 452, .74, cut(legs() + L('M46 24C74 60 86 88 112 108', 26, teal) + torso() + L('M-46 24C-66 60-66 90-60 124', 26, teal) + C(-60, 132, 14, skin) + C(114, 112, 14, skin)) + cut(G(0, -42, 1, head({ cap: 1 })))) +
+    cut(L('M213 536L213 546', 6, '#0d1b33') + P('M194 546L232 545L238 588L189 589Z', gold) + R(186, 586, 55, 10, '#0d1b33') + R(192, 540, 42, 9, '#0d1b33'), 3, 4),
+
+  /* kneading */
+  () => wall(222, '#eeb04e', [[46, 262, 188, 190], [526, 262, 188, 190], [-520, 262, 188, 190], [1092, 262, 188, 190]]) + shelf(-140, 420) + shelf(900, 420) +
+    G(380, 316, 1.05, cut(torso()) + cut(G(0, -42, 1, head({ cap: 1 })))) + counter() +
+    cut(A('press', P('M262 512C250 468 304 452 344 462C376 440 428 446 444 464C494 456 516 484 500 512C470 524 300 524 262 512Z', '#ffe6b5') + P('M300 500C330 480 372 494 392 484C420 494 450 480 470 500C430 508 340 508 300 500Z', '#f5cf8e'))) +
+    cut(L('M330 344C278 390 292 430 340 462', 30, teal) + L('M430 344C482 390 468 430 420 462', 30, teal) + C(346, 468, 18, skin) + C(414, 468, 18, skin)) +
+    cut(P('M62 512C52 470 50 440 66 424L146 422C164 440 160 474 152 512Z', cream) + P('M66 426L58 400L90 410L108 396L124 410L154 400L146 425Z', '#f0d6a8') + G(107, 486, .3, loaf())) +
+    cut(G(620, 508, 1, L('M-72-14L72-22', 13, red) + P('M-50-28L48-34L49-4L-49 1Z', '#c98848'))) +
+    G(700, 508, .62, catSit()) +
+    [[212, 488, 5], [232, 470, 4], [536, 478, 5], [198, 462, 3.5], [556, 456, 4]].map(q => C(...q, cream)).join(''),
+
+  /* the nap */
+  () => wall(238, '#247277', [[60, 274, 300, 206], [400, 274, 300, 206], [-420, 274, 300, 206], [880, 274, 300, 206]]) +
+    G(566, 392, 1.02, cut(torso()) + cut(G(-10, -28, 1, head({ cap: 1, eyes: 'c' }), -13))) + counter() +
+    cut(L('M520 424C480 450 476 492 520 500', 30, teal) + L('M612 424C656 450 654 494 604 500', 30, teal) + C(530, 498, 17, skin) + C(594, 498, 17, skin)) +
+    cut(A('breathe', P('M122 440C112 340 180 300 248 304C322 300 384 346 370 440Z', '#ffe6b5') +
+      C(196, 394, 11, '#f6b98c') + C(300, 394, 11, '#f6b98c') +
+      P('M200 374Q216 392 232 374Q216 383 200 374Z', hair) + P('M264 374Q280 392 296 374Q280 383 264 374Z', hair) + P('M238 398Q248 410 258 398Q248 404 238 398Z', hair))) +
+    cut(P('M104 424L392 420C392 468 356 510 316 512L178 513C138 510 104 468 104 424Z', '#3a7ca8')) +
+    cut(P('M92 414C150 402 180 422 246 412C310 402 350 420 404 410L410 444L384 470L356 448L326 476L292 450L256 480L220 450L186 474L154 448L122 470L90 442Z', red)) +
+    [[128, 428], [190, 432], [252, 432], [314, 430], [368, 426]].map(q => C(q[0], q[1], 9, cream)).join('') +
+    cut(P('M392 286L424 284L406 312L426 311L426 321L388 322L408 294L392 295Z', cream) + P('M430 226L474 223L450 262L476 260L477 273L424 275L450 236L431 238Z', cream), 3, 4) +
+    G(706, 508, .72, catNap()),
+
+  /* the oven */
+  () => wall(262, '#f0bd62', [[30, 296, 170, 176], [-330, 296, 170, 176], [-600, 296, 170, 176], [960, 296, 170, 176]]) + ground(622, '#4d2230') +
+    cut(R(560, 196, 84, 150, '#b5452f')) +
+    cut(P('M330 640L334 430C340 316 440 270 552 270C668 270 756 322 764 430L768 640Z', '#d2664a')) +
+    [[372, 372], [440, 318], [600, 300], [690, 356], [352, 560], [714, 470], [716, 580]].map(q => R(q[0], q[1], 46, 20, '#b94f38')).join('') +
+    cut(P('M408 562L410 450C424 384 488 360 550 360C616 360 680 388 690 450L692 562Z', '#3a1420'), 0, -5) +
+    P('M430 562L434 470C448 416 500 392 550 392C604 392 656 420 666 470L670 562Z', '#a52c1c') +
+    [[462, 1], [506, 1.3], [556, 1.5], [606, 1.25], [644, .95]].map((q, i) => G(q[0], 560, q[1], A('flick', P('M-26 0C-32-34-10-46-4-84C16-60 30-34 24 0Z', i % 2 ? '#ffb02e' : '#f47b20')) + P('M-10 0C-12-18-2-26 0-40C10-26 12-14 9 0Z', '#ffe08a'))).join('') +
+    G(604, 562, .52, cut(loaf())) + cut(R(392, 560, 318, 22, '#e8b98a')) +
+    G(150, 366, .97, cut(legs() + torso()) + cut(G(0, -42, 1, head({ cap: 1 })))) +
+    cut(L('M108 498L452 540', 12, '#c98848') + P('M424 528L548 540L552 556L424 552Z', '#e2a869')) + G(494, 542, .56, cut(loaf())) +
+    cut(L('M108 392C84 430 92 470 128 494', 28, teal) + L('M194 392C240 420 252 460 244 506', 28, teal) + C(132, 500, 16, skin) + C(244, 514, 16, skin)) +
+    G(296, 640, .74, catSit()),
+
+  /* the smell */
+  () => hills(440, '#8f6f86') + lane(18, 262, dayWalls, dayRoofs, { lit: .82, faces: 1, dark: '#5a3a55' }) +
+    cut(P('M210 346C236 300 196 268 238 232C290 188 342 262 402 236C462 206 470 150 540 160C606 172 600 236 664 232C760 226 800 150 900 172L1300 130L1300 168L904 206C812 190 764 266 666 268C576 268 580 204 534 196C490 194 476 246 416 272C344 300 296 234 256 262C228 290 270 318 240 350Z', '#ffe3a6')) +
+    G(142, 648, .74, shop({ lit: true, up: true, goods: true })) +
+    G(470, 214, .32, cut(croissant()), -8) + G(716, 214, .32, cut(loaf()), 6) +
+    ground(642, '#2f5d54') + G(330, 660, .74, catSit()),
+
+  /* 7:00, good morning */
+  () => hills(430, '#8fb58c') + lane(196, 780, dayWalls, dayRoofs, { dark: '#ffe9b8' }) +
+    G(498, 650, 1.38, shop({ lit: true, up: true, open: true, goods: true })) + ground(644, '#f2c66d') +
+    G(618, 502, .6, cut(legs() + torso() + L('M46 24C70 60 72 90 60 122', 26, teal)) + cut(L('M-46 26C-86 20-100-14-98-44', 26, teal) + C(-98, -54, 15, skin)) + cut(G(0, -42, 1, head({ cap: 1 })))) +
+    G(160, 540, .62, cut(R(-74, 6, 46, 92, '#cf4a30') + R(-30, 116, 24, 64, '#8a4f30') + R(8, 116, 24, 64, '#8a4f30') + R(-38, 172, 36, 14, hair) + R(6, 172, 36, 14, hair) +
+      P('M-40 6C-30-8 30-8 40 6L58 124L-58 124Z', gold) + L('M-34 20C-48 46-46 66-36 86', 22, gold) + C(-36, 90, 12, '#8a4f30')) +
+      cut(L('M34 18C66 14 80-12 84-36', 22, gold) + C(85, -46, 13, '#8a4f30')) +
+      cut(L('M-42-34C-68-20-62 6-70 20', 19, hair) + L('M42-34C66-20 60 0 66 12', 19, hair) + C(-68, 14, 7, red) + C(65, 6, 7, red) + G(0, -44, 1, head({ skin: '#8a4f30' })))) +
+    G(276, 660, .74, catSit()),
+
+  /* prices */
+  () => hills(330, '#a9cf9f') + hills(392, '#6fb08a') +
+    cut(P('M-1200 424L1960 420L1960 460L-1200 462Z', '#ffd98f')) + cut(R(-1200, 432, 3160, 300, cream), 0, 7) +
+    range(66).map(i => P(`M${-1200 + i * 48} 431L${-1152 + i * 48} 431L${-1176 + i * 48} 456Z`, red)).join('') +
+    G(128, 434, 1.02, cut(loaf())) + G(380, 434, 1.05, cut(croissant())) + G(632, 434, 1, cut(cake())) +
+    G(-130, 434, 1, catSit()) + G(900, 434, .9, cut(loaf())) + G(1090, 434, .9, cut(croissant())) +
+    [[128, 'Sourdough', 'loaf', '₹280'], [380, 'Butter', 'croissant', '₹140'], [632, 'Birthday', 'cakes', 'from ₹900']].map(([x, a, b, c]) =>
+      `<text class="t" x="${x}" y="510" font-size="45"><tspan x="${x}">${a} </tspan><tspan x="${x}" dy="42">${b} </tspan><tspan x="${x}" dy="66" font-size="60" style="fill:#a93320">${c}</tspan></text>`).join('')
+];
+
+const pages = [...document.querySelectorAll('.page')], N = pages.length;
+pages.forEach((p, i) => {
+  const last = i === N - 1;
+  p.firstElementChild.insertAdjacentHTML('afterbegin',
+    `<svg viewBox="0 0 760 680" preserveAspectRatio="xMidYMax meet" ${last ? '' : 'aria-hidden="true"'}>${scenes[i]()}</svg>`);
+});
+
+/* ---------- the sky, one colour set per page ---------- */
+const skyKeys = [
+  ['#0f1b3d', '#152450', '#1c2e62', '#243972', '#2d4580', '#22356a'],
+  ['#101d42', '#172856', '#1f3369', '#283f7a', '#334c88', '#263b72'],
+  ['#14224a', '#1c2e5e', '#273c73', '#334984', '#425990', '#2f447c'],
+  ['#1b2a55', '#27396c', '#384a80', '#4d5b8f', '#68709b', '#46568c'],
+  ['#2a3766', '#40497c', '#5e5c8d', '#826f98', '#a9839d', '#75699a'],
+  ['#46508a', '#6b6399', '#97779f', '#c48d9c', '#e5a694', '#d99aa0'],
+  ['#6f7fb2', '#a08fb4', '#d3a0a8', '#f0b08f', '#f9c983', '#ffd9ba'],
+  ['#8fbfd8', '#aecfd8', '#d3dccd', '#f3dfae', '#fbd487', '#fff3dc'],
+  ['#7cc3e0', '#97d0e6', '#b3dde9', '#d0e8e6', '#ecefd6', '#ffffff']
+].map(k => k.map(h => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16))));
+
+const rays = () => { let d = ''; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, r = i % 2 ? 40 : 54 + wob(3); d += (i ? 'L' : 'M') + f1(Math.cos(a) * r) + ' ' + f1(Math.sin(a) * r); } return d + 'Z'; };
+const cloudD = 'M4 58C-2 40 18 30 32 36C36 12 70 6 82 24C100 8 132 18 132 38C152 32 170 44 164 58Z';
+const starAt = range(30).map(i => [(i * 37 + 9 + wob(5)) % 98, 3 + (i * 23) % 47 + wob(2), 9 + rnd() * 15, 2.6 + rnd() * 2.6]);
+const sky = document.getElementById('sky');
+sky.innerHTML =
+  `<svg class="bands" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <rect width="100" height="100"/>
+    ${['M0 14C12 10 22 17 36 14C52 10 64 18 78 13C88 10 94 14 100 12',
+       'M0 24C14 29 26 21 42 25C58 29 70 22 84 27C92 29 96 25 100 26',
+       'M0 39C10 34 26 41 40 37C56 33 70 42 86 37C92 35 97 38 100 37',
+       'M0 49C16 54 30 46 48 51C64 55 80 47 100 52']
+      .map(d => `<path class="edge" d="${d}V100H0Z" transform="translate(0 -.7)" style="fill:#0b1026;opacity:.1"/><path d="${d}V100H0Z"/>`).join('')}
+  </svg>` +
+  starAt.map(s => `<i class="star" style="left:${f1(s[0])}%;top:${f1(s[1])}%;width:${f1(s[2])}px;height:${f1(s[2])}px"></i>`).join('') +
+  `<svg class="orb" id="sun" viewBox="-54 -54 108 108">${cut(P(rays(), '#ffb52e') + C(0, 0, 36, '#ffd24d'), 3, 4)}</svg>
+   <svg class="orb" id="moon" viewBox="-54 -54 108 108">${cut(C(0, 0, 50, '#ffeebb'), 3, 4)}${C(-16, -12, 12, '#f5d991')}${C(18, 14, 15, '#f5d991')}${C(14, -24, 7, '#f5d991')}${C(-18, 22, 6, '#f5d991')}</svg>` +
+  range(3).map(() => `<svg class="cloud" viewBox="0 0 170 64">${cut(P(cloudD, 'currentColor'), 3, 4)}</svg>`).join('');
+
+const bandEls = [sky.querySelector('.bands rect'), ...sky.querySelectorAll('.bands path:not(.edge)')];
+const starEls = [...sky.querySelectorAll('.star')], cloudEls = [...sky.querySelectorAll('.cloud')];
+const sun = document.getElementById('sun'), moon = document.getElementById('moon');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const along = (keys, t) => { const i = clamp(Math.floor(t), 0, keys.length - 2); return keys[i] + (keys[i + 1] - keys[i]) * (t - i); };
+
+let W = innerWidth, H = innerHeight;
+function paintSky(t) {
+  const i = clamp(Math.floor(t), 0, N - 2), f = t - i;
+  const mix = skyKeys[i].map((c, k) => `rgb(${c.map((v, j) => Math.round(v + (skyKeys[i + 1][k][j] - v) * f)).join()})`);
+  bandEls.forEach((el, k) => el.style.fill = mix[k]);
+  starEls.forEach((el, k) => { const s = clamp(starAt[k][3] + 1 - t, 0, 1); el.style.transform = `scale(${s}) rotate(${(1 - s) * 90}deg)`; });
+  // we look south: the moon goes down on the right, the sun comes up on the left
+  moon.style.transform = `translate(${along([14, 27, 40, 53, 66, 78, 88, 94, 98], t) * W / 100}px,${along([19, 13, 11, 12, 18, 30, 80, 130, 130], t) * H / 100}px)`;
+  sun.style.transform = `translate(${along([8, 8, 8, 8, 8, 10, 14, 19, 26], t) * W / 100}px,${along([130, 130, 130, 130, 130, 92, 42, 23, 13], t) * H / 100}px) rotate(${t * 22}deg)`;
+  [[58, 7, 4], [4, 27, 5.5], [82, 21, -4]].forEach(([x, y, v], k) => {
+    cloudEls[k].style.color = mix[5];
+    cloudEls[k].style.transform = `translate(${(x + v * (t - 4)) * W / 100}px,${y * H / 100}px)`;
+  });
+}
+
+/* ---------- turning a page: fold the sheet along a real crease ---------- */
+const $ = id => document.getElementById(id);
+const book = $('book'), flapPaper = $('flapPaper'), flapShade = $('flapShade'), prev = $('prev'), next = $('next'), ribbon = $('ribbon');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let pos = location.hash === '#order' ? N - 1 : 0;   // 2.4 means page 2 is 40% turned
+let goal = pos, anim = null, drag = null, peel = 0, peelGoal = 1, raf = 0, leaf = -1, said = -1;
+
+function fold(p) {
+  const L0 = .9 * Math.min(W, H), dx = 2 * W * p, lift = L0 * (1 - p) * dx / (dx + L0);
+  const cx = W, cy = H, px = W - dx, py = H - lift;
+  const nx = px - cx, ny = py - cy, n2 = nx * nx + ny * ny, mx = (cx + px) / 2, my = (cy + py) / 2;
+  const side = q => (q[0] - mx) * nx + (q[1] - my) * ny;   // > 0: still lying flat
+  const rect = [[0, 0], [W, 0], [W, H], [0, H]];
+  const clip = sign => {
+    const out = [];
+    rect.forEach((a, i) => {
+      const b = rect[(i + 1) % 4], sa = side(a) * sign, sb = side(b) * sign;
+      if (sa >= 0) out.push(a);
+      if (sa * sb < 0) { const k = sa / (sa - sb); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); }
+    });
+    return out;
+  };
+  const flat = clip(1), gone = clip(-1);
+  const flap = gone.map(q => { const k = 2 * side(q) / n2; return [q[0] - nx * k, q[1] - ny * k]; });
+  return { flat, gone, flap };
+}
+const poly = pts => pts.length > 2 ? `polygon(${pts.map(q => f1(q[0]) + 'px ' + f1(q[1]) + 'px').join()})` : 'polygon(0 0,0 0,0 0)';
+const setClip = (el, v) => { el.style.webkitClipPath = v; el.style.clipPath = v; };
+
+function render() {
+  const i = Math.floor(pos), f = pos - i;
+  if (i > leaf && leaf >= 0) peel = 0;
+  leaf = i;
+  const rest = i === N - 1 ? 0 : 34 / W * peel, p = rest + (1 - rest) * f;
+  pages.forEach((el, k) => el.classList.toggle('on', k === i || (k === i + 1 && p > 0)));
+  if (p > 0) {
+    const { flat, gone, flap } = fold(p);
+    setClip(pages[i], poly(flat)); setClip(pages[i + 1], poly(gone));
+    const s = Math.min(12, 4 + p * 60);
+    flapPaper.setAttribute('points', flap.map(q => q.map(f1).join()).join(' '));
+    flapShade.setAttribute('points', flap.map(q => f1(q[0] - s) + ',' + f1(q[1] + s * .5)).join(' '));
+  } else {
+    setClip(pages[i], 'none');
+    flapPaper.setAttribute('points', ''); flapShade.setAttribute('points', '');
+  }
+  paintSky(pos);
+  next.firstElementChild.style.opacity = f === 0 && peel > .8 ? 1 : 0;
+  if (f === 0 && !anim && !drag) settle(i);
+}
+function settle(i) {
+  if (said === i) return;
+  const first = said === -1;
+  said = i;
+  const had = document.activeElement;
+  prev.disabled = i === 0; next.disabled = ribbon.disabled = i === N - 1;
+  pages.forEach((el, k) => el.inert = k !== i);
+  prev.style.color = getComputedStyle(pages[i]).getPropertyValue('--text');
+  if (i === N - 1 && (had === next || had === ribbon)) $('go').focus({ preventScroll: true });
+  if (i === 0 && (had === prev || had === $('again'))) next.focus({ preventScroll: true });
+  if (!first) $('say').textContent = [...pages[i].querySelectorAll('text, .words > p')].map(e => e.textContent).join('. ');
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(bandEls[0]).fill;
+}
+function tick(now) {
+  raf = 0;
+  if (anim) {
+    const k = clamp((now - anim.t0) / anim.dur, 0, 1);
+    const e = anim.soft ? 1 - (1 - k) ** 3 : k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+    pos = anim.from + (anim.to - anim.from) * e;
+    if (k === 1) { pos = anim.to; anim = null; }
+  }
+  const before = peel;
+  peel += (peelGoal - peel) * (calm.matches ? 1 : .16);
+  if (Math.abs(peelGoal - peel) < .004) peel = peelGoal;
+  render();
+  if (anim || peel !== peelGoal || before !== peel) wake();
+}
+function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+function turnTo(to, soft) {
+  goal = clamp(to, 0, N - 1);
+  const dist = Math.abs(goal - pos);
+  if (calm.matches || !dist) { anim = null; pos = goal; }
+  else anim = { from: pos, to: goal, t0: performance.now(), soft: soft || !!anim,
+    dur: dist <= 1 ? Math.max(320, 1150 * dist) : Math.min(3400, 900 + 420 * dist) };
+  wake();
+}
+const step = d => turnTo(Math.round(goal) + d);
+
+/* buttons */
+next.onclick = () => step(1);
+prev.onclick = () => step(-1);
+ribbon.onclick = () => turnTo(N - 1);
+$('again').onclick = () => turnTo(0);
+next.onpointerenter = () => { peelGoal = 1.5; wake(); };
+next.onpointerleave = () => { peelGoal = 1; wake(); };
+
+/* drag, swipe, tap */
+book.addEventListener('pointerdown', e => {
+  if (!e.isPrimary || e.button || e.target.closest('a,.again,.ribbon')) return;
+  // the folded corner can be dragged like the page, or clicked like a button
+  drag = { button: !!e.target.closest('.corner'), x: e.clientX, base: Math.round(goal), from: pos, on: false, id: e.pointerId, lx: e.clientX, v: 0 };
+});
+book.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.on) {
+    if (Math.abs(e.clientX - drag.x) < 8) return;
+    drag.on = true; drag.x = e.clientX; drag.from = pos; anim = null;
+    book.classList.add('dragging'); book.setPointerCapture(e.pointerId);
+  }
+  drag.v = drag.v * .6 + (drag.lx - e.clientX) * .4; drag.lx = e.clientX;
+  pos = clamp(drag.from + (drag.x - e.clientX) / (W * .85), Math.max(0, drag.base - 1), Math.min(N - 1, drag.base + 1));
+  wake();
+});
+function drop(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null; book.classList.remove('dragging');
+  if (!d.on) {
+    if (e.type === 'pointerup' && !d.button) { if (e.clientX < W * .25) step(-1); else step(1); }
+    return;
+  }
+  const moved = pos - d.base;
+  const to = Math.abs(d.v) > 4 ? (d.v > 0 ? Math.ceil(pos) : Math.floor(pos)) : Math.abs(moved) > .22 ? d.base + Math.sign(moved) : d.base;
+  turnTo(to, true);
+}
+book.addEventListener('pointerup', drop);
+book.addEventListener('pointercancel', drop);
+
+/* wheel and keys */
+let lastWheel = 0;
+addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, now = performance.now();
+  if (Math.abs(d) < 12 || anim || now - lastWheel < 1500) return;
+  lastWheel = now; step(d > 0 ? 1 : -1);
+}, { passive: true });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === ' ' && e.target.closest('a,button')) return;
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) step(1);
+  else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === ' ') step(-1);
+  else if (k === 'Home') turnTo(0);
+  else if (k === 'End') turnTo(N - 1);
+  else return;
+  e.preventDefault();
+});
+addEventListener('hashchange', () => { if (location.hash === '#order') turnTo(N - 1); });
+addEventListener('resize', () => { W = innerWidth; H = innerHeight; wake(); render(); });
+
+$('go').href = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+render(); wake();
+</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kneaded, bakery in Pune (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kneaded is a bakery in Pune. Butter croissant ₹140, sourdough loaf ₹280, birthday cakes from ₹900. Open 7 am to 8 pm, closed on Mondays. Order on WhatsApp.">
+<meta name="theme-color" content="#FFE2E2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23FFE2E2' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23CB2310' d='M1 13a7 9 0 0 1 14 0z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --red: #CB2310;
+    --pink: #FFE2E2;
+    --size: clamp(16px, 1.2vw, 22px);
+    --line: calc(var(--size) * 1.25);   /* every vertical distance is a multiple of this */
+    --m: calc(var(--line) * 1.2);       /* margin */
+    --g: 16px;                          /* gutter */
+    color-scheme: only light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--pink); -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    background: var(--pink);
+    color: var(--red);
+    font: 700 var(--size)/var(--line) "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    letter-spacing: -0.01em;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection { background: var(--red); color: var(--pink); }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  h1 { font: inherit; letter-spacing: inherit; }
+  ul { list-style: none; }
+
+  .track { position: relative; height: 500vh; height: 500svh; }
+  .stop { position: absolute; left: 0; width: 1px; height: 1px; }
+  #croissant { top: 0; }
+  #loaf { top: 200vh; top: 200svh; }
+  #cake { top: 400vh; top: 400svh; }
+
+  .poster {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    overflow: hidden;
+    padding: var(--m);
+    display: grid;
+    grid-template-columns: max(17.5em, calc((100vw - 2 * var(--m) - 11 * var(--g)) / 12 * 3 + 2 * var(--g))) 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: "name ." "menu ." "hours ." "order .";
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .name, .menu, .hours, .order { position: relative; }
+  .name { grid-area: name; }
+  .menu { grid-area: menu; align-self: center; }
+  .hours { grid-area: hours; }
+  .order { grid-area: order; }
+
+  /* The current product is a solid bar that runs off the left edge. */
+  .menu a {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+    height: calc(var(--line) * 2.2);
+    margin-left: calc(var(--m) * -1);
+    padding-left: var(--m);
+  }
+  .menu a[aria-current] { background: var(--red); color: var(--pink); }
+
+  .order a {
+    display: inline-block;
+    padding-top: var(--line);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .menu a:hover span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .order a:hover { text-decoration-thickness: 4px; }
+  }
+  a:focus { outline: 0; }
+  .menu a:focus-visible span { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 4px; }
+  .order a:focus-visible { background: var(--red); color: var(--pink); }
+
+  @media (max-aspect-ratio: 1/1), (max-width: 760px) {
+    .poster {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr auto auto;
+      grid-template-areas: "name hours" ". ." "menu menu" "order order";
+      column-gap: var(--g);
+    }
+    .menu a {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--g);
+      margin-right: calc(var(--m) * -1);
+      padding-right: var(--m);
+    }
+  }
+</style>
+</head>
+<body>
+<main class="track" id="track">
+  <span class="stop" id="croissant"></span>
+  <span class="stop" id="loaf"></span>
+  <span class="stop" id="cake"></span>
+
+  <div class="poster" id="poster">
+    <canvas id="shape" role="img" aria-label="A huge croissant made of seven flat pieces"></canvas>
+
+    <h1 class="name">Kneaded<br>Bakery in Pune</h1>
+
+    <nav class="menu" id="menu" aria-label="Menu">
+      <ul>
+        <li><a href="#croissant" aria-current="true"><span>Butter croissant</span><span>₹140</span></a></li>
+        <li><a href="#loaf"><span>Sourdough loaf</span><span>₹280</span></a></li>
+        <li><a href="#cake"><span>Birthday cakes</span><span>from ₹900</span></a></li>
+      </ul>
+    </nav>
+
+    <p class="hours" id="hours">Open 7 am to 8 pm<br>Closed on Mondays</p>
+    <p class="order"><a id="order" href="https://wa.me/">Order a croissant on WhatsApp</a></p>
+  </div>
+</main>
+
+<script>
+/* ------------------------------------------------------------------
+   Put the bakery's WhatsApp number here: country code first, digits
+   only, for example "91" followed by the ten-digit mobile number.
+   While it is empty, WhatsApp opens and asks who to send to.
+------------------------------------------------------------------- */
+const WHATSAPP_NUMBER = "";
+
+(() => {
+  const { sin, cos, PI, min, max, abs, floor, pow, exp, round } = Math;
+  const $ = id => document.getElementById(id);
+  const RAD = PI / 180;
+  const N = 120;                       // points along each side of a piece
+  const VIEW_W = 680, VIEW_H = 700;    // drawing units; x = VIEW_W is the screen edge
+
+  const clamp = (v, a = 0, b = 1) => min(b, max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const hump = t => 4 * t * (1 - t);
+  const side = fn => Array.from({ length: N + 1 }, (_, i) => fn(i / N));
+  const line = (a, b) => side(t => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]);
+
+  /* Every piece has four sides, listed clockwise: top, right, bottom, left.
+     A piece is stored as a centre, an angle and an outline around that
+     centre, so it travels and turns between the three shapes. */
+  function piece(sides, angle) {
+    const pts = sides.flat();
+    let area = 0, cx = 0, cy = 0;
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % pts.length];
+      const k = p[0] * q[1] - q[0] * p[1];
+      area += k; cx += (p[0] + q[0]) * k; cy += (p[1] + q[1]) * k;
+    });
+    cx /= 3 * area; cy /= 3 * area;
+    const c = cos(-angle), s = sin(-angle);
+    return {
+      cx, cy, angle,
+      pts: pts.map(([x, y]) => [(x - cx) * c - (y - cy) * s, (x - cx) * s + (y - cy) * c])
+    };
+  }
+
+  /* 1. Croissant: seven wedges around one centre, tapering to the horns */
+  function croissant() {
+    const TILT = -20 * RAD, GAP = 18, OX = 420, OY = 460;
+    const cuts = [-118, -82, -51, -19, 19, 51, 82, 118].map(d => d * RAD);
+    const outer = [300, 352, 402, 440, 440, 402, 352, 300];
+    const inner = [286, 222, 188, 165, 165, 188, 222, 286];
+    const bulge = [16, 34, 34, 30, 34, 34, 16];
+    const at = (a, r) => [OX + r * sin(a + TILT), OY - r * cos(a + TILT)];
+
+    return bulge.map((b, i) => {
+      const j = i + 1;
+      const gapL = i === 0 ? 0 : GAP / 2, gapR = i === 6 ? 0 : GAP / 2;
+      const bowL = i === 0 ? 0 : 16 * Math.sign(cuts[i]);
+      const bowR = i === 6 ? 0 : 16 * Math.sign(cuts[j]);
+      const dip = i === 0 || i === 6 ? 0 : 10;
+      const top = side(t => at(
+        lerp(cuts[i] + gapL / outer[i], cuts[j] - gapR / outer[j], t),
+        lerp(outer[i], outer[j], t) + b * hump(t)));
+      const right = side(t => {
+        const r = lerp(outer[j], inner[j], t);
+        return at(cuts[j] + (bowR * hump(t) - gapR) / r, r);
+      });
+      const bottom = side(t => at(
+        lerp(cuts[j] - gapR / inner[j], cuts[i] + gapL / inner[i], t),
+        lerp(inner[j], inner[i], t) - dip * hump(t)));
+      const left = side(t => {
+        const r = lerp(inner[i], outer[i], t);
+        return at(cuts[i] + (bowL * hump(t) + gapL) / r, r);
+      });
+      return piece([top, right, bottom, left], (cuts[i] + cuts[j]) / 2 + TILT);
+    });
+  }
+
+  /* 2. Loaf: one dome on a flat base, scored by six slanting cuts */
+  function loaf() {
+    const W = 860, BASE = 570, H = 400, POW = 2.5, SLANT = 0.35, OPEN = 36, CLOSE = 465;
+    const crust = x => BASE - H * pow(max(0, 1 - pow(abs(2 * x / W - 1), POW)), 1 / POW);
+    const cutX = (i, y) => W * i / 7 + SLANT * (370 - y);
+    // dir -1 is the edge left of the cut, +1 the edge right of it
+    const edgeX = (i, y, dir) => {
+      const open = max(-3, OPEN * (CLOSE - y) / 270);
+      return cutX(i, y) + dir * open / 2;
+    };
+    const topOf = (i, dir) => {
+      let y = 250;
+      for (let k = 0; k < 80; k++) y = (y + crust(edgeX(i, y, dir))) / 2;
+      return y;
+    };
+    return [0, 1, 2, 3, 4, 5, 6].map(i => {
+      const yL = i === 0 ? BASE : topOf(i, 1);
+      const yR = i === 6 ? BASE : topOf(i + 1, -1);
+      const xL = i === 0 ? 0 : edgeX(i, yL, 1);
+      const xR = i === 6 ? W : edgeX(i + 1, yR, -1);
+      const bL = i === 0 ? 0 : edgeX(i, BASE, 1);
+      const bR = i === 6 ? W : edgeX(i + 1, BASE, -1);
+      const spread = t => i === 0 ? t * t * t : i === 6 ? 1 - pow(1 - t, 3) : t;
+      const top = side(t => { const x = lerp(xL, xR, spread(t)); return [x, crust(x)]; });
+      const right = i === 6 ? line([W, BASE], [W, BASE])
+        : side(t => { const y = lerp(yR, BASE, t); return [edgeX(i + 1, y, -1), y]; });
+      const left = i === 0 ? line([0, BASE], [0, BASE])
+        : side(t => { const y = lerp(BASE, yL, t); return [edgeX(i, y, 1), y]; });
+      return piece([top, right, line([bR, BASE], [bL, BASE]), left], 0);
+    });
+  }
+
+  /* 3. Cake: plate 8 units wide, lower tier 6, upper tier 4, one candle */
+  function cake() {
+    const U = 106, CX = 430, GAP = 16;
+    // a row of n semicircles hanging from height y
+    const drips = (n, y) => side(t => {
+      const s = t * n, j = min(floor(s + 1e-9), n - 1), a = PI * (s - j);
+      return [CX - n * U / 2 + U * (j + 0.5) - U / 2 * cos(a), y + U / 2 * sin(a)];
+    });
+    // turn = +1: the piece has tipped over to the right, -1: to the left
+    const laid = (top, bottomLR, turn) => {
+      const bottom = [...bottomLR].reverse();
+      const s = [top, line(top[N], bottom[0]), bottom, line(bottom[N], top[0])];
+      const k = turn > 0 ? 1 : 3;
+      return piece([...s.slice(k), ...s.slice(0, k)], turn * PI / 2);
+    };
+    const flat = (w, y) => line([CX - w / 2, y], [CX + w / 2, y]);
+    const flank = dir => side(t => {
+      const a = t * PI;
+      return [CX + dir * 42 * sin(a) * pow(sin(a / 2), 1.5), 54 - 44 * cos(a)];
+    });
+    const flame = piece([
+      flank(1), line([CX, 98], [CX, 98]), flank(-1).reverse(), line([CX, 10], [CX, 10])
+    ], PI / 2);
+
+    return [
+      flame,
+      laid(flat(4 * U, 212), drips(4, 260), 1),            // upper icing
+      laid(drips(4, 260 + GAP), flat(4 * U, 410), 1),      // upper tier
+      laid(flat(6 * U, 426), drips(6, 474), 1),            // lower icing
+      laid(drips(6, 474 + GAP), flat(6 * U, 640), -1),     // lower tier
+      laid(flat(8 * U, 656), flat(8 * U, 686), -1),        // plate
+      laid(flat(40, 110), flat(40, 212), -1)               // candle
+    ];
+  }
+
+  const shapes = [croissant(), loaf(), cake()];
+  // When each piece sets off: loaf unrolls left to right, cake stacks bottom up
+  const starts = [
+    [0, 1, 2, 3, 4, 5, 6].map(i => i / 6 * 0.35),
+    [6, 4, 3, 2, 1, 0, 5].map(i => i / 6 * 0.45)
+  ];
+  const lasts = [0.65, 0.55];
+
+  /* ---- Drawing ---- */
+  const poster = $("poster"), canvas = $("shape"), ctx = canvas.getContext("2d");
+  const red = getComputedStyle(document.documentElement).getPropertyValue("--red").trim();
+  const portrait = matchMedia("(max-aspect-ratio: 1/1), (max-width: 760px)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let scale = 1, left = 0, top = 0, dpr = 1;
+
+  function layout() {
+    const W = poster.clientWidth, H = poster.clientHeight;
+    const box = poster.getBoundingClientRect();
+    dpr = min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = round(W * dpr);
+    canvas.height = round(H * dpr);
+    const menu = $("menu").getBoundingClientRect();
+    if (portrait.matches) {
+      const y0 = $("hours").getBoundingClientRect().bottom - box.top;
+      const y1 = menu.top - box.top;
+      scale = min(W / 650, (y1 - y0) / VIEW_H);
+      top = (y0 + y1 - VIEW_H * scale) / 2;
+    } else {
+      scale = min(H / VIEW_H, (W - (menu.right - box.left) - 16) / VIEW_W);
+      top = (H - VIEW_H * scale) / 2;
+    }
+    left = W - (portrait.matches ? 650 : VIEW_W) * scale;   // always bleeds off the right edge
+    draw(shown);
+  }
+
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - pow(2 - 2 * t, 3) / 2;
+
+  function draw(v) {
+    const k = v >= 1 ? 1 : 0, m = v - k;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, left * dpr, top * dpr);
+    ctx.fillStyle = red;
+    for (let i = 0; i < 7; i++) {
+      const a = shapes[k][i], b = shapes[k + 1][i];
+      const t = ease(clamp((m - starts[k][i]) / lasts[k]));
+      const cx = lerp(a.cx, b.cx, t), cy = lerp(a.cy, b.cy, t);
+      const angle = lerp(a.angle, b.angle, t), c = cos(angle), s = sin(angle);
+      ctx.beginPath();
+      for (let n = 0; n < a.pts.length; n++) {
+        const x = lerp(a.pts[n][0], b.pts[n][0], t), y = lerp(a.pts[n][1], b.pts[n][1], t);
+        ctx.lineTo(cx + x * c - y * s, cy + x * s + y * c);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  /* ---- Text that follows the shape ---- */
+  const links = [...document.querySelectorAll(".menu a")];
+  const things = ["croissant", "loaf", "cake"];
+  const messages = [
+    "Hello Kneaded, I would like to order butter croissants.",
+    "Hello Kneaded, I would like to order a sourdough loaf.",
+    "Hello Kneaded, I would like to order a birthday cake."
+  ];
+  let current = -1;
+  function label(i) {
+    if (i === current) return;
+    current = i;
+    links.forEach((a, n) => n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    $("order").textContent = `Order a ${things[i]} on WhatsApp`;
+    $("order").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messages[i])}`;
+    canvas.setAttribute("aria-label", `A huge ${things[i]} made of seven flat pieces`);
+  }
+
+  /* ---- Scroll: 0 is the croissant, 1 the loaf, 2 the cake ---- */
+  function target() {
+    const p = clamp(window.scrollY / ($("track").offsetHeight - poster.offsetHeight));
+    const v = clamp((p - 0.03) / 0.41) + clamp((p - 0.56) / 0.41);
+    return calm.matches ? round(v) : v;
+  }
+
+  let shown = target(), before = 0, running = false;
+  function tick(now) {
+    const dt = min(50, now - before); before = now;
+    const goal = target();
+    shown = calm.matches ? goal : lerp(shown, goal, 1 - exp(-dt / 80));
+    if (abs(goal - shown) < 0.0005) shown = goal;
+    draw(shown);
+    label(round(shown));
+    if (shown !== goal) requestAnimationFrame(tick); else running = false;
+  }
+  function wake() {
+    if (running) return;
+    running = true; before = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  addEventListener("scroll", wake, { passive: true });
+  new ResizeObserver(() => { layout(); wake(); }).observe(poster);
+  layout();
+  label(round(shown));
+})();
+</script>
+</body>
+</html>

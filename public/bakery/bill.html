@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kneaded, bakery in Pune (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kneaded is a bakery in Pune. Sourdough loaf ₹280, butter croissant ₹140, birthday cakes from ₹900. Order on WhatsApp.">
+<meta name="theme-color" content="#1d1745">
+<style>
+  /* Two colours only: the counter and the printing share one ink. */
+  :root {
+    --ink: #1d1745;
+    --paper: #ffffff;
+    --strip: min(100vw - 32px, 400px);
+    --pad: clamp(16px, 5.5vw, 28px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+
+  body {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--ink);
+    color: var(--ink);
+    font: 400 16px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace;
+  }
+
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  /* The till: only its front edge and the slot are in view */
+  .till {
+    position: absolute;
+    top: 0; left: 50%;
+    width: min(100vw - 4px, 500px);
+    height: 66px;
+    transform: translateX(-50%);
+    border: 2px solid var(--paper);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+  }
+  .till::after {
+    content: "";
+    position: absolute;
+    top: 20px; left: 50%;
+    width: calc(var(--strip) + 18px);
+    height: 14px;
+    transform: translateX(-50%);
+    border: 2px solid var(--paper);
+    border-radius: 7px;
+  }
+
+  /* Everything above this box's top edge is still inside the till */
+  .feed {
+    position: relative;
+    width: var(--strip);
+    margin: 0 auto;
+    top: 27px;
+    padding-bottom: 80px;
+    overflow: hidden;
+  }
+
+  .bill { animation: feed 1.5s steps(26, end) both; }
+  @keyframes feed { from { transform: translateY(-100%); } }
+
+  .paper {
+    background: var(--paper);
+    padding: 40px var(--pad) 16px;
+  }
+
+  .tear {
+    height: 20px;
+    margin-top: -1px;
+    background: var(--paper);
+    clip-path: polygon(
+      0 0, 100% 0, 100% 48%, 97.6% 82%, 95.1% 40%, 92.3% 78%, 89.8% 44%, 86.9% 90%,
+      84.2% 50%, 81.7% 86%, 78.8% 42%, 76.1% 94%, 73.4% 56%, 70.6% 88%, 68.2% 50%,
+      65.1% 100%, 62.5% 58%, 59.8% 92%, 57% 46%, 54.4% 84%, 51.6% 52%, 48.9% 96%,
+      46.2% 60%, 43.3% 90%, 40.8% 48%, 38% 86%, 35.4% 40%, 32.5% 80%, 29.9% 46%,
+      27.1% 92%, 24.5% 54%, 21.6% 84%, 19.1% 38%, 16.2% 76%, 13.6% 42%, 10.8% 88%,
+      8.1% 50%, 5.3% 80%, 2.7% 36%, 0 70%);
+  }
+
+  h1 { font-size: 40px; line-height: 1; text-align: center; }
+  svg.dots {
+    display: block;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: .9;
+    stroke-linecap: round;
+    overflow: visible;
+  }
+  h1 svg.dots { width: 100%; height: auto; }
+
+  .place { margin-top: 14px; text-align: center; }
+
+  .rule {
+    border: 0;
+    border-top: 2px dashed var(--ink);
+    margin: 16px 0;
+  }
+
+  .hours {
+    position: relative;
+    min-height: 84px;
+    padding-right: 116px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .stamp {
+    position: absolute;
+    right: -8px; top: -8px;
+    width: 116px; height: 116px;
+    transform: rotate(-14deg);
+    animation: thump .22s 1.6s cubic-bezier(.2, .8, .3, 1) both;
+  }
+  .stamp text {
+    fill: var(--ink);
+    font-family: inherit;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+  .stamp circle { fill: none; stroke: var(--ink); }
+  @keyframes thump {
+    from { transform: rotate(-4deg) scale(1.5); visibility: hidden; }
+    1% { visibility: visible; }
+  }
+
+  h2 { font-size: 16px; font-weight: 700; }
+
+  ul { list-style: none; }
+
+  button, .send { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button { background: none; border: 0; cursor: pointer; }
+
+  .item {
+    display: flex;
+    align-items: center;
+    width: calc(100% + 16px);
+    min-height: 48px;
+    margin: 0 -8px;
+    padding: 0 8px;
+    text-align: left;
+  }
+  .plus {
+    flex: none;
+    width: 24px; height: 24px;
+    margin-right: 10px;
+    border: 2px solid currentColor;
+    background:
+      linear-gradient(currentColor, currentColor) center / 10px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 10px no-repeat;
+  }
+  .leader {
+    flex: 1;
+    min-width: 6px;
+    height: 0;
+    margin: 8px 8px 0;
+    border-bottom: 2px dotted currentColor;
+  }
+  .price { white-space: nowrap; }
+
+  .item:active, .less:active { background: var(--ink); color: var(--paper); }
+  @media (hover: hover) {
+    .item:hover, .less:hover { background: var(--ink); color: var(--paper); }
+    .send:hover { background: var(--paper); color: var(--ink); }
+  }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* A printed line. The row opens in steps, so the paper feeds out like a printer. */
+  .line { display: grid; grid-template-rows: 1fr; animation: open .24s steps(5, end); }
+  @keyframes open { from { grid-template-rows: 0fr; } }
+  .line > div { display: flex; align-items: center; min-height: 0; overflow: hidden; }
+  .printed {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    font-weight: 700;
+  }
+  .less {
+    flex: none;
+    width: 44px; height: 44px;
+    margin-right: -12px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 12px 2px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .less:focus-visible { outline-offset: -4px; }
+
+  .total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0 18px;
+  }
+  .total b { font-size: 20px; white-space: nowrap; }
+  .amount { min-width: 0; display: flex; justify-content: flex-end; }
+  .amount svg { height: 36px; width: auto; max-width: 100%; }
+
+  .send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 8px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 379px) {
+    body { font-size: 14px; }
+    h2 { font-size: 14px; }
+    .hours { padding-right: 104px; }
+    .stamp { width: 104px; height: 104px; top: -4px; }
+    .leader { margin-left: 5px; margin-right: 5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bill, .stamp, .line { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="till" aria-hidden="true"></div>
+
+<main class="feed">
+  <div class="bill">
+    <div class="paper">
+      <h1 id="name">KNEADED</h1>
+      <p class="place">Bakery in Pune</p>
+
+      <hr class="rule">
+
+      <div class="hours">
+        <p>Open 7 am to 8 pm</p>
+        <p>Closed on Mondays</p>
+        <svg class="stamp" viewBox="0 0 120 120" role="img" aria-labelledby="stampTitle">
+          <title id="stampTitle">Kneaded, Pune</title>
+          <defs>
+            <path id="arcTop" d="M21 60A39 39 0 0 1 99 60"/>
+            <path id="arcBottom" d="M12 60A48 48 0 0 0 108 60"/>
+            <!-- Knocks small gaps out of the ink, like a dry stamp pad -->
+            <filter id="worn" x="0" y="0" width="1" height="1">
+              <feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="8" result="n"/>
+              <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -4.9" result="gaps"/>
+              <feComposite in="SourceGraphic" in2="gaps" operator="in"/>
+            </filter>
+          </defs>
+          <g filter="url(#worn)">
+            <circle cx="60" cy="60" r="57" stroke-width="3"/>
+            <circle cx="60" cy="60" r="34" stroke-width="1.5"/>
+            <text font-size="13" letter-spacing="2"><textPath href="#arcTop" startOffset="50%">KNEADED</textPath></text>
+            <text font-size="13" letter-spacing="2"><textPath href="#arcBottom" startOffset="50%">PUNE</textPath></text>
+            <text id="status" x="60" y="65.5" font-size="16">PUNE</text>
+          </g>
+        </svg>
+      </div>
+
+      <hr class="rule">
+
+      <h2>Tap to add to your bill</h2>
+      <ul id="items"></ul>
+
+      <hr class="rule" style="margin-bottom:6px">
+
+      <ul id="lines" aria-label="Your bill"></ul>
+
+      <div class="total">
+        <b id="totalLabel">Total</b>
+        <span class="amount" id="amount" role="img" aria-label="₹0"></span>
+      </div>
+      <p class="sr" id="say" role="status"></p>
+
+      <a class="send" id="send" href="https://wa.me/" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </div>
+</main>
+
+<script>
+  // Your WhatsApp number: country code first, digits only, e.g. 91 then ten digits.
+  // While this is empty, WhatsApp opens and asks the customer to pick a contact.
+  const WHATSAPP_NUMBER = "";
+
+  const ITEMS = [
+    { name: "Sourdough loaf",   price: 280 },
+    { name: "Butter croissant", price: 140 },
+    { name: "Birthday cake",    price: 900, from: true }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const rupees = n => "₹" + n.toLocaleString("en-IN");
+  const cost = (item, qty) => (item.from ? "from " : "") + rupees(item.price * qty);
+
+  /* Dot-matrix lettering: each string is one row of pins */
+  const GLYPHS = {
+    K: "10001 10010 10100 11000 10100 10010 10001",
+    N: "10001 11001 11001 10101 10011 10011 10001",
+    E: "11111 10000 10000 11110 10000 10000 11111",
+    A: "01110 10001 10001 11111 10001 10001 10001",
+    D: "11110 10001 10001 10001 10001 10001 11110",
+    0: "01110 10001 10001 10001 10001 10001 01110",
+    1: "00100 01100 00100 00100 00100 00100 01110",
+    2: "01110 10001 00001 00110 01000 10000 11111",
+    3: "01110 10001 00001 00110 00001 10001 01110",
+    4: "00010 00110 01010 10010 11111 00010 00010",
+    5: "11111 10000 11110 00001 00001 10001 01110",
+    6: "01110 10000 10000 11110 10001 10001 01110",
+    7: "11111 00001 00010 00100 01000 01000 01000",
+    8: "01110 10001 10001 01110 10001 10001 01110",
+    9: "01110 10001 10001 01111 00001 00001 01110",
+    "₹": "11111 00010 11111 00010 11100 01000 00100",
+    ",": "00 00 00 00 01 01 10"
+  };
+
+  function dots(text) {
+    let x = 0, d = "";
+    for (const ch of text) {
+      const rows = GLYPHS[ch].split(" ");
+      rows.forEach((row, y) => {
+        [...row].forEach((pin, i) => { if (pin === "1") d += `M${x + i + .5} ${y + .5}h.001`; });
+      });
+      x += rows[0].length + 1;
+    }
+    const w = x - 1;
+    return `<svg class="dots" aria-hidden="true" width="${w}" height="7" viewBox="0 0 ${w} 7"><path d="${d}"/></svg>`;
+  }
+
+  $("name").innerHTML = '<span class="sr">Kneaded</span>' + dots("KNEADED");
+
+  /* The bill */
+  const bill = new Map(); // item -> { qty, row, text, price }
+  let shown = 0, ticker;
+
+  function rollTotal(target) {
+    clearInterval(ticker);
+    const start = shown, steps = calm.matches ? 1 : 9;
+    let i = 0;
+    const tick = () => {
+      i++;
+      shown = i >= steps ? target : Math.round((start + (target - start) * i / steps) / 10) * 10;
+      $("amount").innerHTML = dots(rupees(shown));
+      if (i >= steps) clearInterval(ticker);
+    };
+    if (steps > 1) ticker = setInterval(tick, 38);
+    tick();
+  }
+
+  function update(message) {
+    let total = 0, from = false;
+    const order = [];
+    for (const [item, line] of bill) {
+      total += item.price * line.qty;
+      from = from || !!item.from;
+      order.push(`${line.qty} x ${item.name}, ${cost(item, line.qty)}`);
+    }
+    const totalText = (from ? "from " : "") + rupees(total);
+
+    $("totalLabel").textContent = from ? "Total from" : "Total";
+    $("amount").setAttribute("aria-label", rupees(total));
+    rollTotal(total);
+    if (message) $("say").textContent = `${message}. Total ${totalText}.`;
+
+    const text = order.length
+      ? `Hello Kneaded, I would like to order:\n\n${order.join("\n")}\n\nTotal: ${totalText}`
+      : "Hello Kneaded";
+    $("send").textContent = order.length ? "Send this bill on WhatsApp" : "Message us on WhatsApp";
+    $("send").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  }
+
+  function printLine(item, line) {
+    line.text.textContent = `${line.qty} x ${item.name}`;
+    line.price.textContent = cost(item, line.qty);
+    if (!calm.matches) {
+      line.printed.animate(
+        [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+        { duration: 380, easing: "steps(24, end)" }
+      );
+    }
+  }
+
+  function add(item, button) {
+    let line = bill.get(item);
+    if (!line) {
+      const row = document.createElement("li");
+      row.className = "line";
+      row.innerHTML = '<div><span class="printed"><span></span><span class="price"></span></span><button class="less" type="button"></button></div>';
+      const printed = row.querySelector(".printed");
+      line = { qty: 0, row, printed, text: printed.children[0], price: printed.children[1] };
+      const less = row.querySelector(".less");
+      less.setAttribute("aria-label", `Remove one ${item.name}`);
+      less.addEventListener("click", () => takeOff(item, button));
+      bill.set(item, line);
+      $("lines").append(row);
+    }
+    if (line.qty >= 99) return;
+    line.qty++;
+    printLine(item, line);
+    update(`${item.name} added`);
+  }
+
+  function takeOff(item, button) {
+    const line = bill.get(item);
+    if (!line) return;
+    line.qty--;
+    if (line.qty) {
+      printLine(item, line);
+    } else {
+      bill.delete(item);
+      line.row.remove();
+      button.focus({ preventScroll: true });
+    }
+    update(`One ${item.name} removed`);
+  }
+
+  for (const item of ITEMS) {
+    const li = document.createElement("li");
+    li.innerHTML = `<button class="item" type="button"><span class="plus" aria-hidden="true"></span><span>${item.name}</span><span class="leader" aria-hidden="true"></span><span class="price">${cost(item, 1)}</span></button>`;
+    const button = li.firstChild;
+    button.addEventListener("click", () => add(item, button));
+    $("items").append(li);
+  }
+
+  /* The stamp says whether the shop is open right now, on Pune time */
+  function stamp() {
+    const parts = {};
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date()).forEach(p => parts[p.type] = p.value);
+    const hour = Number(parts.hour);
+    const open = parts.weekday !== "Mon" && hour >= 7 && hour < 20;
+    $("status").textContent = open ? "OPEN" : "CLOSED";
+    $("stampTitle").textContent = open ? "Kneaded is open now" : "Kneaded is closed now";
+  }
+  stamp();
+  setInterval(stamp, 30000);
+
+  update();
+</script>
+</body>
+</html>

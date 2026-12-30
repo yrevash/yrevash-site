@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kneaded, Pune: today's bread, on the front page (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kneaded is a bakery in Pune. Sourdough ₹280, butter croissants ₹140, birthday cakes from ₹900. Open 7 am to 8 pm, closed on Mondays. Order on WhatsApp.">
+<meta name="theme-color" content="#d90416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=STIX+Two+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #fff;
+  --ink: #0b0b0b;
+  --red: #d90416;
+  --loud: "Sofia Sans Extra Condensed", Impact, Haettenschweiler, "Arial Narrow", sans-serif;
+  --sans: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --text: "STIX Two Text", "Times New Roman", Times, serif;
+  --gap: clamp(14px, 1.8vw, 24px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.42 var(--text);
+}
+.page { max-width: 1320px; margin: 0 auto; padding: 0 clamp(14px, 2.4vw, 32px) 32px; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+::selection { background: var(--red); color: var(--paper); }
+
+/* Dateline */
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px;
+  padding: 8px 0; font: 700 14px/1.4 var(--sans);
+}
+
+/* Masthead and weather */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--gap); }
+.masthead {
+  background: var(--red); color: var(--paper);
+  padding: 20px 22px; display: flex; align-items: center; min-height: 150px;
+  container-type: inline-size;
+}
+.masthead-fit { width: 100%; }
+.masthead b {
+  display: inline-block; white-space: nowrap; vertical-align: top;
+  font: 900 14cqi/.78 var(--sans); font-stretch: 125%; letter-spacing: -.045em;
+}
+.weather { border: 4px solid var(--ink); display: grid; grid-template-rows: auto 1fr auto; }
+.weather h2 { background: var(--ink); color: var(--paper); font: 900 22px/1 var(--loud); padding: 5px 10px 6px; text-transform: uppercase; }
+.weather-now { display: flex; align-items: center; gap: 12px; padding: 8px 10px; }
+.temp { font: 900 76px/.8 var(--loud); color: var(--red); white-space: nowrap; }
+.outlook { font: 600 15px/1.25 var(--sans); }
+.forecast { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); padding: 0; list-style: none; }
+.forecast li { padding: 4px 0 5px; text-align: center; font: 500 13px/1.25 var(--sans); }
+.forecast li + li { border-left: 1px solid var(--ink); }
+.forecast strong { display: block; font-weight: 800; }
+
+/* The front page */
+.front {
+  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: var(--gap); margin-top: 14px;
+}
+.lead { min-width: 0; }
+.kicker {
+  background: var(--ink); color: var(--paper);
+  font: 900 clamp(24px, 2.9vw, 38px)/1 var(--loud); text-transform: uppercase;
+  padding: 6px 12px 8px; margin-bottom: 14px;
+}
+.headline { font: 900 clamp(90px, 17vw, 240px)/.77 var(--loud); text-transform: uppercase; letter-spacing: -.012em; }
+.headline .row { display: block; }
+.headline .row > span { display: inline-block; white-space: nowrap; vertical-align: top; }
+.deck { font: 800 clamp(20px, 2vw, 27px)/1.18 var(--sans); font-stretch: 88%; margin-top: 14px; text-wrap: balance; }
+.stamp .headline { animation: stamp .2s cubic-bezier(.2, .9, .3, 1); transform-origin: 40% 50%; }
+@keyframes stamp { from { transform: scale(1.06); opacity: .25; } }
+
+.photo { display: flex; flex-direction: column; min-width: 0; }
+.plate { position: relative; flex: 1; min-height: 340px; background: var(--red); overflow: hidden; }
+.plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.burst { position: absolute; top: 34px; right: 34px; width: 92px; height: 92px; display: grid; place-items: center; transform: rotate(9deg); }
+.burst, .burst::before, .burst::after { background: var(--paper); }
+.burst::before, .burst::after { content: ""; position: absolute; inset: 0; }
+.burst::before { transform: rotate(30deg); }
+.burst::after { transform: rotate(60deg); }
+.burst span { position: relative; z-index: 1; text-align: center; font: 800 14px/1 var(--sans); font-stretch: 75%; }
+.burst strong { display: block; font: 900 50px/.84 var(--loud); }
+.photo figcaption { font: 500 14px/1.35 var(--sans); padding-top: 7px; }
+
+/* Every edition of the day */
+.editions { margin-top: 26px; border-top: 8px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.editions-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; padding: 8px 0; }
+.editions h2 { font: 900 30px/1 var(--loud); text-transform: uppercase; }
+.reading { font: 600 15px/1.4 var(--sans); }
+.plain { appearance: none; background: none; border: 0; border-radius: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.reading .plain { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--red); padding: 4px 0; }
+.run { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.run li + li { border-left: 1px solid var(--ink); }
+.run .plain { width: 100%; height: 100%; padding: 10px 8px 14px 12px; display: block; }
+.run li:first-child .plain { padding-left: 0; }
+.run .when { display: block; font: 600 14px/1.3 var(--sans); }
+.run .what { display: block; font: 900 27px/.92 var(--loud); text-transform: uppercase; margin-top: 4px; }
+.run .plain:hover .what { text-decoration: underline; text-decoration-thickness: 3px; }
+.run [aria-pressed="true"] { color: var(--red); }
+
+/* Stories */
+.stories { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); margin-top: 24px; }
+.stories article { padding: 0 var(--gap); }
+.stories article:first-child { padding-left: 0; }
+.stories article:last-child { padding-right: 0; }
+.stories article + article { border-left: 1px solid var(--ink); }
+.stories h2 { font: 900 clamp(38px, 3.5vw, 48px)/.88 var(--loud); text-transform: uppercase; text-wrap: balance; }
+.stories article:first-child h2 { font-size: clamp(46px, 5.4vw, 74px); line-height: .84; }
+.price { font: 900 60px/1 var(--loud); color: var(--red); margin: 6px 0 4px; }
+.price small { font: 700 16px/1 var(--sans); color: var(--ink); }
+.cols { columns: 2; column-gap: var(--gap); column-rule: 1px solid var(--ink); margin-top: 12px; }
+.cols p + p { text-indent: 1.2em; }
+.wa { display: inline-block; font: 800 17px/1.3 var(--sans); padding: 8px 0; }
+
+/* Classifieds */
+.classifieds { margin-top: 32px; }
+.classifieds > h2 { background: var(--ink); color: var(--paper); font: 900 clamp(38px, 5vw, 60px)/.9 var(--loud); text-transform: uppercase; padding: 6px 14px 9px; }
+.ads { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr); gap: var(--gap); margin-top: var(--gap); }
+.small-ads > div { padding: 12px 0 14px; border-bottom: 1px solid var(--ink); }
+.small-ads > div:first-child { padding-top: 0; }
+.small-ads > div:last-child { border-bottom: 0; }
+.small-ads h3 { font: 900 28px/1 var(--loud); text-transform: uppercase; margin-bottom: 4px; }
+.small-ads p { font-size: 17px; line-height: 1.36; }
+.cake-ad { border: 6px solid var(--ink); padding: clamp(16px, 2.4vw, 30px); }
+.cake-ad h3 { font: 900 clamp(54px, 8vw, 112px)/.8 var(--loud); text-transform: uppercase; }
+.cake-ad h3 em { font-style: normal; color: var(--red); }
+.blanks { font: 400 clamp(20px, 1.9vw, 25px)/2.05 var(--text); margin-top: 18px; }
+.blanks input {
+  appearance: none; -webkit-appearance: none; background: transparent; color: var(--ink);
+  border: 0; border-bottom: 3px solid var(--ink); border-radius: 0;
+  font: 700 .88em/1.3 var(--sans); padding: 3px 4px; height: 1.9em;
+  max-width: 100%; vertical-align: baseline;
+}
+.blanks input::placeholder { color: #666; font-weight: 400; opacity: 1; }
+.blanks input:focus { outline: 0; border-bottom-color: var(--red); box-shadow: 0 3px 0 var(--red); }
+.w-name { width: 9em; } .w-num { width: 4.2em; } .w-flav { width: 11em; } .w-date { width: 9.4em; } .w-msg { width: 17em; }
+.place {
+  color: var(--red); font: 900 clamp(34px, 4.2vw, 56px)/1 var(--loud); text-transform: uppercase;
+  text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px;
+  margin: 16px 0 14px; padding: 4px 0 8px;
+}
+.place:hover { color: var(--ink); }
+.terms { font: 500 15px/1.4 var(--sans); }
+
+footer { margin-top: 32px; border-top: 8px solid var(--red); padding-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; font: 600 15px/1.45 var(--sans); }
+
+@media (max-width: 960px) {
+  .run { grid-template-columns: 1fr; }
+  .run li + li { border-left: 0; border-top: 1px solid var(--ink); }
+  .run .plain, .run li:first-child .plain { display: grid; grid-template-columns: 120px 1fr; align-items: baseline; padding: 9px 0 10px; }
+  .run .what { margin: 0; }
+  .stories { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 24px; }
+  .stories article:first-child { grid-column: 1 / -1; padding: 0 0 20px; border-bottom: 1px solid var(--ink); }
+  .stories article:nth-child(2) { border-left: 0; padding-left: 0; }
+  .ads { grid-template-columns: minmax(0, 1fr); }
+  .cake-ad { order: -1; }
+}
+@media (max-width: 760px) {
+  .top, .front { grid-template-columns: minmax(0, 1fr); }
+  .top { gap: 10px; }
+  .masthead { min-height: 0; padding: 16px 14px; }
+  .weather-now { padding: 10px; }
+  .temp { font-size: 64px; }
+  .plate { flex: none; height: 330px; min-height: 0; }
+}
+@media (max-width: 520px) {
+  .cols { columns: 1; }
+  .stories { grid-template-columns: minmax(0, 1fr); }
+  .stories article, .stories article:last-child { padding: 0; }
+  .stories article + article { border-left: 0; }
+  .stories article:nth-child(2) { padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { .stamp .headline { animation: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="dateline">
+      <span id="date">Pune</span>
+      <span id="edition">Open 7 am to 8 pm</span>
+      <span>Closed on Mondays</span>
+    </div>
+    <div class="top">
+      <div class="masthead"><div class="masthead-fit"><b id="name">KNEADED</b></div></div>
+      <section class="weather" aria-label="Oven weather">
+        <h2>Oven weather</h2>
+        <div class="weather-now">
+          <div class="temp" id="temp">220°C</div>
+          <p class="outlook" id="outlook">Hot and crusty.</p>
+        </div>
+        <ul class="forecast" id="forecast"></ul>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <div class="front" id="front">
+      <div class="lead">
+        <p class="kicker" id="kicker">Today's bread</p>
+        <h1 class="headline" id="headline"><span class="row"><span>Flour</span></span> <span class="row"><span>power!</span></span></h1>
+        <p class="deck" id="deck">Sourdough at ₹280 a loaf. Open 7 am to 8 pm, Tuesday to Sunday.</p>
+      </div>
+      <figure class="photo">
+        <div class="plate">
+          <canvas id="loaf" role="img" aria-label="A sourdough loaf"></canvas>
+          <div class="burst"><span>Sourdough<strong>₹280</strong>a loaf</span></div>
+        </div>
+        <figcaption id="caption">The loaf in question.</figcaption>
+      </figure>
+    </div>
+
+    <section class="editions" id="editions" hidden>
+      <div class="editions-head">
+        <h2>The headline changes all day</h2>
+        <p class="reading" id="reading" aria-live="polite"></p>
+      </div>
+      <ul class="run" id="run"></ul>
+    </section>
+
+    <section class="stories" aria-label="Bread, croissants and cakes">
+      <article>
+        <h2 id="story-title">Local loaf rises again</h2>
+        <div class="cols" id="story">
+          <p>Kneaded bakes sourdough in Pune, Tuesday to Sunday. A loaf is ₹280.</p>
+          <p>Doors open at 7 am and shut at 8 pm.</p>
+        </div>
+        <a class="wa" data-order="Hello Kneaded! I'd like to order a sourdough loaf (₹280)." href="https://wa.me/">Order a loaf on WhatsApp</a>
+      </article>
+      <article>
+        <h2>Croissant flakes under pressure</h2>
+        <p class="price">₹140</p>
+        <p>Butter croissant cracks at first bite. Shirts across Pune covered in evidence.</p>
+        <a class="wa" data-order="Hello Kneaded! I'd like to order butter croissants (₹140 each). How many: " href="https://wa.me/">Order croissants on WhatsApp</a>
+      </article>
+      <article>
+        <h2>You're how old?!</h2>
+        <p class="price"><small>from</small> ₹900</p>
+        <p>Birthday cakes, with your message on top. We print nothing about the number of candles.</p>
+        <a class="wa" href="#cake">See the classifieds</a>
+      </article>
+    </section>
+
+    <section class="classifieds">
+      <h2>Classifieds</h2>
+      <div class="ads">
+        <div class="small-ads">
+          <div><h3>Public notice</h3><p>Kneaded, Pune, is open 7 am to 8 pm, Tuesday to Sunday.</p></div>
+          <div><h3>Lost</h3><p>One Monday, every week. No reward offered. We are closed and asleep.</p></div>
+          <div><h3>Good home sought</h3><p>Sourdough, ₹280. Crusty outside, soft once you get to know it. Answers to “toast”.</p></div>
+          <div><h3>Personal</h3><p>Butter: saw you across the croissant. I'm still in layers. Write back.</p></div>
+        </div>
+        <form class="cake-ad" id="cake">
+          <h3>Wanted: <em>birthday cake</em></h3>
+          <p class="blanks">
+            For <input class="w-name" name="who" aria-label="Who the cake is for" placeholder="birthday person" autocomplete="off" required>,
+            to feed <input class="w-num" name="feeds" type="number" inputmode="numeric" min="1" max="500" aria-label="Number of people" placeholder="12" required> people.
+            Flavour: <input class="w-flav" name="flavour" aria-label="Flavour" placeholder="what they love" autocomplete="off" required>.
+            Needed on <input class="w-date" name="date" type="date" aria-label="Date needed" required>.
+            Must say <input class="w-msg" name="message" aria-label="Message on the cake (optional)" placeholder="message on top, if any" autocomplete="off" maxlength="80">
+          </p>
+          <button class="plain place" type="submit">Place this ad on WhatsApp</button>
+          <p class="terms">Cakes from ₹900. Opens WhatsApp with your ad written out. We reply with the price and confirm the date. No cakes on Mondays.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Kneaded, a bakery in Pune</span>
+    <span>7 am to 8 pm, closed on Mondays</span>
+    <a data-order="Hello Kneaded!" href="https://wa.me/">Message the newsroom on WhatsApp</a>
+  </footer>
+</div>
+
+<script>
+/* ============ EDIT THESE ============ */
+
+// Your WhatsApp number: country code then number, digits only, e.g. "91XXXXXXXXXX".
+// While this is empty, WhatsApp opens and asks the customer to pick a contact.
+const WHATSAPP = "";
+
+// One entry per edition. from/to are hours in Pune time (24h clock).
+// temp is the usual oven temperature for those hours: set it to your real bake schedule.
+const EDITIONS = [
+  { id: "ovens", from: 0, to: 7, when: "Before 7 am", name: "Pre-dawn edition",
+    kicker: "Doors open at 7 am", lines: ["The ovens", "are on!"],
+    deck: "Pune sleeps. The sourdough does not. First loaves on the counter at 7.",
+    temp: "250°C", outlook: "Scorching. Bread expected by 7 am.",
+    title: "Smell reported before sunrise",
+    story: ["Today's bread is in the oven right now. You can't have it yet, and we know how that feels.", "Doors open at 7 am. Sourdough is ₹280 a loaf. Message us now and yours can be the first one with a name on it."],
+    caption: "Caught on camera: today's sourdough, still in the oven.", alt: "A whole scored sourdough loaf inside a dark oven" },
+  { id: "bite", from: 7, to: 10, when: "7 to 10 am", name: "Breakfast edition",
+    kicker: "Doors open. Bread out", lines: ["Loaf at", "first bite"],
+    deck: "Today's sourdough is out of the oven, ₹280, and it won't stay whole for long.",
+    temp: "230°C", outlook: "Hot, with a strong smell of toast.",
+    title: "Breakfast plans in ruins",
+    story: ["The poha can wait. Today's sourdough is on the counter with a crust you can hear from the queue.", "A loaf is ₹280. A butter croissant is ₹140, and is very unlikely to make it home."],
+    caption: "The loaf in this picture gets shorter as the day goes on.", alt: "A scored sourdough loaf with the first slices cut from it" },
+  { id: "crust", from: 10, to: 13, when: "10 am to 1 pm", name: "Late morning edition",
+    kicker: "Today's bread: the verdict", lines: ["Crust", "almighty!"],
+    deck: "Sourdough crackles its way to lunch. ₹280 a loaf, butter not included.",
+    temp: "220°C", outlook: "Crisp on top, soft underneath.",
+    title: "Sandwich crisis averted",
+    story: ["Lunch had no plan. Then somebody bought a loaf.", "Today's sourdough is ₹280 and cuts into as many sandwiches as your nerve allows. We're open until 8 pm."],
+    caption: "The loaf in this picture gets shorter as the day goes on.", alt: "A sourdough loaf with about a third sliced away" },
+  { id: "flour", from: 13, to: 17, when: "1 to 5 pm", name: "Afternoon edition",
+    kicker: "Bread beats the afternoon slump", lines: ["Flour", "power!"],
+    deck: "Today's sourdough stages a tea-time takeover. ₹280 a loaf, croissants ₹140.",
+    temp: "190°C", outlook: "Warm spells. Cakes possible.",
+    title: "Chai found with new partner",
+    story: ["It was biscuits for years. Now chai has been seen with a butter croissant, ₹140, and neither is sorry.", "Sourdough is ₹280 and toasts well at this hour. We're open until 8 pm."],
+    caption: "The loaf in this picture gets shorter as the day goes on.", alt: "Half a sourdough loaf, cut side showing" },
+  { id: "speed", from: 17, to: 20, when: "5 to 8 pm", name: "Rush hour edition",
+    kicker: "Doors shut at 8 pm", lines: ["Knead", "for speed"],
+    deck: "Commuters race for today's last sourdough. Message ahead and we'll tell you what's left.",
+    temp: "160°C", outlook: "Cooling. Last bread before 8 pm.",
+    title: "Dinner saved by a detour",
+    story: ["The way home now goes past the bakery. Sourdough is ₹280 while there is any.", "The door shuts at 8 pm. Send a WhatsApp before you set off and save yourself the sprint."],
+    caption: "Going, going. The loaf in this picture gets shorter as the day goes on.", alt: "The last third of a sourdough loaf" },
+  { id: "toast", from: 20, to: 24, when: "After 8 pm", name: "Night edition",
+    kicker: "We're closed for the night", lines: ["We're", "toast!"],
+    deck: "Today's bread has left the building. Fresh loaves {back}.",
+    temp: "60°C", outlook: "Ovens off and falling fast.",
+    title: "Bakers seen going home",
+    story: ["We closed at 8 pm. The counter is wiped, the starter is fed, and the bakers are horizontal.", "We open again {back}. Leave a message on WhatsApp tonight and we'll read it when we're upright."],
+    caption: "All that's left of today's sourdough.", alt: "The heel of a sourdough loaf and some crumbs" },
+  { id: "monday", when: "All Monday", name: "Monday edition",
+    kicker: "Closed today. All of it", lines: ["Crumbs!", "It's Monday"],
+    deck: "No bread today. We're closed on Mondays and back on Tuesday at 7 am.",
+    temp: "OFF", outlook: "Cold front. No bread in sight.",
+    title: "City forced to eat old bread",
+    story: ["Kneaded is closed on Mondays. Check the back of the freezer. Toast forgives a lot.", "We're open again on Tuesday at 7 am, with sourdough at ₹280 and croissants at ₹140."],
+    caption: "Monday's full selection.", alt: "Nothing but breadcrumbs" }
+];
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+document.querySelectorAll("[data-order]").forEach(a => {
+  a.href = waLink(a.dataset.order); a.target = "_blank"; a.rel = "noopener";
+});
+
+/* ---- Pune time, wherever the reader is ---- */
+function pune() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { day: p.weekday, mins: +p.hour * 60 + +p.minute, iso: `${p.year}-${p.month}-${p.day}` };
+}
+const editionFor = n => n.day === "Mon"
+  ? EDITIONS.find(e => e.id === "monday")
+  : EDITIONS.find(e => n.mins >= e.from * 60 && n.mins < e.to * 60);
+
+/* ---- Fit type to the full width of its column ---- */
+function fit(el, width, cap) {
+  el.style.fontSize = "200px";
+  el.style.fontSize = Math.min(cap, 200 * width / el.offsetWidth * .995) + "px";
+}
+function fitAll() {
+  fit($("name"), $("name").parentElement.clientWidth, 220);
+  document.querySelectorAll("#headline .row > span").forEach(s => fit(s, $("headline").clientWidth, 340));
+}
+
+/* ---- The halftone loaf ---- */
+let cut = 1, scene = "day";
+function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+
+function drawLoaf() {
+  const cv = $("loaf"), W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d"), RED = "#d90416", INK = "#0b0b0b";
+  g.scale(dpr, dpr);
+  const a = Math.min(W * .43, H * .62), b = Math.min(a * .72, H * .34), low = .66;
+  const cx = W / 2, cy = H * .62, floor = cy + b * low;
+
+  g.fillStyle = scene === "oven" ? INK : RED;
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = RED;
+  if (scene === "oven") {
+    for (const y of [16, 32, 48]) g.fillRect(0, y, W, 6);            // heating elements
+    g.fillRect(0, floor - 2, W, 5);                                   // rack
+    for (let x = 12; x < W; x += 26) g.fillRect(x, floor + 3, 4, H);
+  } else {
+    g.fillStyle = INK; g.fillRect(0, floor - b * .16, W, H);          // table
+  }
+
+  const crumb = (x, y, r, seed) => {
+    g.beginPath();
+    for (let i = 0; i < 7; i++) {
+      const t = i / 7 * Math.PI * 2, q = r * (.65 + .5 * hash(seed, i));
+      g.lineTo(x + Math.cos(t) * q, y + Math.sin(t) * q * .8);
+    }
+    g.closePath(); g.fillStyle = "#fff"; g.fill();
+  };
+  if (scene !== "oven" && cut < 1) {
+    const n = scene === "monday" ? 30 : Math.round(8 + (1 - cut) * 9);
+    const x0 = scene === "monday" ? W * .1 : cx + cut * a + b * .45;
+    for (let i = 0; i < n; i++)
+      crumb(x0 + hash(i, 1) * (W * .93 - x0), floor + hash(i, 2) * (H - floor) * .7, 2 + hash(i, 3) * (scene === "monday" ? 9 : 5), i + 9);
+  }
+  if (scene === "monday") return;
+
+  // Silhouette: loaf up to the cut, then the cut face seen at an angle
+  const xc = cx + cut * a, fh = b * Math.sqrt(Math.max(0, 1 - cut * cut)), fw = fh * .36;
+  const path = new Path2D(), N = 60, end = Math.acos(-cut);
+  for (let i = 0; i <= N; i++) { const t = end * i / N; path.lineTo(cx - Math.cos(t) * a, cy - Math.sin(t) * b); }
+  for (let i = 0; i <= 30; i++) { const t = -Math.PI / 2 + Math.PI * i / 30, s = Math.sin(t); path.lineTo(xc + Math.cos(t) * fw, cy + s * fh * (s > 0 ? low : 1)); }
+  for (let i = N; i >= 0; i--) { const t = end * i / N; path.lineTo(cx - Math.cos(t) * a, cy + Math.sin(t) * b * low); }
+  path.closePath();
+
+  g.lineJoin = "round"; g.lineWidth = 12; g.strokeStyle = "#fff"; g.stroke(path);   // scissors-and-paste edge
+  g.fillStyle = "#fff"; g.fill(path);
+  g.save(); g.clip(path);
+
+  const holes = Array.from({ length: 16 }, (_, i) => [hash(i, 21) * 1.5 - .75, hash(i, 22) * 1.5 - .75, .06 + hash(i, 23) * .1]);
+  function light(x, y) {
+    const dy = (y - cy) / (y > cy ? low : 1);
+    if (fh > 2) {
+      const p = (x - xc) / fw, q = dy / fh, r = Math.hypot(p, q);
+      if (r < 1) {
+        if (r > .88) return .15;
+        return holes.some(h => Math.hypot(p - h[0], q - h[1]) < h[2]) ? .35 : .96;
+      }
+    }
+    const u = (x - cx) / a, v = dy / b, z = Math.sqrt(Math.max(0, 1 - u * u - v * v));
+    let l = .08 + .72 * Math.max(0, -u * .38 - v * .62 + z * .68);
+    l += (hash(Math.round(x / 5), Math.round(y / 5)) - .5) * .14;
+    for (const c of [-.66, -.26, .14, .54]) {                          // baker's scores
+      const k = (v + .34) / .46;
+      if (Math.abs(k) >= 1) continue;
+      const w = .1 * Math.sqrt(1 - k * k), d = u - c + (v + .34) * .45;
+      if (Math.abs(d) < w) return .95;
+      if (d >= w && d < w + .05) return .02;
+    }
+    return l;
+  }
+  const s = Math.max(3.6, Math.min(5, W / 95)), c45 = Math.SQRT1_2, R = Math.ceil((W + H) / s);
+  g.fillStyle = INK; g.beginPath();
+  for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) {
+    const x = cx + (i - j) * s * c45, y = cy + (i + j) * s * c45;
+    if (x < cx - a - s || x > cx + a + s || y < cy - b - s || y > floor + s) continue;
+    const r = s * .64 * Math.sqrt(Math.min(1, Math.max(0, 1 - light(x, y))));
+    if (r > .5) { g.moveTo(x + r, y); g.arc(x, y, r, 0, Math.PI * 2); }
+  }
+  g.fill(); g.restore();
+}
+
+/* ---- Setting the page ---- */
+let preview = null, shown = "";
+function render() {
+  const n = pune(), live = editionFor(n), e = preview || live;
+  const back = n.day === "Sun" ? "on Tuesday at 7 am" : "tomorrow at 7 am";
+  const say = t => t.replace("{back}", back);
+
+  $("date").textContent = "Pune, " + new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+
+  // The loaf is sliced away between 7 am and 8 pm
+  const mins = preview && e !== live && e.from !== undefined ? (e.from + e.to) * 30 : n.mins;
+  const nextScene = e.id === "ovens" ? "oven" : e.id === "monday" ? "monday" : "day";
+  const nextCut = e.id === "ovens" ? 1 : e.id === "toast" ? -.62 : e.id === "monday" ? -1
+    : Math.round((.72 - 1.2 * (mins - 420) / 780) * 50) / 50;
+  const moved = nextCut !== cut || nextScene !== scene;
+  cut = nextCut; scene = nextScene;
+
+  const key = e.id + live.id + n.iso + !!preview;
+  if (key !== shown) {
+    shown = key;
+    document.title = `${e.lines.join(" ")} | Kneaded, Pune`;
+    $("edition").textContent = e.name;
+    $("kicker").textContent = e.kicker;
+    $("headline").replaceChildren(...e.lines.flatMap(t => {
+      const row = document.createElement("span"), inner = document.createElement("span");
+      row.className = "row"; inner.textContent = t; row.append(inner);
+      return [row, " "];
+    }));
+    $("deck").textContent = say(e.deck);
+    $("temp").textContent = e.temp;
+    $("outlook").textContent = e.outlook;
+    $("story-title").textContent = e.title;
+    $("story").replaceChildren(...e.story.map(t => Object.assign(document.createElement("p"), { textContent: say(t) })));
+    $("caption").textContent = e.caption;
+    $("loaf").setAttribute("aria-label", e.alt);
+
+    const off = e.id === "monday";
+    $("forecast").replaceChildren(...[["6 am", "ovens"], ["9 am", "bite"], ["3 pm", "flour"], ["9 pm", "toast"]].map(([t, id]) => {
+      const li = document.createElement("li"), st = document.createElement("strong");
+      st.textContent = off ? "Off" : EDITIONS.find(x => x.id === id).temp.replace("C", "");
+      li.append(t, st); return li;
+    }));
+
+    document.querySelectorAll("#run button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === e.id));
+    const reading = $("reading");
+    if (preview) {
+      const b = Object.assign(document.createElement("button"), { className: "plain", type: "button", textContent: "Back to right now" });
+      b.onclick = () => { preview = null; render(); stamp(); $("run").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); };
+      reading.replaceChildren(`You're reading the ${e.name.toLowerCase()}. `, b);
+    } else reading.textContent = "In red: the one on sale now.";
+    fitAll();
+    drawLoaf();
+  } else if (moved) drawLoaf();
+}
+function stamp() {
+  const f = $("front"); f.classList.remove("stamp"); void f.offsetWidth; f.classList.add("stamp");
+}
+
+EDITIONS.forEach(e => {
+  const li = document.createElement("li"), b = document.createElement("button");
+  b.className = "plain"; b.type = "button"; b.dataset.id = e.id;
+  for (const [c, t] of [["when", e.when], ["what", e.lines.join(" ")]])
+    b.append(Object.assign(document.createElement("span"), { className: c, textContent: t }), " ");
+  b.onclick = () => {
+    preview = e === editionFor(pune()) ? null : e;
+    render(); stamp();
+    $("front").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  };
+  li.append(b); $("run").append(li);
+});
+$("editions").hidden = false;
+
+render();
+setInterval(render, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+if (document.fonts) {
+  document.fonts.ready.then(fitAll);
+  document.fonts.addEventListener?.("loadingdone", fitAll);
+}
+let lastW = 0;
+new ResizeObserver(() => { if (innerWidth !== lastW) { lastW = innerWidth; fitAll(); } }).observe(document.body);
+new ResizeObserver(drawLoaf).observe($("loaf").parentElement);
+
+/* ---- The cake ad ---- */
+const form = $("cake"), date = form.elements.date;
+function checkDate() {
+  const n = pune();
+  date.min = n.iso;
+  const monday = date.value && new Date(date.value + "T00:00:00Z").getUTCDay() === 1;
+  date.setCustomValidity(monday ? "We're closed on Mondays. Please pick another day." : "");
+}
+checkDate();
+date.addEventListener("input", checkDate);
+form.addEventListener("submit", ev => {
+  ev.preventDefault();
+  const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()]));
+  const day = new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(v.date + "T00:00:00Z"));
+  const text = [
+    "WANTED: BIRTHDAY CAKE",
+    `For: ${v.who}`, `Feeds: ${v.feeds}`, `Flavour: ${v.flavour}`, `Needed on: ${day}`,
+    ...(v.message ? [`Message on top: ${v.message}`] : []),
+    "", "Please send me the price and confirm the date."
+  ].join("\n");
+  window.open(waLink(text), "_blank", "noopener");
+});
+</script>
+</body>
+</html>

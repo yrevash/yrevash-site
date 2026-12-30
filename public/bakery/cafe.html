@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kneaded, a bakery in Pune (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kneaded is a bakery in Pune. Sourdough loaf ₹280, butter croissant ₹140, birthday cakes from ₹900. Open 7 am to 8 pm, closed on Mondays. Order on WhatsApp.">
+<meta name="theme-color" content="#2e180f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam&family=League+Gothic&family=Old+Standard+TT:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint: #a3cfb8;
+  --mint-deep: #6fa58b;
+  --wood: #3b2014;
+  --wood-dark: #241109;
+  --wood-light: #6b3d25;
+  --cream: #f3e8cb;
+  --paper: #f6edd6;
+  --ink: #22160f;
+  --red: #ae1f1c;
+  --gilt: #e5bb5c;
+  --enamel: #173f6b;
+  --pen: #1f3c8c;
+
+  --sign: "Rozha One", "Bodoni 72", "Bodoni MT", Didot, Georgia, serif;
+  --slot: "League Gothic", "Haettenschweiler", "Impact", "Arial Narrow", sans-serif;
+  --print: "Old Standard TT", "Century Schoolbook", "Times New Roman", serif;
+  --hand: "Kalam", "Bradley Hand", "Segoe Print", cursive;
+
+  --grain-h: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='300'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.005 .22' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .08  0 0 0 0 .03  0 0 0 0 .01  1.9 0 0 0 -.62'/></filter><rect width='900' height='300' filter='url(%23n)'/></svg>");
+  --grain-v: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='330' height='900'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.2 .005' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .08  0 0 0 0 .03  0 0 0 0 .01  1.9 0 0 0 -.62'/></filter><rect width='330' height='900' filter='url(%23n)'/></svg>");
+  --veins: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='700'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.004 .009' numOctaves='5' seed='21' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .38  0 0 0 0 .38  1 0 0 0 0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0 0 0 0 0 0 .04 .1 .16 .6 .12 .05 0 0 0 0 0 0 0 0'/></feComponentTransfer></filter><rect width='1000' height='700' filter='url(%23n)'/></svg>");
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--wood-dark);
+  color: var(--ink);
+  font-family: var(--print);
+  font-size: 18px;
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+h1, h2, p, ul { margin: 0; padding: 0; font-weight: 400; }
+ul { list-style: none; }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+:focus-visible { outline: 3px solid var(--enamel); outline-offset: 3px; }
+
+/* ---------- Shop sign, painted on the beam ---------- */
+.beam {
+  background: var(--grain-h), linear-gradient(#5a321e, var(--wood) 60%, #2c160d);
+  border-bottom: 6px solid var(--wood-dark);
+  box-shadow: 0 7px 0 var(--wood-light), 0 9px 0 var(--wood-dark), 0 20px 14px rgba(20, 50, 38, .35);
+  position: relative;
+  z-index: 2;
+}
+.beam-in {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 40px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  color: var(--gilt);
+  font-family: var(--sign);
+  font-size: 26px;
+  line-height: 1.2;
+}
+.beam h1 {
+  font-size: 58px;
+  line-height: 1.1;
+  text-shadow: 1px 1px 0 var(--red), 2px 2px 0 var(--red), 3px 3px 0 var(--red), 4px 4px 0 #160a05;
+}
+.beam p:last-child { text-align: right; }
+
+/* ---------- The wall ---------- */
+.wall {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 25%, rgba(255, 250, 215, .38), transparent),
+    linear-gradient(transparent 70%, rgba(48, 92, 72, .22)),
+    var(--mint);
+}
+.wall-in {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 62px 40px 56px;
+  display: grid;
+  grid-template-columns: 1.08fr 1.4fr .72fr;
+  grid-template-areas: "menu rules side";
+  gap: 46px;
+  align-items: start;
+}
+
+/* A wire and a nail, for anything that hangs */
+.hung { position: relative; }
+.wire {
+  position: absolute;
+  left: 50%; bottom: 100%;
+  width: 46%; height: 34px;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.wire path { fill: none; stroke: #40483f; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.hung::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: -39px;
+  width: 10px; height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #4a4236;
+  box-shadow: inset 2px 2px 0 #a39a83, 2px 3px 2px rgba(20, 50, 38, .5);
+  z-index: 1;
+}
+
+/* ---------- House rules ---------- */
+/* the wire hangs from outside the frame, not inside it */
+.rules .wire { bottom: calc(100% + 22px); }
+.rules.hung::before { top: -61px; }
+.rules {
+  grid-area: rules;
+  border: 22px solid;
+  border-color: #7a472b #40210f #331a0d #613620;
+  box-shadow:
+    0 0 0 2px var(--wood-dark),
+    12px 16px 16px rgba(20, 50, 38, .45);
+  background: var(--paper);
+}
+.rules-sheet {
+  border: 5px solid;
+  border-color: #a37c2c #e8c670 #f0d48a #b58d3a;
+  padding: 20px 28px 20px;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(150, 100, 30, .24)), var(--paper);
+  box-shadow: inset 5px 6px 8px rgba(60, 35, 10, .35);
+}
+.rules h2 {
+  font-family: var(--sign);
+  font-size: 40px;
+  line-height: 1.1;
+  text-align: center;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 5px double var(--ink);
+}
+.rules li {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  font-family: var(--sign);
+  font-size: 23px;
+  line-height: 1.2;
+  padding: 6px 0;
+}
+.rules b { color: var(--red); font-weight: 400; font-size: 31px; line-height: 1; }
+.rules-foot {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ---------- Slotted letter board ---------- */
+.menu {
+  grid-area: menu;
+  margin-top: 26px;
+  border: 14px solid;
+  border-color: #70412a #3a1e10 #2e170c #57301d;
+  box-shadow: 0 0 0 2px var(--wood-dark), 9px 12px 13px rgba(20, 50, 38, .45);
+}
+.board {
+  /* one groove every 10px; every line of letters is 40px, so letters sit in the slots */
+  background: repeating-linear-gradient(#1c1d1b 0 7px, #060606 7px 9px, #343633 9px 10px);
+  box-shadow: inset 5px 6px 9px #000;
+  color: #f7f3e6;
+  padding: 20px 22px;
+  font-family: var(--slot);
+  font-size: 33px;
+  line-height: 40px;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.board h2, .board .rs { color: #f0c556; font-size: inherit; line-height: inherit; }
+.board .line { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 14px; }
+.board .line > :last-child:not(:first-child) { margin-left: auto; }
+.board .line > * { white-space: nowrap; }
+.board .gap { margin-top: 40px; }
+.board i {
+  font-style: normal;
+  display: inline-block;
+  white-space: pre;
+  text-shadow: 1px 2px 1px #000;
+  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+}
+
+/* ---------- Clock, sign, enamel plate ---------- */
+.side { grid-area: side; display: grid; gap: 26px; justify-items: center; }
+.clock { width: 176px; display: block; filter: drop-shadow(7px 9px 6px rgba(20, 50, 38, .45)); }
+.pendulum { transform-origin: 100px 190px; animation: swing 2s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+.shop-sign {
+  margin-top: 30px;
+  width: 100%;
+  max-width: 210px;
+  background: var(--red);
+  color: var(--cream);
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 3px var(--red), 6px 9px 9px rgba(20, 50, 38, .45);
+  text-align: center;
+  padding: 6px 10px 10px;
+  transform: rotate(-2deg);
+}
+.shop-sign strong { display: block; font: 400 38px/1.1 var(--sign); }
+.shop-sign span { display: block; font-size: 17px; line-height: 1.25; }
+
+.plate {
+  display: block;
+  width: 100%;
+  max-width: 216px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  background:
+    radial-gradient(circle at 9px 9px, #c9c4b4 3px, #0d2540 3.5px 4.5px, transparent 5px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #c9c4b4 3px, #0d2540 3.5px 4.5px, transparent 5px),
+    radial-gradient(circle at 9px calc(100% - 9px), #c9c4b4 3px, #0d2540 3.5px 4.5px, transparent 5px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #c9c4b4 3px, #0d2540 3.5px 4.5px, transparent 5px),
+    var(--enamel);
+  border: 2px solid #0d2540;
+  box-shadow: inset 0 0 0 2px #f4f1e6, 4px 5px 5px rgba(20, 50, 38, .45);
+  padding: 14px 16px 15px;
+}
+.plate strong { display: block; font: 400 23px/1.15 var(--sign); }
+.plate span { display: block; margin-top: 5px; text-decoration: underline; text-underline-offset: 3px; }
+.plate:hover { background-color: #0f3158; }
+
+/* ---------- Wood panelling, with things standing on the marble ---------- */
+.dado {
+  background:
+    linear-gradient(rgba(0, 0, 0, .45), transparent 30px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .6) 0 3px, rgba(255, 190, 130, .13) 3px 5px, transparent 5px 110px),
+    var(--grain-v),
+    #54301d;
+  border-top: 12px solid #6f4128;
+  box-shadow: 0 -3px 0 var(--wood-dark);
+}
+.still {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 40px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  position: relative;
+  top: 22px;
+  z-index: 1;
+}
+.still svg { display: block; flex: 0 1 150px; min-width: 0; height: auto; overflow: visible; }
+.still .wide { flex-basis: 220px; }
+.still text { font-family: var(--sign); text-anchor: middle; fill: var(--ink); }
+
+/* ---------- The marble table ---------- */
+.marble {
+  background: linear-gradient(rgba(40, 30, 20, .32), transparent 46px), var(--veins), #ebe8df;
+  border-bottom: 16px solid #b9b6ac;
+  padding: 76px 40px 0;
+}
+.cloth {
+  position: relative;
+  z-index: 1;
+  max-width: 1060px;
+  margin: 0 auto -96px;
+  padding: 44px 48px 140px;
+  --check: 26px;
+  background:
+    repeating-linear-gradient(90deg, rgba(178, 24, 24, .58) 0 var(--check), transparent var(--check) calc(var(--check) * 2)),
+    repeating-linear-gradient(rgba(178, 24, 24, .58) 0 var(--check), transparent var(--check) calc(var(--check) * 2)),
+    #f8f0de;
+  box-shadow: 0 3px 7px rgba(40, 30, 20, .5);
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+/* where the cloth goes over the edge of the table */
+.cloth::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 112px;
+  pointer-events: none;
+  border-bottom: 5px solid #8d1715;
+  background:
+    linear-gradient(rgba(255, 255, 255, .35), rgba(40, 8, 4, .2) 12px, rgba(40, 8, 4, .34)),
+    repeating-linear-gradient(90deg, transparent 0 40px, rgba(40, 8, 4, .3) 74px, rgba(255, 255, 255, .14) 84px, transparent 128px);
+}
+.dish { width: 100%; max-width: 360px; justify-self: center; display: block; filter: drop-shadow(5px 8px 5px rgba(50, 10, 5, .45)); }
+
+/* ---------- The order chit ---------- */
+.chit {
+  background:
+    radial-gradient(circle at 6px 0, transparent 3.5px, var(--paper) 4px) 0 0 / 12px 12px repeat-x,
+    linear-gradient(var(--paper), var(--paper)) 0 12px / 100% calc(100% - 12px) no-repeat;
+  padding: 26px 26px 26px;
+  filter: drop-shadow(3px 5px 4px rgba(50, 10, 5, .5));
+  scroll-margin-top: 20px;
+}
+.chit h2 { font: 400 32px/1.1 var(--sign); }
+.chit-top { border-bottom: 2px solid var(--red); padding-bottom: 10px; }
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px 62px;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #c98f7c;
+  padding: 8px 0;
+}
+.item-name { font-weight: 700; line-height: 1.2; }
+.item-name small { display: block; font-weight: 400; font-size: 16px; }
+.step { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; }
+.step button {
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 24px/1 var(--print);
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.step button:hover { background: #ead9ae; }
+.step button:active { background: var(--ink); color: var(--paper); }
+.ink { font-family: var(--hand); color: var(--pen); font-size: 24px; line-height: 1; }
+.amt { text-align: right; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 10px; border-bottom: 2px solid var(--red); font-weight: 700; font-size: 20px; }
+
+fieldset { border: 0; margin: 14px 0 0; padding: 0; min-width: 0; }
+legend { padding: 0; font-weight: 700; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.days label { position: relative; display: grid; place-items: center; height: 44px; cursor: pointer; }
+.days input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.days span { position: relative; padding: 5px 7px; }
+.days input:checked + span::after {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+  border: 2.5px solid var(--pen);
+  border-radius: 52% 48% 55% 45% / 48% 56% 44% 52%;
+  transform: rotate(-7deg);
+}
+.days input:focus-visible + span { outline: 3px solid var(--enamel); }
+.days .shut, .days .shut input { cursor: not-allowed; }
+.days .shut span { color: #7c5a4c; text-decoration: line-through 2.5px var(--red); }
+
+.field { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; }
+.field[hidden] { display: none; }
+.field label { font-weight: 700; white-space: nowrap; }
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  border-bottom: 2px dotted var(--ink);
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 4px 0;
+}
+.send {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 0;
+  background: var(--red);
+  color: var(--cream);
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  font: 400 25px/1.1 var(--sign);
+  padding: 10px;
+  cursor: pointer;
+}
+.send:hover { background: #8d1715; }
+.send:focus-visible { outline: 4px solid var(--enamel); }
+.scold { color: var(--red); font-weight: 700; text-align: center; }
+.scold:not(:empty) { margin-top: 14px; }
+
+/* ---------- Under the table ---------- */
+footer {
+  background: linear-gradient(rgba(0, 0, 0, .6), transparent 70px), var(--grain-h), #45271a;
+  color: var(--cream);
+  text-align: center;
+  padding: 122px 24px 40px;
+  font-size: 19px;
+}
+footer strong { font: 400 26px/1.3 var(--sign); color: var(--gilt); }
+
+/* ---------- Smaller rooms ---------- */
+@media (max-width: 1120px) {
+  .wall-in {
+    max-width: 780px;
+    grid-template-columns: 1.7fr 1fr;
+    grid-template-areas: "rules rules" "menu side";
+    gap: 60px 40px;
+  }
+  .menu { margin-top: 0; }
+  .cloth { padding-left: 32px; padding-right: 32px; gap: 30px; }
+}
+@media (max-width: 820px) {
+  .cloth { grid-template-columns: minmax(0, 500px); justify-content: center; }
+  .dish { max-width: 260px; }
+  .still .extra { display: none; }
+}
+@media (max-width: 640px) {
+  .beam-in { padding: 10px 16px 12px; gap: 10px; font-size: 17px; }
+  .beam h1 { font-size: 38px; }
+  .wall-in {
+    padding: 58px 16px 40px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "rules" "menu" "side";
+    gap: 40px;
+  }
+  .rules { border-width: 15px; }
+  .rules .wire { bottom: calc(100% + 15px); }
+  .rules.hung::before { top: -54px; }
+  .rules-sheet { padding: 16px 14px; }
+  .rules h2 { font-size: 34px; }
+  .rules li { grid-template-columns: 42px 1fr; gap: 8px; font-size: 20px; }
+  .rules b { font-size: 27px; }
+  .board { padding: 20px 16px; font-size: 31px; }
+  .side { grid-template-columns: 116px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .clock { width: 116px; grid-row: 1 / 3; }
+  .still { padding: 20px 16px 0; gap: 12px; }
+  .marble { padding: 54px 10px 0; }
+  .cloth { padding: 24px 12px 132px; --check: 20px; }
+  .chit { padding: 24px 16px 22px; }
+  .item { grid-template-columns: minmax(0, 1fr) 116px 46px; gap: 6px; }
+  .ink { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pendulum { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="beam">
+  <div class="beam-in">
+    <p lang="mr">नीडेड</p>
+    <h1>Kneaded</h1>
+    <p>Bakery, Pune</p>
+  </div>
+</header>
+
+<main>
+  <div class="wall">
+    <div class="wall-in">
+
+      <section class="rules hung" aria-labelledby="rules-h">
+        <svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 50 0 100 34"/></svg>
+        <div class="rules-sheet">
+          <h2 id="rules-h">House Rules</h2>
+          <ul>
+            <li><b>No</b> <span>asking if it is fresh</span></li>
+            <li><b>No</b> <span>squeezing the loaf</span></li>
+            <li><b>No</b> <span>credit. Especially you</span></li>
+            <li><b>No</b> <span>discount for cousins</span></li>
+            <li><b>No</b> <span>standing and thinking</span></li>
+            <li><b>No</b> <span>praising other bakeries</span></li>
+            <li><b>No</b> <span>telling us your diet</span></li>
+            <li><b>No</b> <span>cake by this evening</span></li>
+            <li><b>No</b> <span>weeping at empty trays</span></li>
+            <li><b>No</b> <span>knocking on Mondays</span></li>
+          </ul>
+          <p class="rules-foot">By order. Do not ask whose.</p>
+        </div>
+      </section>
+
+      <section class="menu" aria-label="Menu and hours">
+        <div class="board">
+          <div class="line"><h2 data-slot>Menu</h2><span class="rs" data-slot>Rs</span></div>
+          <p class="line"><span data-slot>Sourdough loaf</span> <span data-slot>280</span></p>
+          <p class="line"><span data-slot>Butter croissant</span> <span data-slot>140</span></p>
+          <p class="line"><span data-slot>Birthday cakes</span> <span data-slot>from 900</span></p>
+          <p class="line gap"><span data-slot>Open 7 am to 8 pm</span></p>
+          <p class="line"><span data-slot="loose">Monday closed</span></p>
+          <p class="line gap"><span data-slot>Order on WhatsApp</span></p>
+        </div>
+      </section>
+
+      <div class="side">
+        <svg class="clock" viewBox="0 0 200 310" role="img" aria-label="Wall clock showing the time in Pune">
+          <path d="M58 150H142V280L126 302H74L58 280Z" fill="#3b2014" stroke="#1d0d06" stroke-width="3"/>
+          <path d="M72 180H128V274L118 288H82L72 274Z" fill="#170a05" stroke="#c39a45" stroke-width="2.5"/>
+          <g class="pendulum">
+            <path d="M100 190V254" stroke="#d9ae52" stroke-width="3"/>
+            <circle cx="100" cy="258" r="12" fill="#d9ae52" stroke="#8a6420" stroke-width="2"/>
+          </g>
+          <path d="M62 6H138L194 62V138L138 194H62L6 138V62Z" fill="#54301d" stroke="#1d0d06" stroke-width="3"/>
+          <path d="M67 18H133L182 67V133L133 182H67L18 133V67Z" fill="none" stroke="#84502f" stroke-width="3"/>
+          <circle cx="100" cy="100" r="73" fill="#f4ead0" stroke="#c39a45" stroke-width="6"/>
+          <g stroke="#22160f" stroke-width="3">
+            <path d="M100 34V43" transform="rotate(30 100 100)"/><path d="M100 34V43" transform="rotate(60 100 100)"/>
+            <path d="M100 34V43" transform="rotate(120 100 100)"/><path d="M100 34V43" transform="rotate(150 100 100)"/>
+            <path d="M100 34V43" transform="rotate(210 100 100)"/><path d="M100 34V43" transform="rotate(240 100 100)"/>
+            <path d="M100 34V43" transform="rotate(300 100 100)"/><path d="M100 34V43" transform="rotate(330 100 100)"/>
+          </g>
+          <g font-family="Rozha One, Didot, Georgia, serif" font-size="21" fill="#22160f" text-anchor="middle">
+            <text x="100" y="53">XII</text><text x="153" y="107">III</text><text x="100" y="163">VI</text><text x="48" y="107">IX</text>
+          </g>
+          <path id="hour" d="M100 108 95 92 100 62 105 92Z" fill="#22160f" transform="rotate(210 100 100)"/>
+          <path id="minute" d="M100 112 97 92 100 40 103 92Z" fill="#22160f"/>
+          <circle cx="100" cy="100" r="5" fill="#22160f"/>
+        </svg>
+
+        <p class="shop-sign hung">
+          <svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 50 0 100 34"/></svg>
+          <strong id="state">7 to 8</strong>
+          <span id="state-note">Morning to night. Not Monday.</span>
+        </p>
+
+        <a class="plate" href="#chit"><strong>Orders taken on WhatsApp</strong><span>Fill the chit</span></a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Things standing on the marble -->
+  <div class="dado" aria-hidden="true">
+    <div class="still">
+      <svg class="wide extra" viewBox="0 0 220 130">
+        <rect x="4" y="112" width="212" height="15" fill="#a9713f" stroke="#4a2814" stroke-width="2"/>
+        <path d="M22 112C4 60 52 20 110 20S216 60 198 112Z" fill="#a65c25" stroke="#4a2410" stroke-width="2.5"/>
+        <path d="M44 62C62 38 88 29 116 29 90 38 66 54 54 82Z" fill="#cf8b45"/>
+        <path d="M72 88C82 56 102 40 126 33 118 52 104 70 92 96ZM118 92C124 66 140 50 160 46 156 64 146 80 138 98ZM164 94C166 78 174 68 184 66 186 78 182 90 178 100Z" fill="#f0d5a0" stroke="#6e3614" stroke-width="2"/>
+      </svg>
+
+      <svg viewBox="0 0 150 200">
+        <defs>
+          <g id="jar">
+            <path d="M40 42C20 50 14 62 14 80V178Q14 194 30 194H120Q136 194 136 178V80C136 62 130 50 110 42Z" fill="#d8f0e4" fill-opacity=".28" stroke="#cfe6da" stroke-width="3"/>
+            <path d="M25 78C25 68 29 60 36 56V180Q25 180 25 170Z" fill="#fff" fill-opacity=".5"/>
+            <path d="M124 84V170" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+            <rect x="34" y="22" width="82" height="22" rx="3" fill="#ae1f1c" stroke="#5d0e0c" stroke-width="2"/>
+            <path d="M36 29H114" stroke="#dc6a58" stroke-width="3"/>
+            <path d="M64 22C60 6 90 6 86 22Z" fill="#ae1f1c" stroke="#5d0e0c" stroke-width="2"/>
+          </g>
+        </defs>
+        <path d="M17 104C40 94 58 108 80 101S118 96 133 104V178Q133 191 120 191H30Q17 191 17 178Z" fill="#f5ecd9"/>
+        <use href="#jar"/><rect x="34" y="122" width="82" height="38" fill="#f6edd6" stroke="#ae1f1c" stroke-width="2.5"/>
+        <text x="75" y="148" font-size="21">Flour</text>
+      </svg>
+
+      <svg class="extra" viewBox="0 0 150 200">
+        <g fill="#f6edd6" stroke="#8a7a5c" stroke-width="1.5">
+          <path d="M22 168 62 158 68 182 28 190Z"/><path d="M66 176 108 160 116 184 74 191Z"/><path d="M92 158 126 166 122 188 90 180Z"/><path d="M40 146 82 150 78 170 38 166Z" fill="#ead9ae"/>
+        </g>
+        <use href="#jar"/><rect x="24" y="92" width="102" height="36" fill="#f6edd6" stroke="#ae1f1c" stroke-width="2.5"/>
+        <text x="75" y="116" font-size="17">Complaints</text>
+      </svg>
+
+      <svg viewBox="0 0 200 200">
+        <path d="M86 148H114L122 186H78Z" fill="#dcebe2" stroke="#5d7a6b" stroke-width="2"/>
+        <ellipse cx="100" cy="190" rx="46" ry="7" fill="#dcebe2" stroke="#5d7a6b" stroke-width="2"/>
+        <path d="M34 74V138H166V74Z" fill="#f7e7c4" stroke="#7c5a35" stroke-width="2.5"/>
+        <path d="M34 106H166" stroke="#ae1f1c" stroke-width="6"/>
+        <path d="M34 74H166V84Q155 98 144 84 133 98 122 84 111 98 100 84 89 98 78 84 67 98 56 84 45 98 34 84Z" fill="#fff8e6" stroke="#7c5a35" stroke-width="2"/>
+        <g fill="#ae1f1c" stroke="#5d0e0c" stroke-width="1.5"><circle cx="48" cy="67" r="7"/><circle cx="74" cy="67" r="7"/><circle cx="126" cy="67" r="7"/><circle cx="152" cy="67" r="7"/></g>
+        <path d="M96 38H104V74H96Z" fill="#fff8e6" stroke="#7c5a35" stroke-width="1.5"/><path d="M96 50 104 44M96 62 104 56" stroke="#ae1f1c" stroke-width="3"/>
+        <path d="M100 14C108 24 107 34 100 35 93 34 92 24 100 14Z" fill="#e9a72f" stroke="#a35a12" stroke-width="1.5"/>
+        <rect x="14" y="138" width="172" height="10" rx="4" fill="#dcebe2" stroke="#5d7a6b" stroke-width="2"/>
+      </svg>
+
+      <svg viewBox="0 0 150 200">
+        <g stroke-width="8" stroke-linecap="butt" fill="none">
+          <path d="M32 188 28 84" stroke="#ae1f1c"/><path d="M46 188 52 72" stroke="#fff8e6"/><path d="M60 188 40 78" stroke="#e5bb5c"/><path d="M74 188 78 70" stroke="#173f6b"/><path d="M88 188 68 80" stroke="#fff8e6"/><path d="M100 188 104 74" stroke="#ae1f1c"/><path d="M112 188 92 84" stroke="#e5bb5c"/><path d="M122 188 120 82" stroke="#fff8e6"/>
+        </g>
+        <use href="#jar"/><rect x="29" y="122" width="92" height="38" fill="#f6edd6" stroke="#ae1f1c" stroke-width="2.5"/>
+        <text x="75" y="148" font-size="20">Candles</text>
+      </svg>
+
+      <svg class="extra" viewBox="0 0 150 200">
+        <use href="#jar"/><rect x="34" y="112" width="82" height="38" fill="#f6edd6" stroke="#ae1f1c" stroke-width="2.5"/>
+        <text x="75" y="138" font-size="21">Credit</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="marble">
+    <div class="cloth">
+
+      <form class="chit" id="chit" aria-labelledby="chit-h" novalidate>
+        <div class="chit-top">
+          <h2 id="chit-h">Order Chit</h2>
+          <p>Write clearly. It goes to us on WhatsApp.</p>
+        </div>
+
+        <div class="item" data-name="Sourdough loaf" data-price="280">
+          <div class="item-name">Sourdough loaf <small>Rs 280</small></div>
+          <div class="step">
+            <button type="button" data-d="-1" aria-label="One less sourdough loaf">&minus;</button>
+            <output class="ink" aria-label="Sourdough loaves">0</output>
+            <button type="button" data-d="1" aria-label="One more sourdough loaf">+</button>
+          </div>
+          <div class="ink amt"></div>
+        </div>
+        <div class="item" data-name="Butter croissant" data-price="140">
+          <div class="item-name">Butter croissant <small>Rs 140</small></div>
+          <div class="step">
+            <button type="button" data-d="-1" aria-label="One less butter croissant">&minus;</button>
+            <output class="ink" aria-label="Butter croissants">0</output>
+            <button type="button" data-d="1" aria-label="One more butter croissant">+</button>
+          </div>
+          <div class="ink amt"></div>
+        </div>
+        <div class="item" data-name="Birthday cake" data-price="900" data-from>
+          <div class="item-name">Birthday cake <small>from Rs 900</small></div>
+          <div class="step">
+            <button type="button" data-d="-1" aria-label="One less birthday cake">&minus;</button>
+            <output class="ink" aria-label="Birthday cakes">0</output>
+            <button type="button" data-d="1" aria-label="One more birthday cake">+</button>
+          </div>
+          <div class="ink amt"></div>
+        </div>
+        <p class="total"><span>Total</span> <span class="ink" id="total" aria-live="polite">Rs 0</span></p>
+
+        <div class="field" id="cake-field" hidden>
+          <label for="cake-text">Write on cake</label>
+          <input class="ink" id="cake-text" maxlength="60" autocomplete="off">
+        </div>
+
+        <fieldset>
+          <legend>Which day</legend>
+          <div class="days">
+            <label class="shut"><input type="radio" name="day" value="Monday" disabled aria-label="Monday, closed"><span>Mon</span></label>
+            <label><input type="radio" name="day" value="Tuesday" aria-label="Tuesday"><span>Tue</span></label>
+            <label><input type="radio" name="day" value="Wednesday" aria-label="Wednesday"><span>Wed</span></label>
+            <label><input type="radio" name="day" value="Thursday" aria-label="Thursday"><span>Thu</span></label>
+            <label><input type="radio" name="day" value="Friday" aria-label="Friday"><span>Fri</span></label>
+            <label><input type="radio" name="day" value="Saturday" aria-label="Saturday"><span>Sat</span></label>
+            <label><input type="radio" name="day" value="Sunday" aria-label="Sunday"><span>Sun</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="who">Your name</label>
+          <input class="ink" id="who" maxlength="60" autocomplete="name">
+        </div>
+
+        <p class="scold" id="scold" role="alert"></p>
+        <button class="send" type="submit">Send on WhatsApp</button>
+      </form>
+
+      <!-- A croissant, seen from above -->
+      <svg class="dish" viewBox="0 0 320 320" aria-hidden="true">
+        <circle cx="160" cy="160" r="154" fill="#f7f3e6" stroke="#b9b09a" stroke-width="2"/>
+        <circle cx="160" cy="160" r="143" fill="none" stroke="#2d6b50" stroke-width="7"/>
+        <circle cx="160" cy="160" r="133" fill="none" stroke="#2d6b50" stroke-width="2"/>
+        <circle cx="160" cy="160" r="104" fill="#efe9d8" stroke="#d3cab4" stroke-width="2"/>
+        <g transform="rotate(-14 160 160)">
+          <path d="M62 206C56 128 104 88 160 88S264 128 258 206C256 224 238 224 232 208 220 178 192 166 160 166S100 178 88 208C82 224 64 224 62 206Z" fill="#c67c2e" stroke="#6b3812" stroke-width="3"/>
+          <path d="M72 172C80 126 116 100 160 100S240 126 248 172C230 138 200 120 160 120S90 138 72 172Z" fill="#e6ab58"/>
+          <path d="M66 168C80 168 92 176 98 190M90 122C104 134 112 154 114 175M132 92C138 116 140 142 138 168M188 92C182 116 180 142 182 168M230 122C216 134 208 154 206 175M254 168C240 168 228 176 222 190" fill="none" stroke="#6b3812" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g fill="#c67c2e"><circle cx="150" cy="222" r="3"/><circle cx="172" cy="236" r="2.5"/><circle cx="188" cy="216" r="2"/><circle cx="132" cy="240" r="2"/></g>
+      </svg>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><strong>Kneaded, Pune</strong></p>
+  <p>Open 7 am to 8 pm. Closed on Mondays. You have read the rules.</p>
+</footer>
+
+<script>
+/* Put the bakery's WhatsApp number here: country code first, digits only, e.g. "91" then ten digits.
+   While it is empty, WhatsApp opens with the order written and asks the customer whom to send it to. */
+const WHATSAPP_NUMBER = "";
+
+const $ = s => document.querySelector(s);
+
+/* Slotted letters: each one pushed in by hand, none quite straight */
+document.querySelectorAll("[data-slot]").forEach(el => {
+  const text = el.textContent;
+  const loose = el.dataset.slot === "loose" ? text.length - 3 : -1;
+  const sr = document.createElement("span");
+  sr.className = "sr";
+  sr.textContent = text;
+  const row = document.createElement("span");
+  row.setAttribute("aria-hidden", "true");
+  [...text].forEach((ch, n) => {
+    const i = document.createElement("i");
+    i.textContent = ch;
+    i.style.setProperty("--r", (n === loose ? 13 : (Math.random() * 3 - 1.5).toFixed(1)) + "deg");
+    i.style.setProperty("--y", (n === loose ? 3 : (Math.random() * 1.6 - .8).toFixed(1)) + "px");
+    row.append(i);
+  });
+  el.replaceChildren(sr, row);
+});
+
+/* Clock and shop sign, always on Pune time */
+function tick() {
+  const t = new Date(Date.now() + 5.5 * 3600e3);
+  const day = t.getUTCDay(), h = t.getUTCHours(), m = t.getUTCMinutes();
+  $("#hour").setAttribute("transform", `rotate(${(h % 12) * 30 + m / 2} 100 100)`);
+  $("#minute").setAttribute("transform", `rotate(${m * 6} 100 100)`);
+  const open = day !== 1 && h >= 7 && h < 20;
+  let note;
+  if (open) note = h === 19 ? "Shutting at eight. Hurry." : "Come in. Be quick.";
+  else if (day === 1) note = "It is Monday. Go home.";
+  else if (h < 7) note = "Come at seven. Not before.";
+  else note = day === 0 ? "Come Tuesday at seven." : "Come tomorrow at seven.";
+  if ($("#state-note").textContent !== note) {
+    $("#state").textContent = open ? "Open" : "Closed";
+    $("#state-note").textContent = note;
+  }
+}
+tick();
+setInterval(tick, 10000);
+
+/* The chit */
+const items = [...document.querySelectorAll(".item")].map(el => ({
+  el, name: el.dataset.name, price: +el.dataset.price, from: "from" in el.dataset, qty: 0
+}));
+
+const sum = () => items.reduce((s, i) => s + i.qty * i.price, 0);
+const hasCake = () => items.some(i => i.from && i.qty);
+
+function draw() {
+  items.forEach(i => {
+    i.el.querySelector("output").textContent = i.qty;
+    i.el.querySelector(".amt").textContent = i.qty ? i.qty * i.price + (i.from ? "+" : "") : "";
+  });
+  $("#total").textContent = (hasCake() ? "from " : "") + "Rs " + sum().toLocaleString("en-IN");
+  $("#cake-field").hidden = !hasCake();
+}
+items.forEach(i => i.el.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  i.qty = Math.min(99, Math.max(0, i.qty + +b.dataset.d));
+  $("#scold").textContent = "";
+  draw();
+}));
+document.querySelectorAll("[name=day]").forEach(r => r.addEventListener("change", () => $("#scold").textContent = ""));
+
+$("#chit").addEventListener("submit", e => {
+  e.preventDefault();
+  const day = $("[name=day]:checked");
+  if (!sum()) return void ($("#scold").textContent = "Chit is empty. Press a plus.");
+  if (!day) return void ($("#scold").textContent = "Which day? Circle one.");
+  $("#scold").textContent = "";
+
+  const lines = ["Order for Kneaded", ""];
+  items.filter(i => i.qty).forEach(i =>
+    lines.push(`${i.qty} x ${i.name} (${i.from ? "from " : ""}₹${i.price}${i.qty > 1 ? " each" : ""})`));
+  lines.push("", `Total: ${hasCake() ? "from " : ""}₹${sum().toLocaleString("en-IN")}`, `Day: ${day.value}`);
+  const cake = $("#cake-text").value.trim(), who = $("#who").value.trim();
+  if (hasCake() && cake) lines.push(`On the cake: ${cake}`);
+  if (who) lines.push(`Name: ${who}`);
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  if (!window.open(url, "_blank")) location.href = url;
+});
+draw();
+</script>
+</body>
+</html>
